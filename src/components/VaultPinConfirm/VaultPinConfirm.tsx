@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Button, Modal, Space, Typography } from 'antd';
 import { blockchains } from '@storage/blockchains';
 import {
+  isSingleDeviceMode,
   shortWkIdentity,
   type VerifiedVaultDescriptor,
 } from '../../lib/vaultDescriptor';
@@ -43,6 +44,18 @@ function VaultPinConfirm({
   const chainLabel = chainConfig
     ? `${chainConfig.name} (${chainConfig.symbol})`
     : d.chain;
+
+  // TRON: the vault is a contract whose address commits to one key per
+  // signer and device (two per signer in dual mode) and to how many of those
+  // keys must sign. Shown so the user confirms the on-chain rule as well.
+  const keysPerSigner = isSingleDeviceMode(d.signingMode) ? 1 : 2;
+  const tronContractRule =
+    verified.family === 'tron'
+      ? t('home:vaultDescriptor.pin_tron_contract_value', {
+          m: verified.requiredSigners * keysPerSigner,
+          n: verified.totalSigners * keysPerSigner,
+        })
+      : null;
 
   const toggle = (index: number) => {
     setExpanded((current) => {
@@ -96,6 +109,8 @@ function VaultPinConfirm({
               n: verified.totalSigners,
             }),
           )}
+          {tronContractRule &&
+            row(t('home:vaultDescriptor.pin_tron_contract'), tronContractRule)}
         </div>
         <div style={{ textAlign: 'left' }}>
           <Text type="secondary" strong>

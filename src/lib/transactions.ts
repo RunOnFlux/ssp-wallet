@@ -34,6 +34,7 @@ import {
 } from './evmCallSafety';
 import {
   describeTronPayloadForApproval,
+  fetchAllTronTransactions,
   fetchTronTransactions,
   verifyTronEnterpriseProposal,
   tronEnterpriseFeeCeilings,
@@ -774,6 +775,11 @@ export async function fetchAllAddressTransactions(
   address: string,
   chain: keyof cryptos,
 ): Promise<transaction[]> {
+  if (blockchains[chain].chainType === 'tron') {
+    // One pass over every source: the "while the page is full" loop below
+    // would stop early whenever dust / spoofed rows are dropped from a page.
+    return fetchAllTronTransactions(address, chain);
+  }
   const txs = [];
   let page = 1;
   let from = 0;
@@ -1169,6 +1175,10 @@ export async function fetchDataForCSV(
       if (page.length < pageSize) break;
       before = page[page.length - 1].txid;
     }
+  } else if (blockchainConfig.chainType === 'tron') {
+    // One pass over every TronGrid source (cursor paged) with the vault's
+    // events paged as deep as the rows reach; see fetchAllTronTransactions.
+    txs.push(...(await fetchAllTronTransactions(address, chain)));
   } else {
     let page = 1;
     let from = 0;

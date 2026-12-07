@@ -23,8 +23,11 @@ import {
   deriveMultisigAddress as deriveSolanaMultisigAddress,
   deriveVaultAddress as deriveSolanaVaultAddress,
 } from '@runonflux/solana-multisig';
+import * as tronMultisig from '@runonflux/tron-multisig';
 import { blockchains } from '@storage/blockchains';
+import { tronNetwork, tronNetworkName } from './tron';
 import {
+  TRON_VAULTS_NOT_LIVE_MESSAGE,
   VaultDescriptorError,
   isSingleDeviceMode,
   vaultChainFamily,
@@ -73,6 +76,10 @@ export interface DerivedVaultAddress {
   solanaMembers?: string[];
   /** Solana: ed25519 threshold. */
   solanaThreshold?: number;
+  /** TRON: the vault's signer addresses, in the SDK's (sorted) order. */
+  tronSigners?: string[];
+  /** TRON: the on-chain signature threshold (2 × M in dual mode). */
+  tronThreshold?: number;
 }
 
 /** relay-enterprise assertValidThreshold. */
@@ -427,6 +434,86 @@ function deriveSolana(
 }
 
 /**
+ * TRON (TRON_FIX_SPEC §1): one leaf per member and device role the signing
+ * mode uses, at xpub/typeIndex/addressIndex (standard BIP-32 xpubs, never a
+ * utxo-lib network table); signer = TRON address of the leaf key. The SDK
+ * sorts the signers and derives the CREATE2 vault from the network pinned in
+ * the SDK — never from the request. Threshold = 2 × M in dual mode, M in the
+ * single-device modes. While the network is not pinned the SDK throws
+ * NOT_DEPLOYED and this refuses (fail closed).
+ */
+function deriveTron(
+  d: VaultDescriptorV1,
+  config: ChainConfig,
+  typeIndex: number,
+  addressIndex: number,
+): DerivedVaultAddress {
+  const mode = d.signingMode;
+  if (mode !== 'dual' && mode !== 'key_only' && mode !== 'wallet_only') {
+    throw new VaultDescriptorError(
+      'unsupported',
+      `signing mode ${String(mode)} is not valid on ${d.chain}`,
+    );
+  }
+  const leaf = (xpub: string, where: string): Uint8Array => {
+    let publicKey: Uint8Array | null;
+    try {
+      publicKey = HDKey.fromExtendedKey(xpub, config.bip32)
+        .deriveChild(typeIndex)
+        .deriveChild(addressIndex).publicKey;
+    } catch {
+      throw new VaultDescriptorError('malformed', `${where} is not an xpub`);
+    }
+    if (!publicKey) {
+      throw new VaultDescriptorError('malformed', `${where} has no public key`);
+    }
+    return publicKey;
+  };
+  const leaves: Uint8Array[] = [];
+  d.members.forEach((member, i) => {
+    if (mode !== 'key_only') {
+      leaves.push(
+        leaf(
+          signerXpub(member.xpubWallet, 'wallet', i),
+          `members[${i}].xpubWallet`,
+        ),
+      );
+    }
+    if (mode !== 'wallet_only') {
+      leaves.push(
+        leaf(signerXpub(member.xpubKey, 'key', i), `members[${i}].xpubKey`),
+      );
+    }
+  });
+  const threshold = mode === 'dual' ? d.requiredSigners * 2 : d.requiredSigners;
+  try {
+    const vaultConfig = tronMultisig.buildEnterpriseConfig(leaves, threshold);
+    const vault = tronMultisig.deriveVault(tronNetwork(d.chain), vaultConfig);
+    return {
+      address: vault.address,
+      chain: d.chain,
+      typeIndex,
+      addressIndex,
+      tronSigners: [...vaultConfig.signers],
+      tronThreshold: vaultConfig.threshold,
+    };
+  } catch (error) {
+    if (tronMultisig.isTronMultisigError(error, 'NOT_DEPLOYED')) {
+      throw new VaultDescriptorError(
+        'unsupported',
+        `${TRON_VAULTS_NOT_LIVE_MESSAGE} (${d.chain})`,
+      );
+    }
+    throw new VaultDescriptorError(
+      'malformed',
+      `TRON vault could not be derived: ${
+        error instanceof Error ? error.message : 'invalid configuration'
+      }`,
+    );
+  }
+}
+
+/**
  * Derive the vault address at (typeIndex, addressIndex) from the descriptor.
  * Throws VaultDescriptorError on malformed descriptors or indices.
  */
@@ -451,6 +538,7 @@ export function deriveVaultAddressFromDescriptor(
     return deriveSolana(d, config, typeIndex, addressIndex);
   }
   if (family === 'evm') return deriveEvm(d, config, typeIndex, addressIndex);
+  if (family === 'tron') return deriveTron(d, config, typeIndex, addressIndex);
   if (family === 'utxo') return deriveUtxo(d, config, typeIndex, addressIndex);
   throw new VaultDescriptorError(
     'unsupported',
@@ -465,7 +553,10 @@ export function vaultAddressesEqual(
   b: string,
 ): boolean {
   if (typeof a !== 'string' || typeof b !== 'string' || !a || !b) return false;
-  return vaultChainFamily(chain) === 'sol'
+  // Base58 (Solana, TRON) is case-sensitive: two addresses that differ only
+  // in case are different addresses.
+  const family = vaultChainFamily(chain);
+  return family === 'sol' || family === 'tron'
     ? a === b
     : a.toLowerCase() === b.toLowerCase();
 }
@@ -780,6 +871,97 @@ export function checkFluxCollateralAgainstDescriptor(
   return derived;
 }
 
+/**
+ * TRON sign (TRON_FIX_SPEC §1): the request's `tronOp` names exactly the
+ * vault this descriptor derives — same network, same signers in the same
+ * (sorted) order, same threshold, same address — `sourceAddress`, when
+ * given, is that address, and `rawUnsignedTx` is the digest of the Op for
+ * that vault. A signer set that is CREATE2-self-consistent but is not the
+ * descriptor's (another organisation's, or one with an attacker's key added)
+ * is refused here.
+ */
+export function checkTronOpAgainstDescriptor(
+  d: VaultDescriptorV1,
+  tronOp: unknown,
+  rawUnsignedTx: unknown,
+  sourceAddress: unknown,
+  addressIndex: number,
+): DerivedVaultAddress {
+  if (vaultChainFamily(d.chain) !== 'tron') mismatch('not a TRON vault');
+  const derived = deriveVaultAddressFromDescriptor(
+    d,
+    d.vaultIndex,
+    addressIndex,
+  );
+  const signers = derived.tronSigners ?? [];
+  if (typeof tronOp !== 'string' || !tronOp) {
+    mismatch('the request carries no TRON operation');
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(tronOp);
+  } catch {
+    mismatch('the TRON operation is not valid JSON');
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    mismatch('the TRON operation is malformed');
+  }
+  const op = parsed as Record<string, unknown>;
+  if (op.network !== tronNetworkName(d.chain)) {
+    mismatch("the TRON operation is for another network than the vault's");
+  }
+  if (
+    !Array.isArray(op.signers) ||
+    op.signers.length !== signers.length ||
+    !op.signers.every((signer, i) => signer === signers[i])
+  ) {
+    mismatch(
+      `the operation's signers are not the vault's signers at address #${addressIndex}`,
+    );
+  }
+  if (
+    typeof op.threshold !== 'number' ||
+    op.threshold !== derived.tronThreshold
+  ) {
+    mismatch(
+      `the operation's threshold is not the vault's (${String(derived.tronThreshold)})`,
+    );
+  }
+  if (typeof op.vault !== 'string' || op.vault !== derived.address) {
+    mismatch(
+      `the operation's vault is not the vault address #${addressIndex} (${derived.address})`,
+    );
+  }
+  if (
+    sourceAddress !== undefined &&
+    sourceAddress !== null &&
+    sourceAddress !== '' &&
+    sourceAddress !== derived.address
+  ) {
+    mismatch(
+      `the request's source address is not the vault address #${addressIndex} (${derived.address})`,
+    );
+  }
+  let digestHex: string;
+  try {
+    digestHex = tronMultisig.to0x(
+      tronMultisig.opDigest(
+        tronNetwork(d.chain).chainId,
+        derived.address,
+        tronMultisig.opFromJson(op.op),
+      ),
+    );
+  } catch {
+    mismatch('the TRON operation could not be hashed');
+  }
+  const claimed =
+    typeof rawUnsignedTx === 'string' ? rawUnsignedTx.trim().toLowerCase() : '';
+  if ((claimed.startsWith('0x') ? claimed : `0x${claimed}`) !== digestHex) {
+    mismatch('the request digest is not the digest of the TRON operation');
+  }
+  return derived;
+}
+
 export interface VaultSignCheckInput {
   /** EVM personal_sign digest instead of a transaction. */
   isMessageSign: boolean;
@@ -791,6 +973,10 @@ export interface VaultSignCheckInput {
   solMultisigPda?: string;
   /** Solana: vault PDA the decoded proposal spends from. */
   solVaultPda?: string;
+  /** TRON: the proposal operation JSON ({network, vault, signers, threshold, op}). */
+  tronOp?: string;
+  /** TRON: the request's source address, when it names one. */
+  tronSourceAddress?: string;
 }
 
 export interface VaultSignCheck {
@@ -844,6 +1030,17 @@ export function checkVaultSignRequest(
     );
     return { sourceAddress: derived.address, addressIndex };
   }
+  if (family === 'tron') {
+    const derived = checkTronOpAgainstDescriptor(
+      d,
+      input.tronOp,
+      input.rawUnsignedTx,
+      input.tronSourceAddress,
+      addressIndex,
+    );
+    return { sourceAddress: derived.address, addressIndex };
+  }
+  if (family !== 'utxo') mismatch('unsupported vault chain');
   const utxo = checkUtxoTransactionAgainstDescriptor(
     d,
     input.rawUnsignedTx,

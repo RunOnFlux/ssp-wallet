@@ -9,6 +9,7 @@ import {
 } from '../lib/sanitizeRequest';
 import { checkWkSignPolicy, isEnterpriseOrigin } from '../lib/wkMessage';
 import { VAULT_ERROR_CODES } from '../lib/vaultGate';
+import { isChainAvailable } from '../lib/tron';
 
 /**
  * A request as background.js forwards it. `requestId` is minted by the
@@ -490,6 +491,17 @@ export const SspConnectProvider = ({
             });
           }
         } else if (request.data.method === 'pay') {
+          // A chain that is not available yet (a TRON network whose vaults
+          // are not live) can never be paid from: refuse the request here
+          // instead of opening a payment the wallet cannot make.
+          if (
+            typeof request.data.params.chain === 'string' &&
+            blockchains[request.data.params.chain] &&
+            !isChainAvailable(request.data.params.chain)
+          ) {
+            rejectWith(t('home:sspConnect.chain_not_live'));
+            return;
+          }
           // A TRON vault Op carries no memo, so a payment message could not
           // be attached. Reject instead of silently dropping it — a merchant
           // may rely on the message to match the payment.

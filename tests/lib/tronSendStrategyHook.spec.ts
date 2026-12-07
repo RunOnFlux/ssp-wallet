@@ -521,6 +521,101 @@ describe('useTronSendStrategy', () => {
     expect(view.totalDisplay).toBe('100');
   });
 
+  it('send-max: a higher fee on the quote for the max amount lowers the amount instead of rejecting', async () => {
+    // The max quote announces a 6.3 TRX fee (maxSendable 93.7), but the quote
+    // for sending 93.7 costs 7 TRX: 93.7 + 7 > 100.
+    m.quote.mockImplementation(async (req) =>
+      req.max
+        ? quote({ maxSendable: { token: 'TRX', amount: '93700000' } })
+        : quote({
+            fee: {
+              token: T.TRX_FEE_TOKEN,
+              amount: '7000000',
+              recipient: COLLECTOR,
+            },
+            feeOptions: [{ token: T.TRX_FEE_TOKEN, amount: '7000000' }],
+          }),
+    );
+    await mount();
+    await act(async () => view.receiver.set(RECIPIENT));
+    await flush();
+    await act(async () => view.amount.onMax());
+    await flush(120);
+    // amount + the fee that will be signed is exactly the balance
+    expect(view.amount.value).toBe('93');
+    expect(view.feeDisplay).toBe('7');
+    expect(view.totalDisplay).toBe('100');
+    expect(view.amount.status).toBe('success');
+    expect(view.feeReady).toBe(true);
+    expect(view.validateCompose()).toBeNull();
+
+    await submit();
+    expect(m.toast).not.toHaveBeenCalled();
+    expect(m.post).toHaveBeenCalledTimes(1);
+    const payload = JSON.parse(postedAction().payload);
+    expect(payload.op.calls[0].value).toBe('93000000');
+    expect(payload.op.fee.amount).toBe('7000000');
+  });
+
+  it('send-max signs the very quote the max amount was verified against', async () => {
+    // Every quote for the max amount carries a different nonce: the Op must
+    // use the one that was checked against the balance, not a later one.
+    let n = 20;
+    m.quote.mockImplementation(async (req) =>
+      req.max
+        ? quote({ maxSendable: { token: 'TRX', amount: '93700000' } })
+        : quote({ nonce: String(n++) }),
+    );
+    await mount();
+    await act(async () => view.receiver.set(RECIPIENT));
+    await flush();
+    await act(async () => view.amount.onMax());
+    await flush(120);
+    expect(view.amount.value).toBe('93.7');
+    // one max quote + one verification quote, and no third one afterwards
+    expect(m.quote.mock.calls.filter(([r]) => !r.max)).toHaveLength(1);
+    await submit();
+    expect(JSON.parse(postedAction().payload).op.nonce).toBe('20');
+  });
+
+  it('the fee choice shown is the fee that is signed, whatever feeOptions says', async () => {
+    // feeOptions claims 1 TRX; the quoted (signed) fee is 30 TRX.
+    m.quote.mockImplementation(async () =>
+      quote({
+        fee: {
+          token: T.TRX_FEE_TOKEN,
+          amount: '30000000',
+          recipient: COLLECTOR,
+        },
+        feeOptions: [
+          { token: T.TRX_FEE_TOKEN, amount: '1000000' },
+          { token: USDT, amount: '3500000' },
+        ],
+      }),
+    );
+    await mount();
+    await compose(USDT, '25');
+    const radios = [];
+    const walk = (node) => {
+      if (!node || typeof node !== 'object') return;
+      if (Array.isArray(node)) return node.forEach(walk);
+      if (!isValidElement(node)) return;
+      if (node.props?.value !== undefined && node.key != null) {
+        radios.push(node);
+      }
+      walk(node.props?.children);
+    };
+    walk(view.feeSection);
+    const trx = radios.find((r) => r.props.value === T.TRX_FEE_TOKEN);
+    expect(trx).toBeTruthy();
+    expect(String(trx.props.children)).toContain('30 TRX');
+    expect(String(trx.props.children)).not.toContain('1 TRX');
+    // the other offer is still shown
+    expect(radios.some((r) => r.props.value === USDT)).toBe(true);
+    // and the review step shows the same fee
+    expect(view.feeDisplay).toBe('30');
+  });
+
   it('not live (sponsor/fee collector unpinned): nothing is quoted or sent', async () => {
     m.net = m.notLive;
     await mount();

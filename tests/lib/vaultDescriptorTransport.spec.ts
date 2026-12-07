@@ -152,7 +152,8 @@ describe('enterprise vault dialogs (VD-3 / VD-4)', () => {
       signTx.indexOf('const handleCancel = () =>'),
     );
     const firstCommit = handleSign.indexOf('commitVaultPin();');
-    expect(handleSign.match(/commitVaultPin\(\);/g)).toHaveLength(5);
+    // 5 + the two TRON branches (key_only forward, digest signature).
+    expect(handleSign.match(/commitVaultPin\(\);/g)).toHaveLength(7);
     expect(
       handleSign.indexOf('vaultGate.commitPin(signTimeVault)'),
     ).toBeGreaterThan(
@@ -183,6 +184,16 @@ describe('enterprise vault dialogs (VD-3 / VD-4)', () => {
         handleSign.indexOf('signVaultUtxoInputs(vaultXpriv)'),
       ),
     ).toBeGreaterThan(-1);
+    // TRON: pinned after the Op re-verified and our leaf is a signer, right
+    // before the digest is signed.
+    const tronSign = handleSign.indexOf(
+      'signTronDigest(keypair.privKey, verified.digest)',
+    );
+    const tronCommit = handleSign.lastIndexOf('commitVaultPin();', tronSign);
+    expect(tronSign).toBeGreaterThan(-1);
+    expect(tronCommit).toBeGreaterThan(
+      handleSign.indexOf('verified.config.signers.includes(ownSigner)'),
+    );
     // Pin-on-confirm is reserved for enterprise_vault_address.
     const hook = read('hooks/useVaultDescriptorGate.ts');
     expect(hook).toContain("pinTiming = 'on_sign'");

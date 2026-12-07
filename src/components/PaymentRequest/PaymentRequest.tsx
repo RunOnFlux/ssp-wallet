@@ -22,6 +22,7 @@ import {
 } from '../../types';
 import { useAppSelector, useAppDispatch } from '../../hooks';
 import { generateMultisigAddress } from '../../lib/wallet.ts';
+import { isChainAvailable } from '../../lib/tron';
 
 import {
   setAddress,
@@ -89,6 +90,13 @@ function PaymentRequest(props: {
   useEffect(() => {
     console.log('chain switch effect');
     if (!chainToSwitch) return;
+    // Never enter a chain that is not available (defence in depth: handleOk
+    // refuses it first), whatever is in storage for it.
+    if (!isChainAvailable(chainToSwitch)) {
+      displayMessage('error', t('home:chainSelect.unable_switch_chain'));
+      setChainToSwitch('');
+      return;
+    }
     void (async function () {
       try {
         if (xpubWallet && xpubKey) {
@@ -398,6 +406,12 @@ function PaymentRequest(props: {
       // check that chain is part of our cryptos
       if (!blockchains[chain]) {
         throw new Error(t('home:payment_request.invalid_request'));
+      }
+      // Same availability guard as every other chain switch
+      // (lib/chainSwitching switchToChain): a TRON network whose vaults are
+      // not live has no address and can never be paid from.
+      if (!isChainAvailable(chain)) {
+        throw new Error(t('home:sspConnect.chain_not_live'));
       }
       // set chain to switch to to trigger effect
       setChainToSwitch(chain);

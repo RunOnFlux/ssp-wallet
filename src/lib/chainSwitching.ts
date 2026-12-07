@@ -85,7 +85,9 @@ export async function switchToChain(
 ): Promise<void> {
   // A TRON network whose vaults are not live yet (SDK factory/implementation/
   // sponsor/fee collector unpinned) has no derivable vault address: it is
-  // shown as unavailable and never entered, whichever caller asks.
+  // shown as unavailable and never entered through this function. Payment
+  // requests switch chains on their own (PaymentRequest.tsx) and apply the
+  // same isChainAvailable guard there and in sspConnectContext ('pay').
   if (!isChainAvailable(targetChain)) {
     throw new Error(`${targetChain} is not available yet`);
   }

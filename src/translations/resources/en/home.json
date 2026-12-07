@@ -617,7 +617,8 @@
     "requested_by": "Request from",
     "embedded_frame": "Embedded in {{top}}",
     "tron_message_unsupported": "Message signing is not supported for TRON.",
-    "tron_pay_message_unsupported": "TRON payments cannot carry a message. Request the payment without one."
+    "tron_pay_message_unsupported": "TRON payments cannot carry a message. Request the payment without one.",
+    "chain_not_live": "This network is not available in SSP Wallet yet."
   },
   "vaultDescriptor": {
     "verifying": "Verifying the vault on this device…",
@@ -638,6 +639,8 @@
     "pin_mode": "Signing mode",
     "pin_threshold": "Approvals required",
     "pin_threshold_value": "{{m}} of {{n}} signers",
+    "pin_tron_contract": "TRON contract vault",
+    "pin_tron_contract_value": "{{m}} of {{n}} keys must sign",
     "pin_members": "Signers (WK identities)",
     "pin_you": "you",
     "pin_tap_hint": "Tap an identity to show it in full.",

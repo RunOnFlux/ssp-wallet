@@ -21,7 +21,7 @@
  *   - While the SDK has no deployment pinned (isTronLive false) nothing can be
  *     sent: the screen says "TRON vaults are not live yet".
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from '../../lib/toast';
 import { useNavigate, useLocation } from 'react-router';
 import { Alert, Checkbox, Form, Modal, Radio, Typography } from 'antd';
@@ -58,6 +58,7 @@ import {
   tronCallsToJson,
   tronConsumerConfig,
   tronConsumerVault,
+  tronFeeChoices,
   tronNetwork,
   tronTransferCall,
   tronUnits,
@@ -111,6 +112,11 @@ interface QuoteState {
 /** Quotes closer than this to their deadline are refreshed, never signed. */
 const QUOTE_MIN_REMAINING_SECONDS = 120n;
 const QUOTE_DEBOUNCE_MS = 500;
+/**
+ * Send-max: how often the amount is lowered and re-quoted when the quote for
+ * the max amount carries a higher fee than the max quote announced.
+ */
+const MAX_REQUOTE_ROUNDS = 3;
 
 export function useTronSendStrategy(): SendStrategyView {
   const dispatch = useAppDispatch();
@@ -175,6 +181,11 @@ export function useTronSendStrategy(): SendStrategyView {
     deadline: bigint;
   } | null>(null);
   const [outstandingRefresh, setOutstandingRefresh] = useState(0);
+  // Send-max: the quote the max amount was computed from AND verified against
+  // (amount + its fee fits the balance). The compose/review screens and the
+  // signed Op use exactly this quote, so a max send cannot reject itself
+  // because a second quote came back with another fee.
+  const maxBoundQuote = useRef<QuoteState | null>(null);
 
   const [openConfirmTx, setOpenConfirmTx] = useState(false);
   const [openTxSent, setOpenTxSent] = useState(false);
@@ -386,6 +397,20 @@ export function useTronSendStrategy(): SendStrategyView {
       setQuoteLoading(false);
       return;
     }
+    if (maxBoundQuote.current?.key === inputKey) {
+      // Send-max already holds the verified quote for exactly these inputs.
+      setQuote(maxBoundQuote.current);
+      setQuoteError(null);
+      setQuoteLoading(false);
+      return;
+    }
+    if (useMaximum && assetBalance !== null && assetBalance > 0n) {
+      // Send-max is working out the amount and its quote (effect below).
+      setQuote(null);
+      setQuoteError(null);
+      setQuoteLoading(true);
+      return;
+    }
     let cancelled = false;
     setQuoteLoading(true);
     const key = inputKey;
@@ -422,7 +447,16 @@ export function useTronSendStrategy(): SendStrategyView {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [live, selfPay, vaultConfig, inputKey, sender, quoteRefresh]);
+  }, [
+    live,
+    selfPay,
+    vaultConfig,
+    inputKey,
+    sender,
+    quoteRefresh,
+    useMaximum,
+    assetBalance,
+  ]);
 
   const activeQuote =
     !selfPay && quote && quote.key === inputKey ? quote.quote : null;
@@ -469,8 +503,12 @@ export function useTronSendStrategy(): SendStrategyView {
     });
 
   // Send-max: quote the whole balance and take the relay's maxSendable
-  // (balance − fee for a same-asset fee, the full balance otherwise).
+  // (balance − fee for a same-asset fee, the full balance otherwise), then
+  // quote THAT amount and require amount + its fee to fit the balance. A
+  // higher fee lowers the amount and is quoted again; the quote that fits is
+  // the one shown and signed (maxBoundQuote).
   useEffect(() => {
+    maxBoundQuote.current = null;
     if (!useMaximum || assetBalance === null) return;
     let cancelled = false;
     const setMax = (base: bigint) => {
@@ -479,47 +517,99 @@ export function useTronSendStrategy(): SendStrategyView {
       setSendingAmount(units);
       form.setFieldValue('amount', units);
     };
+    // Give up on binding: show the amount and let the normal quote take over.
+    const handOver = (base: bigint) => {
+      if (cancelled) return;
+      setMax(base);
+      setUseMaximum(false);
+    };
     if (selfPay || !vaultConfig || !receiverValid || assetBalance === 0n) {
       setMax(assetBalance);
       return;
     }
+    const ask = (amount: bigint, max: boolean) =>
+      requestTronQuote({
+        chain: activeChain,
+        signers: [...vaultConfig.signers],
+        threshold: vaultConfig.threshold,
+        calls: tronCallsToJson([
+          tronTransferCall(txToken, receiverTrimmed, amount),
+        ]),
+        ...(feeTokenChoice ? { feeToken: feeTokenChoice } : {}),
+        ...(max ? { max: { token: txToken || 'TRX' } } : {}),
+      });
+    const fitsWith = (q: TronQuote) =>
+      tronMaxSendable({
+        balance: assetBalance,
+        assetContract: txToken,
+        fee: { token: q.fee.token, amount: BigInt(q.fee.amount) },
+      });
     void (async () => {
+      let candidate = assetBalance;
       try {
         // Exactly one transfer of the full balance + `max` (contract §4):
         // the relay answers with maxSendable = balance − fee (same token).
-        const q = await requestTronQuote({
-          chain: activeChain,
-          signers: [...vaultConfig.signers],
-          threshold: vaultConfig.threshold,
-          calls: tronCallsToJson([
-            tronTransferCall(txToken, receiverTrimmed, assetBalance),
-          ]),
-          ...(feeTokenChoice ? { feeToken: feeTokenChoice } : {}),
-          max: { token: txToken || 'TRX' },
+        const first = await ask(assetBalance, true);
+        if (cancelled) return;
+        candidate = tronMaxSendable({
+          balance: assetBalance,
+          assetContract: txToken,
+          fee: { token: first.fee.token, amount: BigInt(first.fee.amount) },
+          ...(first.maxSendable ? { maxSendable: first.maxSendable } : {}),
         });
-        setMax(
-          tronMaxSendable({
-            balance: assetBalance,
-            assetContract: txToken,
-            fee: { token: q.fee.token, amount: BigInt(q.fee.amount) },
-            ...(q.maxSendable ? { maxSendable: q.maxSendable } : {}),
-          }),
-        );
+        if (first.vault !== sender || !first.sponsorAvailable) {
+          handOver(candidate);
+          return;
+        }
+        for (let round = 0; round < MAX_REQUOTE_ROUNDS; round++) {
+          if (candidate <= 0n) break;
+          const q = await ask(candidate, false);
+          if (cancelled) return;
+          if (q.vault !== sender || !q.sponsorAvailable) break;
+          const fits = fitsWith(q);
+          if (candidate <= fits) {
+            // amount + this quote's fee fits: this is the quote to sign.
+            const bound: QuoteState = {
+              key: `${receiverTrimmed}|${txToken}|${candidate.toString()}|${feeTokenChoice ?? ''}`,
+              quote: q,
+            };
+            maxBoundQuote.current = bound;
+            setQuote(bound);
+            setQuoteError(null);
+            setQuoteLoading(false);
+            setMax(candidate);
+            return;
+          }
+          // The fee for this amount is higher than announced: lower the
+          // amount to what fits and quote again.
+          candidate = fits;
+        }
+        handOver(candidate > 0n ? candidate : 0n);
       } catch (error) {
         console.log('[SendTRON] max quote error', error);
-        setMax(
-          tronMaxSendable({
-            balance: assetBalance,
-            assetContract: txToken,
-            fee,
-          }),
+        handOver(
+          candidate === assetBalance
+            ? tronMaxSendable({
+                balance: assetBalance,
+                assetContract: txToken,
+                fee,
+              })
+            : candidate,
         );
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [useMaximum, assetBalance, txToken, selfPay, receiverTrimmed]);
+  }, [
+    useMaximum,
+    assetBalance,
+    txToken,
+    selfPay,
+    receiverTrimmed,
+    feeTokenChoice,
+    quoteRefresh,
+  ]);
 
   // Socket-delivered txid (SSP Key broadcast through the relay sponsor, or
   // self-submitted) — filtered by chain.
@@ -882,9 +972,14 @@ export function useTronSendStrategy(): SendStrategyView {
       : null;
   const feeIsNative = !fee || fee.token === TRON_TRX_FEE_TOKEN;
 
-  const feeOptions = (activeQuote?.feeOptions ?? []).filter(
-    (o) => o.token === TRON_TRX_FEE_TOKEN || o.token === usdtContract,
-  );
+  // The choices shown: the quoted fee itself (what gets signed) first, then
+  // the relay's other offers. The selected label is always the signed fee.
+  const feeOptions = activeQuote
+    ? tronFeeChoices(
+        activeQuote,
+        [TRON_TRX_FEE_TOKEN, usdtContract].filter(Boolean),
+      )
+    : [];
   const usdtFeeSelected =
     !!activeQuote && activeQuote.fee.token === usdtContract;
 

@@ -27,6 +27,26 @@ vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (k) => k }),
 }));
 
+// TRON is not deployed (SDK pins null). `m.live` injects the vectors' test
+// network so the "live" behaviour can be exercised; false = the real pins.
+const m = vi.hoisted(() => ({ live: true }));
+vi.mock('@runonflux/tron-multisig', async (importOriginal) => {
+  const actual = await importOriginal();
+  const vectorNet = actual.getNetwork({
+    ...actual.NETWORKS.mainnet,
+    name: 'ssp-vectors',
+    factory: 'THEmkXNjoxz6zj7wDBtXRd1DCYeLTvRYSB',
+    implementation: 'TJEfVHrNkFfPdyNVFmY8cvJPm77rDQfSn3',
+    sponsor: 'TJEfVHrNkFfPdyNVFmY8cvJPm77rDQfSn3',
+    feeCollector: 'TFhcYVArFkJW6bPUDid4AFCAjKmh6Ez3vv',
+  });
+  return {
+    ...actual,
+    getNetwork: (n) =>
+      n === 'mainnet' && m.live ? vectorNet : actual.getNetwork(n),
+  };
+});
+
 import {
   SspConnectProvider,
   SspConnectContext,
@@ -69,6 +89,7 @@ beforeEach(async () => {
   vi.spyOn(console, 'log').mockImplementation(() => {});
   sendMessage = vi.fn(async () => undefined);
   listener = undefined;
+  m.live = true;
   window.chrome = {
     runtime: {
       sendMessage,
@@ -149,6 +170,37 @@ describe('SSP Connect — TRON', () => {
     expect(ctx.type).toBe('pay');
     expect(ctx.chain).toBe('tron');
     expect(ctx.contract).toBe(USDT);
+  });
+
+  it('refuses a tron payment while TRON is not live (SDK pins null)', async () => {
+    m.live = false;
+    await request('pay', {
+      chain: 'tron',
+      address: VAULT,
+      amount: '5',
+      contract: USDT,
+    });
+    expect(errors()).toEqual([
+      'common:request_rejected: home:sspConnect.chain_not_live',
+    ]);
+    expect(ctx.type).toBe('');
+    expect(ctx.chain).not.toBe('tron');
+  });
+
+  it('refuses a tronNile payment: Nile is not pinned', async () => {
+    await request('pay', { chain: 'tronNile', address: VAULT, amount: '5' });
+    expect(errors()).toEqual([
+      'common:request_rejected: home:sspConnect.chain_not_live',
+    ]);
+    expect(ctx.type).toBe('');
+  });
+
+  it('a payment on another chain is unaffected by the TRON guard', async () => {
+    m.live = false;
+    await request('pay', { chain: 'btc', address: 'bc1qxyz', amount: '1' });
+    expect(errors()).toEqual([]);
+    expect(ctx.type).toBe('pay');
+    expect(ctx.chain).toBe('btc');
   });
 
   it('refuses a TRC-20 contract that is not whitelisted (case-sensitive)', async () => {

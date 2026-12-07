@@ -75,7 +75,7 @@ export const TRON_ENTERPRISE_FEE_CAP_TRX = 300_000_000n;
  */
 export const TRON_SELF_PAY_NONCE_WORD = 1n << 20n;
 
-/** At most this many history rows are served per source (TronGrid cap). */
+/** TronGrid's page size cap (rows per request). */
 export const TRON_HISTORY_MAX = 200;
 /** Incoming TRX below 0.1 TRX is address-poisoning dust (contract §5.8). */
 export const TRON_TRX_DUST_SUN = 100_000n;
@@ -315,6 +315,9 @@ export function signTronDigest(
 
 /** Whole node exchange (headers and body): a stalled node must not leave a send spinning. */
 export const TRON_NODE_TIMEOUT_MS = 30_000;
+
+/** Relay quote and TronGrid history requests: never left hanging. */
+export const TRON_HTTP_TIMEOUT_MS = 30_000;
 
 /**
  * `fetchImpl` bounded by `timeoutMs`. The body is read inside the timeout too,
@@ -567,6 +570,26 @@ export function parseTronQuote(data: unknown): TronQuote {
   if (typeof data.unavailableReason === 'string' && data.unavailableReason) {
     quote.unavailableReason = data.unavailableReason.slice(0, 300);
   }
+  // The fee that gets SIGNED is `fee`; `feeOptions` only labels the choice.
+  // An option for the quoted fee token must therefore state exactly the
+  // quoted amount, and a token may be offered once — otherwise the compose
+  // screen could show one fee and the Op carry another.
+  const seenOptionTokens = new Set<string>();
+  for (const option of quote.feeOptions) {
+    if (seenOptionTokens.has(option.token)) {
+      throw new TronError('QUOTE_INVALID', 'quote offers a fee token twice');
+    }
+    seenOptionTokens.add(option.token);
+    if (
+      option.token === quote.fee.token &&
+      option.amount !== quote.fee.amount
+    ) {
+      throw new TronError(
+        'QUOTE_INVALID',
+        'quote fee options disagree with the quoted fee',
+      );
+    }
+  }
   if (isObj(data.maxSendable)) {
     quote.maxSendable = {
       token:
@@ -577,6 +600,28 @@ export function parseTronQuote(data: unknown): TronQuote {
     };
   }
   return quote;
+}
+
+/**
+ * The fee choices to SHOW for a quote: the quoted fee itself (the one that is
+ * signed, always first and always with the quoted amount), then the relay's
+ * other offers, one per allowed token. The selected label can never differ
+ * from the fee in the Op, whatever `feeOptions` says.
+ */
+export function tronFeeChoices(
+  quote: Pick<TronQuote, 'fee' | 'feeOptions'>,
+  allowedTokens: readonly string[],
+): { token: string; amount: string }[] {
+  const out = [{ token: quote.fee.token, amount: quote.fee.amount }];
+  const seen = new Set<string>([quote.fee.token]);
+  for (const option of quote.feeOptions) {
+    if (seen.has(option.token) || !allowedTokens.includes(option.token)) {
+      continue;
+    }
+    seen.add(option.token);
+    out.push({ token: option.token, amount: option.amount });
+  }
+  return out;
 }
 
 /** `POST /v1/tron/quote` (standard `{status, data}` envelope). */
@@ -603,6 +648,8 @@ export async function requestTronQuote(
     res = await axios.post<{ status?: string; data?: unknown }>(
       `https://${sspConfig().relay}/v1/tron/quote`,
       body,
+      // A stalled relay must not leave the fee "loading" forever.
+      { timeout: TRON_HTTP_TIMEOUT_MS },
     );
   } catch (error) {
     // A refusal may also arrive as an HTTP error carrying the envelope
@@ -1875,30 +1922,176 @@ export function buildTronHistory(p: {
   return rows.sort((a, b) => b.timestamp - a.timestamp);
 }
 
-async function tronGridList<R>(
+/** Page size of every TronGrid v1 list (its maximum). */
+const TRON_GRID_PAGE = TRON_HISTORY_MAX;
+/**
+ * Vault events are paged this deep (pages of 200) to cover the transfer rows
+ * being shown. An Op emits two or three events, so this covers thousands of
+ * Ops — far more than the transfer rows any call serves.
+ */
+export const TRON_EVENT_MAX_PAGES = 25;
+/** Rows per source served to the full-history export (CSV). */
+export const TRON_HISTORY_EXPORT_MAX = 1000;
+
+/**
+ * Up to `maxRows` rows of a TronGrid v1 list, following its `meta.fingerprint`
+ * cursor. `keepGoing` (called after every page with all rows so far) can stop
+ * early. `truncated` tells whether more rows existed than were fetched.
+ */
+async function tronGridRows<R>(
   chain: string,
   path: string,
   params: Record<string, string | number | boolean>,
-): Promise<R[]> {
-  try {
-    const res = await axios.get<{ data?: unknown }>(
-      `${tronApiBase(chain)}${path}`,
-      { params },
-    );
-    return Array.isArray(res.data?.data) ? (res.data.data as R[]) : [];
-  } catch (error) {
-    // A never-used vault address can 404 on some TronGrid routes.
-    const status = (error as { response?: { status?: number } })?.response
-      ?.status;
-    if (status === 404) return [];
-    throw error;
+  maxRows: number,
+  keepGoing?: (rows: R[]) => boolean,
+): Promise<{ rows: R[]; truncated: boolean }> {
+  const rows: R[] = [];
+  let fingerprint: string | undefined;
+  for (;;) {
+    const limit = Math.max(1, Math.min(TRON_GRID_PAGE, maxRows - rows.length));
+    let page: R[];
+    let next: string | undefined;
+    try {
+      const res = await axios.get<{
+        data?: unknown;
+        meta?: { fingerprint?: unknown };
+      }>(`${tronApiBase(chain)}${path}`, {
+        params: { ...params, limit, ...(fingerprint ? { fingerprint } : {}) },
+        timeout: TRON_HTTP_TIMEOUT_MS,
+      });
+      page = Array.isArray(res.data?.data) ? (res.data.data as R[]) : [];
+      const fp = res.data?.meta?.fingerprint;
+      next = typeof fp === 'string' && fp ? fp : undefined;
+    } catch (error) {
+      // A never-used vault address can 404 on some TronGrid routes.
+      const status = (error as { response?: { status?: number } })?.response
+        ?.status;
+      if (status === 404 && rows.length === 0) {
+        return { rows, truncated: false };
+      }
+      throw error;
+    }
+    rows.push(...page);
+    if (!next || page.length === 0) return { rows, truncated: false };
+    if (rows.length >= maxRows) return { rows, truncated: true };
+    if (keepGoing && !keepGoing(rows)) return { rows, truncated: true };
+    fingerprint = next;
   }
 }
 
 /**
+ * The oldest block timestamp among the rows that claim to be SENT by the
+ * vault, or null when there is none. Those are the rows that need the vault's
+ * own `Executed` event to be shown.
+ */
+function oldestOutgoingTimestamp(
+  vault: string,
+  trc20: TronGridTrc20[],
+  internal: TronGridInternal[],
+): number | null {
+  let oldest: number | null = null;
+  const see = (from: unknown, timestamp: unknown) => {
+    if (toAddress(from) !== vault) return;
+    const ts = toNum(timestamp);
+    if (ts > 0 && (oldest === null || ts < oldest)) oldest = ts;
+  };
+  for (const r of trc20) see(r.from, r.block_timestamp);
+  for (const r of internal) see(r.from_address, r.block_timestamp);
+  return oldest;
+}
+
+/**
+ * The vault's own events, newest first, paged INDEPENDENTLY of the transfer
+ * sources and as deep as the oldest outgoing transfer row being shown.
+ *
+ * An outgoing row is only shown with the vault's `Executed` event of the same
+ * transaction (anything else is a spoof). A sponsored Op emits at least two
+ * events (`Executed` + `FeePaid`), so asking for as many events as transfer
+ * rows covered only about half of them — the older genuine sends were then
+ * dropped as "spoofed". Events are therefore paged until they reach back
+ * past the oldest outgoing row (or run out).
+ */
+async function fetchTronVaultEvents(
+  address: string,
+  chain: string,
+  coverBackTo: number | null,
+): Promise<TronGridEvent[]> {
+  const { rows, truncated } = await tronGridRows<TronGridEvent>(
+    chain,
+    `/v1/contracts/${address}/events`,
+    { only_confirmed: true, order_by: 'block_timestamp,desc' },
+    TRON_EVENT_MAX_PAGES * TRON_GRID_PAGE,
+    (soFar) => {
+      // No outgoing row to cover: the newest page is enough (fee-only rows).
+      if (coverBackTo === null) return false;
+      // Strictly older: events sharing the boundary timestamp may continue
+      // on the next page.
+      const last = toNum(soFar[soFar.length - 1]?.block_timestamp);
+      return !(last > 0 && last < coverBackTo);
+    },
+  );
+  if (truncated && coverBackTo !== null) {
+    const last = toNum(rows[rows.length - 1]?.block_timestamp);
+    if (!(last > 0 && last < coverBackTo)) {
+      console.log(
+        '[TRON] vault events do not reach back to the oldest outgoing row; older sends stay hidden',
+      );
+    }
+  }
+  return rows;
+}
+
+async function fetchTronHistoryRows(
+  address: string,
+  chain: string,
+  rowsPerSource: number,
+): Promise<transaction[]> {
+  const confirmed = { only_confirmed: true };
+  const [trc20, internal, transfers, imported] = await Promise.all([
+    tronGridRows<TronGridTrc20>(
+      chain,
+      `/v1/accounts/${address}/transactions/trc20`,
+      confirmed,
+      rowsPerSource,
+    ),
+    tronGridRows<TronGridInternal>(
+      chain,
+      `/v1/accounts/${address}/internal-transactions`,
+      confirmed,
+      rowsPerSource,
+    ),
+    tronGridRows<TronGridTransaction>(
+      chain,
+      `/v1/accounts/${address}/transactions`,
+      { ...confirmed, only_to: true, search_internal: false },
+      rowsPerSource,
+    ),
+    localForage
+      .getItem<Token[]>(`imported-tokens-${chain}`)
+      .then((v) => v ?? [])
+      .catch(() => [] as Token[]),
+  ]);
+  const events = await fetchTronVaultEvents(
+    address,
+    chain,
+    oldestOutgoingTimestamp(address, trc20.rows, internal.rows),
+  );
+  return buildTronHistory({
+    vault: address,
+    chain,
+    events,
+    trc20: trc20.rows,
+    internal: internal.rows,
+    transfers: transfers.rows,
+    importedTokens: imported,
+  });
+}
+
+/**
  * History rows [from, to) for a vault, newest first, from TronGrid v1 (via
- * api-tron.sspwallet.io). TronGrid pages by cursor, so each source serves at
- * most TRON_HISTORY_MAX rows and the merged list is sliced.
+ * api-tron.sspwallet.io). Each transfer source serves `to` rows (cursor
+ * paged); the vault's events are paged separately, as deep as those rows
+ * reach (fetchTronVaultEvents), and the merged list is sliced.
  */
 export async function fetchTronTransactions(
   address: string,
@@ -1906,44 +2099,24 @@ export async function fetchTronTransactions(
   from = 0,
   to = 50,
 ): Promise<transaction[]> {
-  if (from >= TRON_HISTORY_MAX) return [];
-  const limit = Math.max(1, Math.min(TRON_HISTORY_MAX, to));
-  const confirmed = { only_confirmed: true, limit };
-  const [events, trc20, internal, transfers, imported] = await Promise.all([
-    tronGridList<TronGridEvent>(chain, `/v1/contracts/${address}/events`, {
-      ...confirmed,
-      order_by: 'block_timestamp,desc',
-    }),
-    tronGridList<TronGridTrc20>(
-      chain,
-      `/v1/accounts/${address}/transactions/trc20`,
-      confirmed,
-    ),
-    tronGridList<TronGridInternal>(
-      chain,
-      `/v1/accounts/${address}/internal-transactions`,
-      confirmed,
-    ),
-    tronGridList<TronGridTransaction>(
-      chain,
-      `/v1/accounts/${address}/transactions`,
-      { ...confirmed, only_to: true, search_internal: false },
-    ),
-    localForage
-      .getItem<Token[]>(`imported-tokens-${chain}`)
-      .then((v) => v ?? [])
-      .catch(() => [] as Token[]),
-  ]);
-  const rows = buildTronHistory({
-    vault: address,
-    chain,
-    events,
-    trc20,
-    internal,
-    transfers,
-    importedTokens: imported,
-  });
+  if (from >= TRON_HISTORY_EXPORT_MAX) return [];
+  const rowsPerSource = Math.max(1, Math.min(TRON_HISTORY_EXPORT_MAX, to));
+  const rows = await fetchTronHistoryRows(address, chain, rowsPerSource);
   return rows.slice(from, to);
+}
+
+/**
+ * The whole history the wallet can serve (CSV export): up to
+ * TRON_HISTORY_EXPORT_MAX rows of every source in ONE pass. The generic
+ * "next page while the last one was full" loop cannot be used for TRON: a
+ * merged page is shorter than its sources whenever dust, zero-value or
+ * spoofed rows are dropped, which would end the export early.
+ */
+export async function fetchAllTronTransactions(
+  address: string,
+  chain: string,
+): Promise<transaction[]> {
+  return fetchTronHistoryRows(address, chain, TRON_HISTORY_EXPORT_MAX);
 }
 
 /** The account (leaf) the key self-submits from, with its TRX balance. */

@@ -587,6 +587,10 @@ function EnterpriseVaultSignTx({
       evmSender: normalizedUserOp?.ok ? normalizedUserOp.op.sender : undefined,
       solMultisigPda: solDecodeState?.multisigPda,
       solVaultPda: solDecodeState?.decoded.sender || undefined,
+      // TRON: the Op's signers, threshold and vault must be the ones the
+      // verified descriptor derives (never the request's own claim).
+      tronOp: isTronChain ? tronOp : undefined,
+      tronSourceAddress: isTronChain ? sourceAddress : undefined,
     }),
     [
       isMessageSign,
@@ -594,6 +598,9 @@ function EnterpriseVaultSignTx({
       parsedInputDetails,
       normalizedUserOp,
       solDecodeState,
+      isTronChain,
+      tronOp,
+      sourceAddress,
     ],
   );
   const vaultCheck = useMemo(():
@@ -1492,11 +1499,15 @@ function EnterpriseVaultSignTx({
         if (vaultMode === 'key_only') {
           // Key-only vault: this wallet holds no signer; the Key verifies and
           // signs on its own.
+          commitVaultPin();
           signatures = [];
         } else {
           if (!verified.config.signers.includes(ownSigner)) {
             throw new Error(t('home:enterpriseVaultSignTx.tron_not_member'));
           }
+          // Every check passed: pin a first-sight vault right before the key
+          // is used, like every other chain family.
+          commitVaultPin();
           const signature = signTronDigest(keypair.privKey, verified.digest);
           signatures = [`0x${Buffer.from(signature).toString('hex')}`];
         }

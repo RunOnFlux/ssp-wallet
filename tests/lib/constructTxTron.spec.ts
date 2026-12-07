@@ -253,6 +253,7 @@ describe('Sponsored quote checks (the key would refuse these)', () => {
             amount: '30000001',
             recipient: FEE_COLLECTOR,
           },
+          feeOptions: [],
         }),
       ),
     ).toThrow(expect.objectContaining({ code: 'FEE_TOO_HIGH' }));
@@ -260,6 +261,7 @@ describe('Sponsored quote checks (the key would refuse these)', () => {
       build(
         quoteFor({
           fee: { token: USDT, amount: '8000001', recipient: FEE_COLLECTOR },
+          feeOptions: [],
         }),
       ),
     ).toThrow(expect.objectContaining({ code: 'FEE_TOO_HIGH' }));
@@ -267,6 +269,7 @@ describe('Sponsored quote checks (the key would refuse these)', () => {
     const op = build(
       quoteFor({
         fee: { token: USDT, amount: '8000000', recipient: FEE_COLLECTOR },
+        feeOptions: [],
       }),
     );
     expect(op.fee).toMatchObject({ token: USDT, amount: 8000000n });
