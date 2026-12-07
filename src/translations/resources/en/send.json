@@ -90,6 +90,7 @@
   "continue": "Continue",
   "back": "Back",
   "review_to": "To",
+  "review_tex_transparent": "TEX address (transparent-only). Block explorers and older SSP Key versions show it in its transparent form:",
   "review_amount": "Amount",
   "network_fee": "Network Fee",
   "network_fee_max": "Max Network Fee",
@@ -144,5 +145,15 @@
   "tron_refused_pending_desc": "A payment you signed earlier is not confirmed on chain yet (it may have been refused, failed or still be on its way) and stays valid until {{time}}. This send reuses its nonce, so only one of the two can ever execute.",
   "eta_tron": "Confirms in about a minute",
   "swap_awaiting_quote": "Waiting for an exchange rate — this updates automatically.",
-  "view_pending_approval": "View pending approval"
+  "view_pending_approval": "View pending approval",
+  "preflight_checking": "Checking transaction…",
+  "preflight_checking_desc": "Simulating it with the network so you only sign what will go through.",
+  "preflight_ok": "Checked with the network — this transaction should go through.",
+  "preflight_would_fail": "This transaction would fail",
+  "preflight_would_fail_unknown": "The network refused it without a reason.",
+  "preflight_would_fail_desc": "Sending it anyway will most likely fail and can still cost a network fee.",
+  "preflight_sign_anyway": "Sign anyway",
+  "preflight_unavailable": "Couldn't check this transaction with the network",
+  "preflight_unavailable_desc": "You can still send it; the standard gas limits are used.",
+  "preflight_retry": "Check again"
 }

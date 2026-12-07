@@ -40,6 +40,7 @@ import TxSent from '../../components/TxSent/TxSent';
 import TxRejected from '../../components/TxRejected/TxRejected';
 import { fetchAddressTransactions } from '../../lib/transactions';
 import { validateReceiverAddress } from '../../lib/addressValidation';
+import { texToTransparentAddress } from '../../lib/zcashTex';
 import { formatFiatWithSymbol } from '../../lib/currency';
 import { sspConfig } from '@storage/ssp';
 import { useTranslation } from 'react-i18next';
@@ -535,6 +536,7 @@ export function useUtxoSendStrategy(): SendStrategyView {
     path: string,
     wkIdentity: string,
     utxos: utxo[],
+    receiver?: string,
   ) => {
     const data: Record<string, unknown> = {
       action,
@@ -544,6 +546,12 @@ export function useUtxoSendStrategy(): SendStrategyView {
       wkIdentity,
       utxos,
     };
+    // ZIP 320: a Zcash TEX recipient is paid as the P2PKH output of its key
+    // hash. SSP Key shows the TEX address the user entered once it has
+    // checked that it encodes that output, instead of the t1 form.
+    if (receiver) {
+      data.receiver = receiver;
+    }
 
     // RA-2: /v1/action requires WK auth (hash of the request body included).
     // Throws instead of ever posting an unauthenticated signing request.
@@ -687,6 +695,9 @@ export function useUtxoSendStrategy(): SendStrategyView {
               wInUse,
               sspWalletKeyInternalIdentity,
               txInfo.utxos,
+              texToTransparentAddress(values.receiver, blockchainConfig.libid)
+                ? values.receiver.trim()
+                : undefined,
             );
             setTxHex(txInfo.signedTx);
             setSubmitting(false);
@@ -823,6 +834,11 @@ export function useUtxoSendStrategy(): SendStrategyView {
     : { valid: true };
   const showReceiverError =
     !!txReceiver.trim() && !receiverValidation.valid && !state.swap;
+  // ZIP 320 TEX receiver → the t1 address SSP Key will display for the output.
+  const receiverTransparentEquivalent = texToTransparentAddress(
+    txReceiver,
+    blockchainConfig.libid,
+  );
 
   // Live fiat estimate under the amount field, using the same rate path as the
   // balance display (crypto rate * fiat rate).
@@ -975,6 +991,7 @@ export function useUtxoSendStrategy(): SendStrategyView {
           : t('send:err_invalid_receiver')
         : null,
       qrEnabled: !state.swap,
+      transparentEquivalent: receiverTransparentEquivalent,
     },
     amount: {
       value: sendingAmount,

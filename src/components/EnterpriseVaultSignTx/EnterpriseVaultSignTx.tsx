@@ -25,6 +25,7 @@ import {
   type VaultDecodedTx,
 } from '../../lib/transactions';
 import VaultRiskStrip from './VaultRiskStrip';
+import { labelTexRecipients } from '../../lib/zcashTex';
 import HighlightedAddress from '../HighlightedAddress/HighlightedAddress';
 import {
   parseProposalSimulation,
@@ -51,6 +52,7 @@ import axios from 'axios';
 import utxolib from '@runonflux/utxo-lib';
 import { Buffer } from 'buffer';
 import { getLibId } from '../../lib/constructTx';
+import { applyZcashV5Prevouts, assertChainTxVersion } from '../../lib/zcashV5';
 
 import { useTranslation } from 'react-i18next';
 import { generateRequestId } from '../../lib/wkSign';
@@ -641,11 +643,26 @@ function EnterpriseVaultSignTx({
   // UTXO: recipients and change as classified against the derived vault
   // addresses (falls back to the decoder's list until the vault verified,
   // while Sign is still disabled).
-  const displayRecipients: VaultDecodedRecipient[] = vaultUtxo
+  // Typed as VaultDecodedRecipient so the per-recipient TRON fields (symbol,
+  // decimals, token contract, self-call label) survive the TEX labelling.
+  const decodedRecipients: VaultDecodedRecipient[] = vaultUtxo
     ? vaultUtxo.outputs
         .filter((output) => output.vaultAddressIndex === null)
         .map(({ address, amount }) => ({ address, amount }))
     : (decodedTx?.recipients ?? []);
+  // ZIP 320: an output paying a Zcash TEX recipient the proposal names is
+  // shown as that tex1… address (the decode names its t1 form). A named TEX
+  // recipient that no output pays blocks signing, as SSP Key does. A no-op
+  // on every chain without a TEX encoding (only Zcash has one): the
+  // recipients, TRON's included, pass through unchanged.
+  const texLabels = labelTexRecipients(
+    decodedRecipients,
+    parsedRecipients
+      .map((recipient) => recipient.address)
+      .filter((address): address is string => typeof address === 'string'),
+    chainConfig?.libid ?? '',
+  );
+  const displayRecipients = texLabels.recipients;
   const changeOutputs = vaultUtxo
     ? vaultUtxo.outputs.filter((output) => output.vaultAddressIndex !== null)
     : [];
@@ -698,6 +715,9 @@ function EnterpriseVaultSignTx({
       );
     }
     if (decodedTx?.error) return decodedTx.error;
+    if (texLabels.unpaid.length > 0) {
+      return t('home:enterpriseVaultSignTx.err_tex_not_paid');
+    }
     // An Op with only TRON vault self-calls (on-chain nonce invalidation) has
     // no recipients; its recipients were already matched against the Op.
     if (decodedTx && decodedTx.recipients.length === 0 && !isTronChain) {
@@ -999,14 +1019,39 @@ function EnterpriseVaultSignTx({
         network,
       );
 
+      assertChainTxVersion(chain as keyof cryptos, txb.tx);
+
+      const inputs = parsedInputDetails.map(
+        (detail) =>
+          detail as {
+            addressIndex?: number;
+            witnessScript?: string;
+            redeemScript?: string;
+            amount?: string;
+          },
+      );
+
+      // Zcash v5 (NU7, ZIP 244): every signature commits to the value and
+      // scriptPubKey of ALL inputs. Inputs may come from different vault
+      // addresses, so each scriptPubKey is derived from that input's own
+      // redeemScript/witnessScript (checked against the vault descriptor
+      // before signing is enabled). No-op for non-v5 transactions.
+      applyZcashV5Prevouts(
+        txb,
+        inputs.map((input) => ({
+          value: input.amount ? Number(input.amount) : 0,
+          redeemScript: input.redeemScript
+            ? Buffer.from(input.redeemScript, 'hex')
+            : undefined,
+          witnessScript: input.witnessScript
+            ? Buffer.from(input.witnessScript, 'hex')
+            : undefined,
+        })),
+      );
+
       // Sign each input with the correct per-address keypair
       for (let i = 0; i < inputCount; i++) {
-        const input = parsedInputDetails[i] as {
-          addressIndex?: number;
-          witnessScript?: string;
-          redeemScript?: string;
-          amount?: string;
-        };
+        const input = inputs[i];
         // Non-number / out-of-range indices are refused, never coerced to 0.
         const addressIndex = inputAddressIndex(input);
 
@@ -2008,6 +2053,22 @@ function EnterpriseVaultSignTx({
                         recipient.address
                       )}
                     </Text>
+                    {recipient.transparentAddress && (
+                      <Text
+                        type="secondary"
+                        data-testid="vault-sign-tex-transparent"
+                        style={{
+                          fontSize: 12,
+                          wordBreak: 'break-all',
+                          display: 'block',
+                          marginTop: 4,
+                        }}
+                      >
+                        {t('home:enterpriseVaultSignTx.tex_address_note', {
+                          address: recipient.transparentAddress,
+                        })}
+                      </Text>
+                    )}
                     {recipient.label ? (
                       // TRON vault self-call (nonce invalidation, staking).
                       <Text

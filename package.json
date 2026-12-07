@@ -2,7 +2,7 @@
   "name": "ssp-wallet",
   "description": "Secure. Simple. Powerful.",
   "private": true,
-  "version": "2.2.1",
+  "version": "2.3.0",
   "type": "module",
   "workspaces": [
     "packages/*"
@@ -49,7 +49,7 @@
     "@runonflux/flux-sdk": "1.2.0",
     "@runonflux/solana-multisig": "0.12.1",
     "@runonflux/tron-multisig": "0.1.0",
-    "@runonflux/utxo-lib": "1.0.6",
+    "@runonflux/utxo-lib": "1.1.0",
     "@scure/bip32": "2.4.0",
     "@scure/bip39": "2.4.0",
     "@solana/spl-token": "0.4.14",

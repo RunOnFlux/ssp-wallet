@@ -365,7 +365,6 @@
     "verify_words_match": "They match — continue",
     "verify_words_mismatch": "They don't match",
     "verify_words_attested": "Your SSP Key also signed these keys. Compare the words before continuing.",
-    "sync_update_key_hint": "Chain synced. Update SSP Key to the latest version so it can sign each synced chain for SSP Wallet to verify.",
     "verify_mismatch_warning": "Verification codes did not match. This vault was not activated — start the sync again to retry.",
     "verify_words_no_code_hint": "Current SSP Key versions show this code after syncing. If your SSP Key shows no code, update it and sync again instead of continuing.",
     "batch_request_selected_one": "Request {{count}} selected chain",
@@ -480,6 +479,8 @@
   },
   "enterpriseVaultSignTx": {
     "title": "Enterprise Vault Transaction Signing",
+    "tex_address_note": "TEX address (transparent-only). Block explorers show it as {{address}}",
+    "err_tex_not_paid": "The TEX recipient named by the proposal is not paid by this transaction.",
     "description": "A request to sign a vault transaction has been received. Please review the transaction details below.",
     "vault_name": "Vault",
     "org_name": "Organisation",
@@ -742,7 +743,8 @@
     "consent_info": "Kjøp og salg av kryptovalutaer tilrettelegges gjennom en tredjepartstjeneste levert av Onramper. Selv om SSP er forpliktet til å sikre høyest mulig sikkerhetsnivå for sine brukere, kan vi ikke garantere sikkerheten og personvernet til tredjepartstjenester.",
     "consent_info_2": "Jeg erkjenner de tilknyttede risikoene og ønsker å fortsette.",
     "not_available_later": "Kryptovalutatransaksjoner er for øyeblikket utilgjengelige. Prøv igjen senere.",
-    "coming_soon": "Kommer snart!"
+    "coming_soon": "Kommer snart!",
+    "not_available_region": "Not available to buy or sell in your region yet. Buy another coin and swap it instead."
   },
   "swap": {
     "swap_crypto": "Bytte Krypto",

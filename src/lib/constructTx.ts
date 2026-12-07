@@ -17,6 +17,7 @@ import {
   createSmartAccountClient,
   deepHexlify,
   UserOperationRequest_v6,
+  type ClientMiddlewareFn,
 } from '@alchemy/aa-core';
 import {
   blockbookUtxo,
@@ -46,6 +47,8 @@ import {
   verifyUtxoInputValues,
 } from './prevoutVerify';
 import { assertSolPaymasterFeeWithinCap } from './sendStrategies/sol';
+import { applyZcashV5Prevouts, assertChainTxVersion } from './zcashV5';
+import { texToTransparentAddress } from './zcashTex';
 
 const utxoCache = new LRUCache({
   max: 1000,
@@ -286,6 +289,16 @@ export function signTransaction(
       utxolib.Transaction.fromHex(txhex, network),
       network,
     );
+    assertChainTxVersion(chain, txb.tx);
+    let redeemScriptForSign: Buffer | undefined;
+    let witnessScriptForSign: Buffer | undefined;
+    if (redeemScript) {
+      redeemScriptForSign = Buffer.from(redeemScript, 'hex');
+    }
+    if (witnessScript) {
+      witnessScriptForSign = Buffer.from(witnessScript, 'hex');
+    }
+    const inputValues: number[] = [];
     for (let i = 0; i < txb.inputs.length; i += 1) {
       const hashHex = txb.tx.ins[i].hash.toString('hex');
       const hash = getValueHexBuffer(hashHex);
@@ -294,20 +307,27 @@ export function signTransaction(
       if (!utxoFound) {
         throw new Error(`Could not find value for input ${hash}:${index}`);
       }
-      let redeemScriptForSign;
-      let witnessScriptForSign;
-      if (redeemScript) {
-        redeemScriptForSign = Buffer.from(redeemScript, 'hex');
-      }
-      if (witnessScript) {
-        witnessScriptForSign = Buffer.from(witnessScript, 'hex');
-      }
+      inputValues.push(new BigNumber(utxoFound.satoshis).toNumber());
+    }
+    // Zcash v5 (NU7, ZIP 244): every signature commits to the value and
+    // scriptPubKey of ALL inputs. All inputs spend this wallet's own
+    // multisig address, so each scriptPubKey is derived from the same
+    // redeemScript/witnessScript. No-op for non-v5 transactions.
+    applyZcashV5Prevouts(
+      txb,
+      inputValues.map((value) => ({
+        value,
+        redeemScript: redeemScriptForSign,
+        witnessScript: witnessScriptForSign,
+      })),
+    );
+    for (let i = 0; i < txb.inputs.length; i += 1) {
       txb.sign(
         i,
         keyPair,
         redeemScriptForSign,
         hashType,
-        new BigNumber(utxoFound.satoshis).toNumber(),
+        inputValues[i],
         witnessScriptForSign,
       );
     }
@@ -357,6 +377,10 @@ export function buildUnsignedRawTx(
       receiver = toLegacyAddress(receiver);
       change = toLegacyAddress(change);
     }
+    // ZIP 320: a Zcash TEX address pays the P2PKH script of its key hash. Its
+    // only extra rule — no shielded inputs — always holds, as SSP spends
+    // transparent UTXOs only. utxo-lib cannot decode Bech32m, so resolve it.
+    receiver = texToTransparentAddress(receiver, libID) ?? receiver;
     const recipients = [
       {
         address: receiver,
@@ -434,19 +458,42 @@ export function buildUnsignedRawTx(
 // SSP has one sender, one receiver - usually known to sender. We can ensure higher overall fee by spending all the mandatory utxos in a case where fee rate is higher.
 // in normal scenario automatic fee would solve vast majority of cases.
 // use all utxos that are selected mandatory in pick, add another if not sufficient
-// Calculate max UTXO inputs based on chain's maxTxSize and scriptType
+// Nodes refuse to relay a transaction with more than 4000 signature
+// operations (fluxd/zcashd: MAX_STANDARD_TX_SIGOPS = MAX_BLOCK_SIGOPS / 5;
+// Bitcoin Core: MAX_STANDARD_TX_SIGOPS_COST 16000 with P2SH sigops weighted
+// x4), whatever the transaction's size. Every SSP input is a 2-of-2
+// OP_CHECKMULTISIG, which counts as 2 sigops, and outputs add up to 2 more
+// (a P2PKH recipient counts 1; P2SH change and OP_RETURN count 0). A Flux
+// send with 2300 inputs fits the 1.8 MB size limit but was rejected with
+// "bad-txns-too-many-sigops" (HTTP 400 from the explorer), so the input count
+// is capped on every chain, not only by size.
+const MAX_STANDARD_TX_SIGOPS = 4000;
+const SIGOPS_PER_INPUT = 2;
+const RESERVED_OUTPUT_SIGOPS = 2;
+export const MAX_UTXO_INPUTS = Math.floor(
+  (MAX_STANDARD_TX_SIGOPS - RESERVED_OUTPUT_SIGOPS) / SIGOPS_PER_INPUT,
+); // 1999
+
+// Calculate max UTXO inputs based on chain's maxTxSize and scriptType, never
+// above MAX_UTXO_INPUTS.
 // Uses the same size formulas as estimateUtxoTxSize (2-of-2 multisig, 2 outputs)
-function getMaxUtxoInputs(maxTxSize: number, scriptType: string): number {
+export function getMaxUtxoInputs(
+  maxTxSize: number,
+  scriptType: string,
+): number {
+  let bySize: number;
   if (scriptType === 'p2wsh') {
     // weight = (11 + 68*N + 43*2)*4 + 150*N → vSize ≈ 97 + 105.5*N, +18*N for 2nd sig
     const overhead = 97;
     const perInput = 123.5;
-    return Math.floor((maxTxSize - overhead) / perInput);
+    bySize = Math.floor((maxTxSize - overhead) / perInput);
+  } else {
+    // P2SH: 10 + 180*N + 34*2 + 72*N = 78 + 252*N bytes
+    const overhead = 78;
+    const perInput = 252;
+    bySize = Math.floor((maxTxSize - overhead) / perInput);
   }
-  // P2SH: 10 + 180*N + 34*2 + 72*N = 78 + 252*N bytes
-  const overhead = 78;
-  const perInput = 252;
-  return Math.floor((maxTxSize - overhead) / perInput);
+  return Math.min(bySize, MAX_UTXO_INPUTS);
 }
 
 function pickUtxos(
@@ -619,6 +666,13 @@ function pickUtxos(
   }
   if (selectedUtxos.length && selectedUtxos.length <= inputLimit) {
     return selectedUtxos;
+  }
+  if (selectedUtxos.length > inputLimit) {
+    // The balance covers the amount, but only with more inputs than one
+    // transaction may carry (size or sigop limit).
+    throw new Error(
+      `Transaction can not be constructed: it would need more than ${inputLimit} inputs. Send a smaller amount first, for example to yourself, to consolidate your balance.`,
+    );
   }
   throw new Error(
     'Transaction can not be constructed. Try changing the amount.',
@@ -1043,6 +1097,18 @@ interface GasEstimate {
   verificationGasLimit: string;
 }
 
+/**
+ * Extra preVerificationGas for custom call data: bundlers charge 16 gas per
+ * non-zero byte (4 per zero byte) plus 4 per 32-byte word of the UserOp.
+ * Every byte, including ABI padding, is priced as non-zero, so this is an
+ * upper bound whatever the data contains.
+ */
+export function customDataPreVerificationGas(customData: string): number {
+  const hex = customData.startsWith('0x') ? customData.slice(2) : customData;
+  const words = Math.ceil(hex.length / 2 / 32);
+  return words * 32 * 16 + words * 4;
+}
+
 export async function estimateGas(
   chain: keyof cryptos,
   sender: string,
@@ -1137,6 +1203,11 @@ export async function estimateGas(
 
   // Dynamic gas scaling for complex DeFi operations
   if (customData && customData !== '0x') {
+    // Bundlers price preVerificationGas from the UserOp's calldata, and the
+    // baselines above cover a plain transfer only. Swap / WalletConnect
+    // payloads of a few KB would otherwise ship short and be refused with
+    // "preVerificationGas is X but must be at least Y".
+    preVerificationGas += customDataPreVerificationGas(customData);
     const dataLength = customData.length;
     if (dataLength > 1000) {
       // Complex DeFi operations
@@ -1294,6 +1365,96 @@ export function assertBuiltUserOpMatches(
 }
 
 // return stringified multisig user operation
+/** Builds the SSP 2-of-2 smart account (wallet + Key) for these public keys. */
+export async function createEvmSmartAccount(
+  chain: keyof cryptos,
+  publicKeys: InstanceType<typeof accountAbstraction.types.Key>[],
+) {
+  const blockchainConfig = blockchains[chain];
+  const backendConfig = backends()[chain];
+  const combinedAddresses =
+    accountAbstraction.helpers.SchnorrHelpers.getAllCombinedAddrFromKeys(
+      publicKeys,
+      2,
+    );
+  const rpcUrl = `https://${backendConfig.node}`;
+  const transport = viemHttp(rpcUrl);
+  const CHAIN = viemChains[blockchainConfig.libid as keyof typeof viemChains];
+  const multiSigSmartAccount =
+    await accountAbstraction.accountAbstraction.createMultiSigSmartAccount({
+      transport,
+      chain: CHAIN,
+      combinedAddress: combinedAddresses,
+      salt: accountAbstraction.helpers.create2Helpers.saltToHex(
+        blockchainConfig.accountSalt,
+      ),
+      entryPoint: getEntryPoint(CHAIN),
+    });
+  return { rpcUrl, transport, CHAIN, multiSigSmartAccount };
+}
+
+/**
+ * maxFeePerGas / maxPriorityFeePerGas in wei from the gwei inputs. BSC has no
+ * base fee, so both carry the whole gas price there.
+ */
+export function evmFeeFields(
+  chain: keyof cryptos,
+  baseGasPrice: string,
+  priorityGasPrice: string,
+): { maxFeePerGas: string; maxPriorityFeePerGas: string } {
+  const priorityGas = new BigNumber(priorityGasPrice)
+    .multipliedBy(10 ** 9)
+    .toFixed(0);
+  const baseGas = new BigNumber(baseGasPrice).multipliedBy(10 ** 9).toFixed(0);
+  const maxFeePerGas = new BigNumber(baseGas).plus(priorityGas).toFixed(0);
+  return {
+    maxFeePerGas,
+    maxPriorityFeePerGas: chain === 'bsc' ? maxFeePerGas : priorityGas,
+  };
+}
+
+/**
+ * The one call a send makes from the smart account.
+ *
+ * Supplied calldata is the authoritative description of what the transaction
+ * does: re-encoding a `transfer()` on top of it would throw the caller's real
+ * recipient and amount away and send a zero-amount transfer to the token
+ * contract instead. Custom data therefore always wins over the ERC-20 path.
+ */
+export function buildRequestedEvmCall(
+  chain: keyof cryptos,
+  receiver: `0x${string}`,
+  amount: string,
+  token: `0x${string}` | '' | undefined,
+  importedTokens: Token[] = [],
+  customData?: string,
+): { target: `0x${string}`; value: bigint; data: `0x${string}` } {
+  const blockchainConfig = blockchains[chain];
+  const hasCustomData = !!customData && customData !== '0x';
+  if (token && !hasCustomData) {
+    const tokenInfo = blockchainConfig.tokens
+      .concat(importedTokens)
+      .find((x) => x.contract === token);
+    if (!tokenInfo) {
+      throw new Error('Token specifications not found');
+    }
+    const data = encodeFunctionData({
+      abi: erc20Abi,
+      functionName: 'transfer',
+      args: [receiver, parseUnits(amount, tokenInfo.decimals)],
+    });
+    return { target: token, value: BigInt(0), data };
+  }
+  // Custom data for contract calls (like WalletConnect). With a token
+  // selected the amount is denominated in that token, so it must NOT be spent
+  // as native value on a calldata pass-through.
+  return {
+    target: receiver,
+    value: token ? BigInt(0) : parseUnits(amount, blockchainConfig.decimals),
+    data: (customData || '0x') as `0x${string}`,
+  };
+}
+
 export async function constructAndSignEVMTransaction(
   chain: keyof cryptos,
   receiver: `0x${string}`,
@@ -1312,11 +1473,12 @@ export async function constructAndSignEVMTransaction(
   token?: `0x${string}` | '',
   importedTokens: Token[] = [],
   customData?: string, // For WalletConnect and custom contract calls
+  // Sign with exactly these gas values (checked with the bundler before the
+  // user approved, see evmPreflight.ts) instead of letting the SDK estimate
+  // again and clamp the result to them.
+  exactGas = false,
 ): Promise<string> {
   try {
-    const blockchainConfig = blockchains[chain];
-    const backendConfig = backends()[chain];
-    const accountSalt = blockchainConfig.accountSalt;
     const schnorrSigner1 =
       accountAbstraction.helpers.SchnorrHelpers.createSchnorrSigner(privateKey);
     const publicKey1 = schnorrSigner1.getPubKey();
@@ -1334,24 +1496,8 @@ export async function constructAndSignEVMTransaction(
       ),
     };
     const publicKeys = [publicKey1, publicKey2];
-    const combinedAddresses =
-      accountAbstraction.helpers.SchnorrHelpers.getAllCombinedAddrFromKeys(
-        publicKeys,
-        2,
-      );
-
-    const rpcUrl = `https://${backendConfig.node}`;
-
-    const transport = viemHttp(rpcUrl);
-    const CHAIN = viemChains[blockchainConfig.libid as keyof typeof viemChains];
-    const multiSigSmartAccount =
-      await accountAbstraction.accountAbstraction.createMultiSigSmartAccount({
-        transport,
-        chain: CHAIN,
-        combinedAddress: combinedAddresses,
-        salt: accountAbstraction.helpers.create2Helpers.saltToHex(accountSalt),
-        entryPoint: getEntryPoint(CHAIN),
-      });
+    const { transport, CHAIN, multiSigSmartAccount } =
+      await createEvmSmartAccount(chain, publicKeys);
 
     // Use the provided gas values directly
     const gasPreVerification = Number(preVerificationGas);
@@ -1365,30 +1511,11 @@ export async function constructAndSignEVMTransaction(
       total: gasPreVerification + gasCallLimit + gasVerificationLimit,
     });
 
-    let priorityGas = new BigNumber(priorityGasPrice)
-      .multipliedBy(10 ** 9)
-      .toFixed(0);
-    const baseGas = new BigNumber(baseGasPrice)
-      .multipliedBy(10 ** 9)
-      .toFixed(0);
-
-    console.log('💰 BASE GAS:', baseGas);
-    console.log('💰 PRIORITY GAS:', priorityGas);
-
-    // Calculate total max fee per gas (base + priority)
-    // Special handling for BSC: BSC has zero base fee, so maxFeePerGas must equal maxPriorityFeePerGas
-    let maxFeePerGas: string;
-    if (chain === 'bsc') {
-      // On BSC, base fee is always 0, so maxFeePerGas = maxPriorityFeePerGas
-      // Both values must be equal to the total desired gas price
-      const totalFee = new BigNumber(baseGas).plus(priorityGas).toFixed(0);
-      maxFeePerGas = totalFee;
-      // Update priorityGas to match maxFeePerGas for BSC
-      priorityGas = totalFee;
-    } else {
-      // Standard EIP-1559 for other chains
-      maxFeePerGas = new BigNumber(baseGas).plus(priorityGas).toFixed(0);
-    }
+    const { maxFeePerGas, maxPriorityFeePerGas: priorityGas } = evmFeeFields(
+      chain,
+      baseGasPrice,
+      priorityGasPrice,
+    );
 
     console.log('💰 MAX FEE PER GAS:', maxFeePerGas);
     console.log('💰 PRIORITY GAS:', priorityGas);
@@ -1419,70 +1546,39 @@ export async function constructAndSignEVMTransaction(
       chain: CHAIN,
       account: multiSigSmartAccount,
       opts: CLIENT_OPT,
+      ...(exactGas
+        ? {
+            // The values were already checked with the bundler: no second
+            // estimate (which would also block "Sign anyway" on a call the
+            // bundler says reverts).
+            gasEstimator: ((struct) => {
+              struct.callGasLimit = BigInt(gasCallLimit);
+              struct.verificationGasLimit = BigInt(gasVerificationLimit);
+              struct.preVerificationGas = BigInt(gasPreVerification);
+              return Promise.resolve(struct);
+            }) satisfies ClientMiddlewareFn,
+          }
+        : {}),
     });
 
-    let uoStruct;
     // The single inner call this user operation must contain — checked
     // against the call-safety rules and against the built callData below.
-    let requestedCall: { target: string; value: bigint; data: `0x${string}` };
+    const requestedCall = buildRequestedEvmCall(
+      chain,
+      receiver,
+      amount,
+      token,
+      importedTokens,
+      customData,
+    );
+    // Upgrade selectors are refused before anything is built (the self-call
+    // rule needs the account address, checked after the build below).
+    assertEvmCallSafe(requestedCall, '');
 
-    // Supplied calldata is the authoritative description of what the
-    // transaction does: re-encoding a `transfer()` on top of it would throw
-    // the caller's real recipient and amount away and send a zero-amount
-    // transfer to the token contract instead. Custom data therefore always
-    // wins over the ERC-20 fast path.
-    const hasCustomData = !!customData && customData !== '0x';
-
-    if (token && !hasCustomData) {
-      const tokenInfo = blockchainConfig.tokens
-        .concat(importedTokens)
-        .find((x) => x.contract === token);
-      if (!tokenInfo) {
-        throw new Error('Token specifications not found');
-      }
-      const tokenDecimals = tokenInfo.decimals;
-      const erc20Decimals = tokenDecimals;
-      const erc20Amount = parseUnits(amount, erc20Decimals);
-      const uoCallData = encodeFunctionData({
-        abi: erc20Abi,
-        functionName: 'transfer',
-        args: [receiver, erc20Amount],
-      });
-      requestedCall = { target: token, value: BigInt(0), data: uoCallData };
-      // Upgrade selectors are refused before anything is built (the self-call
-      // rule needs the account address, checked after the build below).
-      assertEvmCallSafe(requestedCall, '');
-
-      uoStruct = await smartAccountClient.buildUserOperation({
-        account: multiSigSmartAccount,
-        uo: {
-          data: uoCallData,
-          target: token, // token contract address
-        },
-      });
-    } else {
-      // Handle custom data for contract calls (like WalletConnect)
-      const txData = (customData || '0x') as `0x${string}`;
-      // Parse the amount properly - use ETH value if provided, otherwise 0.
-      // With a token selected the amount is denominated in that token, so it
-      // must NOT be spent as native value on a calldata pass-through.
-      const txValue = token
-        ? BigInt(0)
-        : parseUnits(amount, blockchainConfig.decimals);
-      requestedCall = { target: receiver, value: txValue, data: txData };
-      // Non-empty calldata is a contract call whatever the value; the upgrade
-      // selectors are refused outright (C-4 / EVM-1).
-      assertEvmCallSafe(requestedCall, '');
-
-      uoStruct = await smartAccountClient.buildUserOperation({
-        account: multiSigSmartAccount,
-        uo: {
-          data: txData,
-          target: receiver,
-          value: txValue,
-        },
-      });
-    }
+    const uoStruct = await smartAccountClient.buildUserOperation({
+      account: multiSigSmartAccount,
+      uo: requestedCall,
+    });
 
     // @TODO: Override the SDK's estimated gas values with the user-provided values
     // This ensures manual fee settings are respected otherwise those are kept as max for our SDK which is optimizing it for now.
