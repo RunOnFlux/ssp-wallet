@@ -27,6 +27,7 @@ import utxolib from '@runonflux/utxo-lib';
 import { Buffer } from 'buffer';
 import { blockchains } from '@storage/blockchains';
 import { verifyMessageSignature } from './relayAuth';
+import { isTronLive } from './tron';
 import {
   isValidChildIndex,
   isValidEnterpriseOrgIndex,
@@ -203,13 +204,21 @@ function nullableString(
 }
 
 /** Chain family as relay-enterprise vaultAddressService branches on it. */
-export type VaultChainFamily = 'utxo' | 'evm' | 'sol';
+export type VaultChainFamily = 'utxo' | 'evm' | 'sol' | 'tron';
+
+/**
+ * Reason shown when a TRON vault request arrives while the SDK has no
+ * deployment pinned for its network (factory, implementation, sponsor and fee
+ * collector): no vault address can be derived, so the request is refused.
+ */
+export const TRON_VAULTS_NOT_LIVE_MESSAGE = 'TRON vaults are not live yet';
 
 export function vaultChainFamily(chain: string): VaultChainFamily | null {
   const config = (blockchains as Record<string, { chainType?: string }>)[chain];
   if (!config) return null;
   if (config.chainType === 'evm') return 'evm';
   if (config.chainType === 'sol') return 'sol';
+  if (config.chainType === 'tron') return 'tron';
   if (config.chainType && config.chainType !== 'utxo') return null;
   return 'utxo';
 }
@@ -319,9 +328,12 @@ const SOL_MODES = new Set(['sol_dual', 'sol_single']);
 
 // vaultService: MAX_SIGNERS_DUAL_UTXO 7, MAX_SIGNERS_DUAL_EVM 4,
 // MAX_SIGNERS_SINGLE_EVM 8, MAX_SIGNERS_SINGLE_UTXO 15, MAX_SIGNERS_SOL 15.
+// TRON: SSPVault.MAX_SIGNERS is 40 leaves — 20 members in dual mode (two
+// leaves each), 40 in the single-device modes (TRON_FIX_SPEC §1).
 const MAX_SIGNERS = {
   utxo: { dual: 7, single: 15 },
   evm: { dual: 4, single: 8 },
+  tron: { dual: 20, single: 40 },
   sol: 15,
 } as const;
 
@@ -548,6 +560,12 @@ export function verifyVaultDescriptor(
       'unsupported',
       `signing mode ${String(d.signingMode)} is not valid on ${d.chain}`,
     );
+  }
+  // TRON: a vault address exists only once the SDK pins the network's
+  // deployment. Until then every TRON vault request is refused here, before
+  // the pin screen or any signing control is offered (fail closed).
+  if (family === 'tron' && !isTronLive(d.chain)) {
+    fail('unsupported', `${TRON_VAULTS_NOT_LIVE_MESSAGE} (${d.chain})`);
   }
   const n = d.members.length;
   if (n > maxSignersFor(family, d.signingMode)) {
