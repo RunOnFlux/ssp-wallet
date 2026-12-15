@@ -1,5 +1,5 @@
 {
-  "info_backup_needed": "Jy moet jou beursie saadfrase rugsteun voordat jy ‘n beursie kan skep.",
+  "info_backup_needed": "Jy moet jou beursie saadfrase rugsteun voordat jy 'n beursie kan skep.",
   "err_enter_seed": "Voer asseblief jou saadfrase in.",
   "err_seed_invalid": "Beursie saadfrase is ongeldig. 'n Saadfrase bestaan uit minstens 12 woorde.",
   "err_seed_invalid_words": "Beursie saadfrase bevat ongeldige woorde: {{words}}.",
@@ -37,7 +37,7 @@
   "show": "Wys",
   "copy_short": "Kopieer",
   "wallet_seed_phrase": "Beursie Saadfrase",
-  "phrase_backed_up": "Ek het my beursie saadfrase op ‘n veilige plek gerugsteun.",
+  "phrase_backed_up": "Ek het my beursie saadfrase op 'n veilige plek gerugsteun.",
   "err_wallet_phrase_invalid_login": "Beursie saadfrase is ongeldig.",
   "err_c1": "Kode C1: Iets het verkeerd geloop tydens beursie-skepping.",
   "create_pw": "Skep Wagwoord",
@@ -65,7 +65,7 @@
     "subtitle": "Koppel volgende jou SSP Sleutel om veilige stuur te ontsluit."
   },
   "incorrect_backup_confirmation": "Verkeerde Woord",
-  "strong_password": "‘n Sterk wagwoord moet ten minste 8 karakters, 1 hoofletter, 1 kleinletter, 1 nommer en 1 spesiale karakter bevat.",
+  "strong_password": "'n Sterk wagwoord moet ten minste 8 karakters, 1 hoofletter, 1 kleinletter, 1 nommer en 1 spesiale karakter bevat.",
   "weak_password": "Swak Wagwoord Gebruik",
   "weak_password_info": "Jou wagwoord is swak en beïnvloed die sekuriteit van jou beursie.",
   "weak_password_confirm": "Ons beveel aan dat jy 'n sterker wagwoord kies.",
@@ -75,7 +75,7 @@
   "show_wallet_seed": "Wys Beursie Saadfrase",
   "copy_sensitive_data_desc": "Om veiligheidsredes word dit sterk ontmoedig om jou {{sensitive_data}} na die knipbord te kopieer. Maak seker jy verwyder dit van die knipbord na gebruik!",
   "copy_anyone_can_read": "KOPIEER IS NIE VEILIG NIE! Enige toepassing en enige webwerf kan jou knipbordinhoud lees!",
-  "seed_phrase_split": "Om veiligheidsredes word die saadfrase in drie dele verdeel. Kopieer en plak die drie dele saam om ‘n rugsteun te skep of jou beursie te herstel.",
+  "seed_phrase_split": "Om veiligheidsredes word die saadfrase in drie dele verdeel. Kopieer en plak die drie dele saam om 'n rugsteun te skep of jou beursie te herstel.",
   "show_sensitive_data": "Hierdie aksie sal jou {{sensitive_data}} openbaar. Maak seker van jou omgewing voordat jy voortgaan.",
   "copy_sensitive_data_split": "Om veiligheidsredes word die {{sensitive_data}} in twee dele verdeel. Kopieer en plak die twee dele saam om dit te gebruik.",
   "copy_sensitive_data": "Kopieer {{sensitive_data}}",
@@ -83,7 +83,7 @@
   "copied": "Gekopieer na knipbord!",
   "finished": "Klaar!",
   "strong_fingerprint_encryption": "Sterk Vingerafdruk-enkripsie Opgedateer",
-  "strong_fingerprint_encryption_info": "SSP Beursie gebruik sterk, toestelspecifieke vingerafdruk-enkripsie om jou sensitiewe data veilig te beskerm.",
+  "strong_fingerprint_encryption_info": "SSP Beursie gebruik sterk, toestelspesifieke vingerafdruk-enkripsie om jou sensitiewe data veilig te beskerm.",
   "strong_encryption_change_detected": "SSP Beursie het 'n verandering in jou toestel se vingerafdruk opgespoor, wat vereis dat jy jou beursie moet herstel met jou saadfrase.",
   "strong_encryption_change_detected_info_2": "Vingerafdrukveranderinge kan voorkom weens hardeware-wysigings, stelsel- of drywer-opdaterings, blaaier-opdaterings, lokaliseringsinstellings, gekoppelde randtoestelle, of ander stelselveranderinge.",
   "strong_encryption_change_detected_info_3": "Om SSP Beursie veilig te bly gebruik, herstel jou vorige stelselinstellings of herstel jou beursie met jou saadfrase."
