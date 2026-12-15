@@ -365,7 +365,7 @@
     "verify_words_match": "相符，繼續",
     "verify_words_mismatch": "不相符",
     "verify_words_attested": "您的 SSP 金鑰也已簽署這些金鑰。繼續之前，請比對這些單字。",
-    "verify_mismatch_warning": "驗證碼不相符。此金庫未啟用，請重新開始同步再試一次。",
+    "verify_mismatch_warning": "驗證碼不相符。此錢包未啟用，請重新開始同步再試一次。",
     "verify_words_no_code_hint": "目前版本的 SSP 金鑰會在同步後顯示此驗證碼。如果您的 SSP 金鑰沒有顯示驗證碼，請先更新並重新同步，不要繼續。",
     "batch_request_selected_one": "請求 {{count}} 條已選取的鏈",
     "batch_request_selected_other": "請求 {{count}} 條已選取的鏈"
