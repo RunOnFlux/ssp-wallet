@@ -1,8 +1,8 @@
 {
-  "welcome_to": "Benvingut a SSP Wallet",
+  "welcome_to": "Benvingut al moneder SSP",
   "description": "Moneder de doble signatura per al món descentralitzat.",
   "get_started": "Comença!",
-  "restore_with_seed": "Restaura amb la Frase de Llavor",
+  "restore_with_seed": "Restaura amb la frase de llavor",
   "watch_guide": "Ets nou a SSP? Mira la guia",
   "help": {
     "tooltip": "Ajuda i assistència",
