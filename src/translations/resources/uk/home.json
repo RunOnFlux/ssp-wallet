@@ -171,8 +171,8 @@
   },
   "addressDetails": {
     "chain_bip": "Деталі адреси {{chain}} (BIP-48)",
-    "wallet_redeem_script": "Wallet Redeem Script",
-    "wallet_witness_script": "Wallet Witness Script",
+    "wallet_redeem_script": "Redeem Script гаманця",
+    "wallet_witness_script": "Witness Script гаманця",
     "wallet_priv_key": "Приватний ключ гаманця",
     "wallet_redeem_script_desc": "Код скрипта викупу описує умови, які повинні бути виконані для використання коштів із вашого гаманця. Зазвичай він не потрібен, але краще зберегти його на випадок необхідності. Ним можна безпечно ділитися, оскільки він не надає контролю над коштами, але розкриває публічні ключі.",
     "wallet_witness_script_desc": "Код скрипта свідка описує умови, які повинні бути виконані для використання коштів із вашого гаманця. Зазвичай він не потрібен, але краще зберегти його на випадок необхідності. Ним можна безпечно ділитися, оскільки він не надає контролю над коштами, але розкриває публічні ключі.",
@@ -181,7 +181,7 @@
   "settings": {
     "err_saving_conf": "Помилка під час збереження конфігурації. Будь ласка, спробуйте ще раз.",
     "change_pw": "Змінити пароль",
-    "ssp_relay": "SSP Relay Server",
+    "ssp_relay": "Сервер SSP Relay",
     "chain_node_service": "Сервіс вузлів {{chain}}",
     "chain_api_service": "API Сервіс {{chain}}",
     "chain_explorer_service": "Сервіс оглядача блоків {{chain}}",
