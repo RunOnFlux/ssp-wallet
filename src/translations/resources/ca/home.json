@@ -20,18 +20,18 @@
     "fiat_value": "{{fiatSymbol}}{{fiatValue}} {{fiatCurrency}}"
   },
   "txSent": {
-    "show_in_explorer": "Mostrar a l'Explorador",
-    "tx_sent": "Transacció Enviada!"
+    "show_in_explorer": "Mostra a l'explorador",
+    "tx_sent": "Transacció enviada!"
   },
   "txRejected": {
-    "tx_rejected": "Transacció Rebutjada!",
+    "tx_rejected": "Transacció rebutjada!",
     "tx_rejected_info": "Transacció rebutjada per la clau SSP.",
     "tx_rejected_info_2": "La teva transacció no serà inclosa a la blockchain. Els teus fons estan totalment disponibles i es poden enviar."
   },
   "publicNoncesRejected": {
     "public_nonces_rejected": "Nonces públics rebutjats!",
     "public_nonces_rejected_info": "Nonces públics rebutjats per la clau SSP.",
-    "public_nonces_rejected_info_2": "La clau SSP ha rebutjat enviar nonces públics. Sense nonces públics, SSP Wallet no pot construir transaccions a les cadenes EVM."
+    "public_nonces_rejected_info_2": "La clau SSP ha rebutjat enviar nonces públics. Sense nonces públics, el moneder SSP no pot construir transaccions a les cadenes EVM."
   },
   "publicNoncesReceived": {
     "public_nonces_received": "Nonces públics rebuts!",
@@ -43,7 +43,7 @@
     "output_id": "ID de sortida",
     "txid_link": "TXID: {{txid}}",
     "out_id": "ID de sortida: {{vout}}",
-    "fee_with_symbol": "Taxa: {{fee}} {{symbol}}",
+    "fee_with_symbol": "Comissió: {{fee}} {{symbol}}",
     "note_with_note": "Nota: {{note}}",
     "direction": "Direcció",
     "date": "Data",
@@ -57,12 +57,12 @@
     "tx_part": "{{ord}} de {{total}}",
     "export_tx": "Exportar transaccions",
     "tx_confirmed": "Confirmat.",
-    "tx_unconfirmed": "No confirmat. La transacció encara no s'ha mineria.",
+    "tx_unconfirmed": "No confirmat. La transacció encara no s'ha minat.",
     "tx_pending": "Pendent. La transacció està a l'espera de l'autorització de la clau SSP.",
-    "replace_by_fee": "Substituir per taxa",
-    "replace_by_fee_info": "Augmenta la taxa, substitueix o cancela la transacció.",
-    "replace_by_fee_desc": "Replace by Fee (RBF) et permet substituir una transacció no confirmada per una altra que ofereixi una taxa més alta. Si la teva transacció es manté no confirmada durant un període prolongat, podries considerar utilitzar la funció RBF per augmentar la taxa de transacció. A més, és possible modificar el receptor, la quantitat o les notes de pagament. Enviant els fons a una de les teves adreces, també pots cancel·lar la transacció.",
-    "replace_by_fee_desc_b": "RBF requereix una taxa de transacció més alta en qualsevol cas. La substitució no està garantida i els productors de blocs, miners, poden seguir preferint la transacció anterior. Només es poden substituir les transaccions no confirmades.",
+    "replace_by_fee": "Substituir per comissió",
+    "replace_by_fee_info": "Augmenta la comissió, substitueix o cancel·la la transacció.",
+    "replace_by_fee_desc": "Replace by Fee (RBF) et permet substituir una transacció no confirmada per una altra que ofereixi una comissió més alta. Si la teva transacció es manté no confirmada durant un període prolongat, podries considerar utilitzar la funció RBF per augmentar la comissió de transacció. A més, és possible modificar el receptor, la quantitat o les notes de pagament. Enviant els fons a una de les teves adreces, també pots cancel·lar la transacció.",
+    "replace_by_fee_desc_b": "RBF requereix una comissió de transacció més alta en qualsevol cas. La substitució no està garantida i els productors de blocs, miners, poden seguir preferint la transacció anterior. Només es poden substituir les transaccions no confirmades.",
     "err_export": "Error en exportar transaccions. Si us plau, intenta-ho de nou.",
     "transactions_being_exported": "Les transaccions s'estan exportant...",
     "transactions_exported": "Transaccions exportades!"
@@ -76,7 +76,7 @@
     "amount": "Quantitat",
     "status": "Estat",
     "identitypk": "Clau d'identitat del node",
-    "sspid": "ID de SSP Wallet (FluxID)",
+    "sspid": "ID del moneder SSP (FluxID)",
     "start_node": "Iniciar node {{chainName}}",
     "start_node_info": "Aquesta acció transmetrà la transacció d'inici a la blockchain intentant iniciar el teu node {{chainName}}.",
     "start_node_info_2": "Assegura't que el teu node {{chainName}} estigui en funcionament i passant la prova abans d'iniciar el teu node per evitar l'estat DoS.",
@@ -84,9 +84,9 @@
     "delete_node_info": "Aquesta acció farà que el teu col·lateral de node {{chainName}} bloquejat estigui disponible per gastar.",
     "delete_node_info_2": "El teu node {{chainName}} continuarà funcionant i es podrà configurar de nou si el teu col·lateral del node no s'ha gastat.",
     "open_fluxos": "Obre FluxOS",
-    "open_fluxos_info": "Aquesta acció obrirà FluxOS al teu navegador, minimitzant SSP Wallet.",
+    "open_fluxos_info": "Aquesta acció obrirà FluxOS al teu navegador i minimitzarà el moneder SSP.",
     "setup_node": "Configura el node {{chainName}}",
-    "err_start": "Error en iniciar el node {{chainName}}. Assegura't que el teu col·lateral tingui 100 confirmacions, i que l'estat del node estigui offline, després intenta-ho de nou.",
+    "err_start": "Error en iniciar el node {{chainName}}. Assegura't que el teu col·lateral tingui 100 confirmacions i que l'estat del node sigui desconnectat; després, intenta-ho de nou.",
     "offline": "Desconnectat",
     "confirmed": "Confirmat",
     "started": "Iniciat",
@@ -131,7 +131,7 @@
     "err_duplicate_delegate": "Aquest delegat ja s'ha afegit.",
     "delegates_count_one": "{{count}} delegat configurat",
     "delegates_count_other": "{{count}} delegats configurats",
-    "redeem_script": "Guió de rescat",
+    "redeem_script": "Script de bescanvi",
     "node_actions": "Accions del node"
   },
   "setupNode": {
@@ -144,25 +144,25 @@
   },
   "sspWalletDetails": {
     "err_pw_not_valid": "La contrasenya no és vàlida.",
-    "err_invalid_wallet_xpriv": "Xpriv de cartera no vàlid.",
-    "err_invalid_wallet_xpriv_2": "Xpriv de cartera no vàlid, no es pot desencriptar.",
-    "err_invalid_wallet_xpub": "Xpub de cartera no vàlid",
-    "err_invalid_wallet_xpub_2": "Xpub de cartera no vàlid, no es pot desencriptar.",
-    "err_invalid_wallet_seed": "Sement de cartera no vàlid",
-    "err_invalid_wallet_seed_2": "Sement de cartera no vàlid, no es pot desencriptar",
-    "err_invalid_wallet_xpub_id": "Xpub de cartera d'identitat no vàlid",
-    "err_invalid_wallet_xpub_2_id": "Xpub de cartera d'identitat no vàlid, no es pot desencriptar.",
-    "err_s1": "Codi S1: Alguna cosa va sortir malament en desencriptar la contrasenya.",
-    "ssp_bip": "Detalls de la cartera SSP {{chain}} (BIP-48)",
-    "ssp_mnemonic": "Frase mnemotècnica de la cartera SSP",
+    "err_invalid_wallet_xpriv": "Xpriv del moneder no vàlid.",
+    "err_invalid_wallet_xpriv_2": "Xpriv del moneder no vàlid, no es pot desxifrar.",
+    "err_invalid_wallet_xpub": "Xpub del moneder no vàlid",
+    "err_invalid_wallet_xpub_2": "Xpub del moneder no vàlid, no es pot desxifrar.",
+    "err_invalid_wallet_seed": "Llavor del moneder no vàlida",
+    "err_invalid_wallet_seed_2": "Llavor del moneder no vàlida, no es pot desxifrar",
+    "err_invalid_wallet_xpub_id": "Xpub d'identitat del moneder no vàlid",
+    "err_invalid_wallet_xpub_2_id": "Xpub d'identitat del moneder no vàlid, no es pot desxifrar.",
+    "err_s1": "Codi S1: Alguna cosa ha anat malament en desxifrar la contrasenya.",
+    "ssp_bip": "Detalls del moneder SSP {{chain}} (BIP-48)",
+    "ssp_mnemonic": "Frase de llavor mnemotècnica del moneder SSP",
     "ssp_sync_wallet_key": "Sincronització SSP amb la clau SSP",
     "chain_sync_ssp_key": "Sincronització {{chain}} amb la clau SSP",
     "chain_extended_pub": "Clau pública estesa {{chain}}",
     "chain_extended_priv": "Clau privada estesa {{chain}}",
-    "ssp_mnemonic_desc": "La frase de sement és la part més important de la teva cartera. S'utilitza per derivar totes les teves claus privades i públiques esteses. Si us plau, escriu-la i guarda-la de manera segura. Si perds la teva frase de sement, perdràs l'accés als teus fons. NO la comparteixis amb ningú ja que atorga control total sobre la part de la cartera SSP.",
-    "ssp_sync_wallet_key_desc": "Aquest codi QR s'utilitza per sincronitzar la teva cartera SSP amb la teva clau SSP. Escaneja aquest codi QR amb la teva clau SSP per sincronitzar la teva cartera SSP amb la teva clau SSP. També sincronitza automàticament la cadena de Bitcoin.",
-    "chain_sync_ssp_key_desc": "Aquest codi QR s'utilitza per sincronitzar la teva cartera SSP {{chain}} amb la teva clau SSP. Escaneja aquest codi QR amb la teva clau SSP per sincronitzar la teva cadena {{chain}}.",
-    "chain_extended_pub_desc": "La clau pública estesa s'utilitza per derivar totes les teves claus públiques {{chain}} a partir de les quals es construeixen les adreces. Aquesta és una part pública, segura de compartir, no atorga accés als fons. Això és el que SSP Wallet sincronitza amb la teva clau SSP per generar adreces.",
+    "ssp_mnemonic_desc": "La frase de llavor és la part més important del teu moneder. S'utilitza per derivar totes les teves claus privades i públiques esteses. Si us plau, escriu-la i guarda-la de manera segura. Si perds la teva frase de llavor, perdràs l'accés als teus fons. NO la comparteixis MAI amb ningú, ja que atorga control total sobre la part del moneder SSP.",
+    "ssp_sync_wallet_key_desc": "Aquest codi QR s'utilitza per sincronitzar el teu moneder SSP amb la teva clau SSP. Escaneja aquest codi QR amb la teva clau SSP per sincronitzar el teu moneder SSP amb la teva clau SSP. També sincronitza automàticament la cadena de Bitcoin.",
+    "chain_sync_ssp_key_desc": "Aquest codi QR s'utilitza per sincronitzar el teu moneder SSP {{chain}} amb la teva clau SSP. Escaneja aquest codi QR amb la teva clau SSP per sincronitzar la teva cadena {{chain}}.",
+    "chain_extended_pub_desc": "La clau pública estesa s'utilitza per derivar totes les teves claus públiques {{chain}} a partir de les quals es construeixen les adreces. Aquesta és una part pública, segura de compartir, no atorga accés als fons. Això és el que el moneder SSP sincronitza amb la teva clau SSP per generar adreces.",
     "chain_extended_priv_desc": "La clau privada estesa s'utilitza per derivar totes les teves claus privades {{chain}} que controlen les teves claus públiques - adreces. Aquesta és una part privada, NO la comparteixis mai ja que atorga accés als fons.",
     "copy_data": "Copiar {{data}}",
     "show_data": "Mostrar {{data}}",
@@ -171,17 +171,17 @@
   },
   "addressDetails": {
     "chain_bip": "Detalls de l'adreça {{chain}} (BIP-48)",
-    "wallet_redeem_script": "Guió de rescat de cartera",
-    "wallet_witness_script": "Guió de testimoni de cartera",
-    "wallet_priv_key": "Clau privada de la cartera",
-    "wallet_redeem_script_desc": "El codi del guió de rescat descriu les condicions que cal complir per gastar els fons de la teva cartera. Generalment mai no necessitaràs aquest codi, però és bo tenir-lo guardat en algun lloc per si el necessites. És segur de compartir, no atorga control sobre els teus fons però exposa les claus públiques.",
-    "wallet_witness_script_desc": "El codi del guió de testimoni descriu les condicions que cal complir per gastar els fons de la teva cartera. Generalment mai no necessitaràs aquest codi, però és bo tenir-lo guardat en algun lloc per si el necessites. És segur de compartir, no atorga control sobre els teus fons però exposa les claus públiques.",
-    "wallet_priv_key_desc": "La clau privada atorga control sobre l'adreça específica de la teva cartera. Aquesta és una part privada, NO la comparteixis mai ja que atorga accés als fons."
+    "wallet_redeem_script": "Script de bescanvi del moneder",
+    "wallet_witness_script": "Script de testimoni del moneder",
+    "wallet_priv_key": "Clau privada del moneder",
+    "wallet_redeem_script_desc": "El codi de l'script de bescanvi descriu les condicions que cal complir per gastar els fons del teu moneder. Generalment mai no necessitaràs aquest codi, però és bo tenir-lo guardat en algun lloc per si el necessites. És segur de compartir, no atorga control sobre els teus fons però exposa les claus públiques.",
+    "wallet_witness_script_desc": "El codi de l'script de testimoni descriu les condicions que cal complir per gastar els fons del teu moneder. Generalment mai no necessitaràs aquest codi, però és bo tenir-lo guardat en algun lloc per si el necessites. És segur de compartir, no atorga control sobre els teus fons però exposa les claus públiques.",
+    "wallet_priv_key_desc": "La clau privada atorga control sobre l'adreça específica del teu moneder. Aquesta és una part privada, NO la comparteixis mai ja que atorga accés als fons."
   },
   "settings": {
     "err_saving_conf": "Error en desar la configuració. Si us plau, intenta-ho de nou.",
     "change_pw": "Canviar la contrasenya",
-    "ssp_relay": "Servei de retransmissió SSP",
+    "ssp_relay": "Servidor de retransmissió SSP",
     "chain_node_service": "Servei de Node {{chain}}",
     "chain_api_service": "Servei API {{chain}}",
     "chain_explorer_service": "Servei d'explorador {{chain}}",
@@ -250,8 +250,8 @@
   "receive": {
     "receive_chain_wallet": "Rebre a {{chain}} {{wallet}}",
     "receive_wallet": "Rep a {{wallet}}",
-    "wallet_address": "Adreça de la cartera",
-    "wallet_address_desc": "Aquesta és la teva adreça de la cartera. Pots compartir aquesta adreça amb qui vulguis per rebre fons.",
+    "wallet_address": "Adreça del moneder",
+    "wallet_address_desc": "Aquesta és l'adreça del teu moneder. Pots compartir aquesta adreça amb qui vulguis per rebre fons.",
     "warning_chain_only": "Aquesta adreça és només per a la cadena de blocs {{chain_name}} ({{chain_symbol}}). Diposita en aquesta adreça només actius de la cadena {{chain_name}} ({{chain_symbol}}). Dipositar-hi des d'una altra cadena comportarà la pèrdua dels fons!",
     "address_info_block": "Utilitza aquesta adreça només per a la xarxa {{chain_name}} ({{chain_symbol}}). Per motius de seguretat, cada cadena de blocs té la seva pròpia adreça única. Per a transferències entre xarxes, fes servir serveis de pont.",
     "chain_specific_address": "Aquesta adreça funciona a la xarxa {{chain_name}}",
@@ -279,32 +279,32 @@
     "info_1": "Per confirmar la transacció a la teva clau SSP, obre la clau SSP al telèfon mòbil i confirma l'acció. Pots tocar per actualitzar o escanejar el codi QR següent.",
     "info_2": "Per confirmar la transacció a la teva clau SSP, obre la teva clau SSP al teu telèfon mòbil i confirma l'acció. Pots tocar per actualitzar o utilitzar una entrada manual.",
     "soft_timeout_title": "Triga més del que és habitual?",
-    "soft_timeout_description": "Make sure SSP Key is open and online. You can also scan the QR code below to load the request manually."
+    "soft_timeout_description": "Assegura't que la Clau SSP estigui oberta i en línia. També pots mostrar el codi QR alternatiu a continuació per carregar la sol·licitud manualment."
   },
   "confirmPublicNoncesKey": {
-    "confirm_public_nonces_key": "Confirma els Nonces Públics a la clau SSP",
+    "confirm_public_nonces_key": "Confirma els nonces públics a la clau SSP",
     "confirm_public_nonces_key_info": "Per enviar una transacció EVM, primer necessitem obtenir els nonces públics de la clau SSP que s'utilitzen per a la construcció de transaccions.",
     "confirm_public_nonces_key_info_2": "Per confirmar els nonces públics a la teva clau SSP, obre la teva clau SSP al teu telèfon mòbil i confirma l'acció. Pots tocar per actualitzar o escanejar el següent codi QR.",
-    "manual_input": "Introdueix els Nonces Públics manualment",
-    "public_nonces_stored": "Nonces Públics desats!",
-    "invalid_public_nonces": "Nonces Públics no vàlids."
+    "manual_input": "Introdueix els nonces públics manualment",
+    "public_nonces_stored": "Nonces públics desats!",
+    "invalid_public_nonces": "Nonces públics no vàlids."
   },
   "navbar": {
     "refresh": "Actualitzar",
     "chain_wallet": "{{chain}} {{wallet}}",
     "addr_details": "Detalls de l'adreça",
-    "generate_new_wallet": "Generar nova cartera",
-    "remove_last_wallet": "Eliminar l'última cartera",
+    "generate_new_wallet": "Generar un moneder nou",
+    "remove_last_wallet": "Eliminar l'últim moneder",
     "remove": "Eliminar",
-    "remove_last_wallet_desc": "Aquesta acció eliminarà la teva cartera més recentment generada. Pots generar la mateixa cartera nova en qualsevol moment.",
-    "max_wallets": "42. La resposta a la pregunta definitiva sobre la vida, l'univers i tot. Has arribat al nombre màxim de carteres.",
+    "remove_last_wallet_desc": "Aquesta acció eliminarà el moneder que has generat més recentment. Pots tornar a generar el mateix moneder en qualsevol moment.",
+    "max_wallets": "42. La resposta a la pregunta definitiva sobre la vida, l'univers i tot. Has arribat al nombre màxim de moneders.",
     "ssp_message_sign": "Signatura de missatge",
     "swap_history": "Historial d'intercanvis",
     "lock": "Bloqueja"
   },
   "passwordConfirm": {
     "err_pw_not_valid_try": "La contrasenya no és vàlida. Si us plau, intenta-ho de nou.",
-    "err_pc1": "Codi PC1: Dades de la cartera mancants. Si us plau, restaura la teva cartera.",
+    "err_pc1": "Codi PC1: Falten dades del moneder. Si us plau, restaura el teu moneder.",
     "grant_access_info_1": "Estàs a punt d'accedir a informació sensible.",
     "grant_access_info_2": "Concedir accés amb contrasenya.",
     "confirm_with_pw": "Confirma amb contrasenya",
@@ -312,34 +312,34 @@
   },
   "key": {
     "sync_key": "Sincronitzar clau",
-    "err_sync_fail": "La sincronització ha fallat. L'adreça generada no coincideix. Torna a intentar-ho manualment i comprova que la mateixa adreça es construeixi tant a la cartera SSP com a la clau SSP. Tant la cartera SSP com la clau SSP han d'utilitzar frases llavor úniques i diferents.",
+    "err_sync_fail": "La sincronització ha fallat. L'adreça generada no coincideix. Torna a intentar-ho manualment i comprova que la mateixa adreça es construeixi tant al moneder SSP com a la clau SSP. Tant el moneder SSP com la clau SSP han d'utilitzar frases de llavor úniques i diferents.",
     "warn_await_sync": "Esperant la sincronització de la clau SSP o entrada manual.",
-    "err_sync_1": "Si us plau, introdueix el SSP Key XPUB. El SSP Key XPUB és diferent de l'SSP Wallet XPUB. Assegura't que tant la cartera SSP com la clau SSP estiguin utilitzant frases llavor úniques i diferents.",
+    "err_sync_1": "Si us plau, introdueix l'XPUB de la clau SSP. L'XPUB de la clau SSP és diferent de l'XPUB del moneder SSP. Assegura't que tant el moneder SSP com la clau SSP utilitzin frases de llavor úniques i diferents.",
     "err_invalid_key": "Clau SSP no vàlida.",
-    "err_k2": "Codi K2: Alguna cosa va sortir malament mentre es desxifria la contrasenya.",
-    "err_k1": "Codi K1: Alguna cosa va sortir malament mentre es desxifria la contrasenya.",
+    "err_k2": "Codi K2: Alguna cosa ha anat malament en desxifrar la contrasenya.",
+    "err_k1": "Codi K1: Alguna cosa ha anat malament en desxifrar la contrasenya.",
     "cancel_sync_q": "Cancel·lar la sincronització de la clau SSP?",
     "cancel_sync": "Cancel·lar la sincronització SSP",
     "back_to_sync": "Tornar a la sincronització de la clau SSP",
-    "sync_info_content": "La cartera SSP no es pot utilitzar sense la clau SSP. Això t'accedirà fora de la cartera SSP.",
-    "dual_factor_key": "Clau SSP de doble factor",
-    "sync_info_1": "La cartera SSP és una cartera de doble signatura. Necessitaràs descarregar la clau SSP al teu dispositiu mòbil per accedir a la teva cartera.",
-    "sync_info_2": "Scan the following QR code using your 2FA SSP Key mobile app to synchronise your SSP Wallet with your SSP Key.",
+    "sync_info_content": "El moneder SSP no es pot utilitzar sense la clau SSP. Això tancarà la teva sessió del moneder SSP.",
+    "dual_factor_key": "Clau SSP de doble signatura",
+    "sync_info_1": "El moneder SSP és un moneder de doble signatura. Necessitaràs descarregar la clau SSP al teu dispositiu mòbil per accedir al teu moneder.",
+    "sync_info_2": "Escaneja el següent codi QR amb l'aplicació mòbil Clau SSP per sincronitzar el teu Moneder SSP amb la teva Clau SSP.",
     "issues_syncing": "Problemes de sincronització? Entrada manual",
-    "dual_factor_key_chain": "Clau SSP de doble factor per {{chain}}",
-    "input_xpub": "Ntrodueix la clau pública estesa de la clau SSP {{chain}} {{path}} aquí",
+    "dual_factor_key_chain": "Clau SSP de doble signatura per a {{chain}}",
+    "input_xpub": "Introdueix aquí la clau pública estesa {{chain}} {{path}} de la clau SSP",
     "sync_key_chain": "Sincronitzar clau per {{chain}}",
     "warn_await_sync_chain": "Esperant la sincronització de la clau SSP o entrada manual.",
-    "err_sync_1_chain": "Si us plau, introdueix el SSP Key XPUB de la cadena {{chain}}. El SSP Key XPUB és diferent de l'SSP Wallet XPUB.",
+    "err_sync_1_chain": "Si us plau, introdueix l'XPUB de la clau SSP de la cadena {{chain}}. L'XPUB de la clau SSP és diferent de l'XPUB del moneder SSP.",
     "cancel_sync_q_chain": "Cancel·lar la sincronització de la clau SSP per {{chain}}?",
-    "sync_info_content_chain": "La cartera SSP per a la cadena {{chain}} no es pot utilitzar sense la clau SSP. Això tornarà a la cadena Bitcoin",
-    "sync_info_2_chain": "Escaneja el següent codi QR per sincronitzar la teva cartera SSP per a la cadena {{chain}} amb la teva clau SSP.",
+    "sync_info_content_chain": "El moneder SSP per a la cadena {{chain}} no es pot utilitzar sense la clau SSP. Això tornarà a la cadena Bitcoin",
+    "sync_info_2_chain": "Escaneja el següent codi QR per sincronitzar el teu moneder SSP per a la cadena {{chain}} amb la teva clau SSP.",
     "setup_ssp_key": "Configura la clau SSP",
     "ssp_key_download_here": "No tens la clau SSP? Fes clic aquí per descarregar-la!",
     "ssp_key_ready": "La meva clau SSP està a punt!",
-    "ssp_key_2fa": "SSP Key is a 2FA for your SSP Wallet",
+    "ssp_key_2fa": "La Clau SSP és la segona signatura del teu Moneder SSP",
     "ssp_key_download": "Descarrega la clau SSP i sincronitza-la amb el teu moneder SSP escanejant el codi QR següent amb la càmera o amb un lector de codis QR.",
-    "ssp_key_download_2": "SSP Key has it's own SSP Key recovery seed phrase. This is a different seed phrase than your SSP Wallet.",
+    "ssp_key_download_2": "La Clau SSP té la seva pròpia frase de llavor de recuperació. És una frase de llavor diferent de la del teu Moneder SSP.",
     "tab_scan": "Escaneja amb la clau SSP",
     "tab_manual": "Introdueix-ho manualment",
     "chips_label_identity": "Activa també aquestes cadenes amb una sola aprovació a la clau SSP:",
@@ -390,7 +390,7 @@
   },
   "signMessage": {
     "sign_message": "Signar missatge",
-    "sign_message_sspwid": "Signa el missatge amb la teva identitat de cartera SSP:",
+    "sign_message_sspwid": "Signa el missatge amb la teva identitat del moneder SSP:",
     "sign_message_info": "Signa el missatge amb la teva adreça {{chainName}}:",
     "sign": "Signar",
     "message": "Missatge",
@@ -443,7 +443,7 @@
     "title": "Sol·licitud de clau de caixa forta d'empresa",
     "description": "S'ha rebut una sol·licitud per proporcionar claus públiques per a una caixa forta d'empresa. Revisa els detalls següents.",
     "vault_name": "Caixa forta",
-    "org_name": "Organisation",
+    "org_name": "Organització",
     "chain": "Cadena",
     "ssp_identity": "Identitat SSP",
     "approve": "Aprova",
@@ -451,7 +451,7 @@
     "waiting_for_key": "S'està esperant l'aprovació de la clau SSP...",
     "key_rejected": "La clau SSP ha rebutjat la sol·licitud",
     "err_not_logged_in": "No has iniciat la sessió",
-    "err_not_synced": "SSP Wallet is not yet synchronised with SSP Key. Please complete the sync first.",
+    "err_not_synced": "El Moneder SSP encara no està sincronitzat amb la Clau SSP. Completa primer la sincronització.",
     "err_invalid_chain": "Cadena no vàlida",
     "err_seed_unavailable": "No s'ha pogut obtenir la llavor del moneder",
     "err_decrypt_password": "No s'ha pogut desxifrar la contrasenya",
@@ -460,14 +460,14 @@
     "err_decrypt_identity_key": "No s'ha pogut desxifrar la clau d'identitat"
   },
   "enterpriseNonceSync": {
-    "title": "Enterprise Nonce Synchronisation",
-    "description": "SSP Enterprise is requesting to synchronise cryptographic nonces used for vault transaction signing. This will sync both your wallet and SSP Key nonces.",
+    "title": "Sincronització de nonces d'Enterprise",
+    "description": "SSP Enterprise sol·licita sincronitzar els nonces criptogràfics que s'utilitzen per signar transaccions de la caixa forta. Això sincronitzarà els nonces del teu moneder i de la teva Clau SSP.",
     "info": "Això generarà nonces de signatura nous i els sincronitzarà amb el servidor relay. No es mourà cap fons.",
     "approve": "Sincronitza els nonces",
-    "syncing": "Synchronising nonces...",
-    "syncing_wallet": "Synchronising wallet nonces...",
+    "syncing": "Sincronitzant nonces...",
+    "syncing_wallet": "Sincronitzant els nonces del moneder...",
     "syncing_key": "S'està esperant que la clau SSP sincronitzi els nonces...",
-    "success": "Wallet and Key nonces synchronised successfully!",
+    "success": "Nonces del moneder i de la Clau sincronitzats correctament!",
     "wallet_not_ready": "El moneder no està desbloquejat. Primer desbloqueja el moneder.",
     "key_sync_failed": "La sincronització de nonces de la clau SSP ha fallat. Torna-ho a provar.",
     "key_sync_timeout": "La clau SSP no ha respost. Obre la clau SSP i torna-ho a provar.",
@@ -483,7 +483,7 @@
     "err_tex_not_paid": "Aquesta transacció no paga el destinatari TEX indicat a la proposta.",
     "description": "S'ha rebut una sol·licitud per signar una transacció de caixa forta. Revisa els detalls de la transacció següents.",
     "vault_name": "Caixa forta",
-    "org_name": "Organisation",
+    "org_name": "Organització",
     "chain": "Cadena",
     "source_address": "Adreça d'origen",
     "ssp_identity": "Identitat SSP",
@@ -493,10 +493,10 @@
     "sign_message": "Missatge per signar",
     "sign_dapp": "Sol·licitat per",
     "decoded_notice": "Les dades següents es descodifiquen directament de la transacció en brut que estàs signant. Verifica sempre els destinataris i els imports abans d'aprovar.",
-    "decode_error": "Could not fully decode transaction data. Proceed with caution.",
+    "decode_error": "Aquesta transacció no s'ha pogut verificar en aquest dispositiu: la signatura està bloquejada.",
     "sol_decode_mismatch_blocked": "Els bytes de la transacció en brut NO coincideixen amb els destinataris i imports mostrats. Pot ser un atac: la signatura està bloquejada.",
-    "sol_undecodable_warning": "This device could not independently verify the transaction bytes. Amounts shown come from the relay and are NOT verified.",
-    "sol_approve_only_notice": "This is an on-chain approval of an existing proposal. Amounts shown are from the proposal record, verified when the proposal was created.",
+    "sol_undecodable_warning": "Aquest dispositiu no ha pogut verificar la transacció: la signatura està bloquejada.",
+    "sol_approve_only_notice": "Això aprova una proposta existent a la cadena. Els destinataris i els imports següents s'han llegit d'aquesta proposta a la cadena i aquest dispositiu els ha verificat.",
     "unknown_token": "Token desconegut",
     "base_units": "unitats base (token no verificat)",
     "unverified_token": "Token no verificat: no és a la llista de tokens del teu moneder, de manera que l'import es mostra en unitats base en brut. Comprova amb cura l'adreça del token.",
@@ -667,7 +667,7 @@
   "chainsInfo": {
     "chain_requests": "Sol·licitud d'informació de cadenes",
     "chain_requests_info": "S'ha rebut una sol·licitud per obtenir informació sobre totes les cadenes integrades a SSP. Es compartiran les dades següents de cada cadena: id, nom, símbol, decimals i chainId. No es comparteixen dades personals.",
-    "chain_requests_info_user": "S'ha rebut una sol·licitud per obtenir informació sobre les cadenes que la teva cartera SSP ha sincronitzat. Es compartiran les dades següents de cada cadena: id, nom, símbol, decimals i chainId. Tot i que no es comparteixen dades personals, aquesta sol·licitud es pot utilitzar per obtenir informació sobre quines cadenes estàs utilitzant.",
+    "chain_requests_info_user": "S'ha rebut una sol·licitud per obtenir informació sobre les cadenes que el teu moneder SSP ha sincronitzat. Es compartiran les dades següents de cada cadena: id, nom, símbol, decimals i chainId. Tot i que no es comparteixen dades personals, aquesta sol·licitud es pot utilitzar per obtenir informació sobre quines cadenes estàs utilitzant.",
     "chain_requests_info_error": "Error obtenint informació sobre les cadenes."
   },
   "tokensInfo": {
@@ -680,8 +680,8 @@
   },
   "addressesInfo": {
     "addresses_requests": "Sol·licitud d'informació sobre adreces",
-    "addresses_requests_info": "S'ha rebut una sol·licitud per obtenir la llista d'adreces per a la cadena {{chain}}. Aquesta sol·licitud compartirà les adreces seleccionades. Exerciu precaució, ja que les teves adreces seran compartides amb el sol·licitant.",
-    "addresses_requests_info_all": "A request to get a list of addresses for all synchronised blockchains was received. This request will share your selected addresses as well as chain information such as id, name, symbol, decimals and chainId. Excersice caution as your addresses will be shared with the requester.",
+    "addresses_requests_info": "S'ha rebut una sol·licitud per obtenir la llista d'adreces per a la cadena {{chain}}. Aquesta sol·licitud compartirà les adreces seleccionades. Ves amb compte, ja que les teves adreces es compartiran amb el sol·licitant.",
+    "addresses_requests_info_all": "S'ha rebut una sol·licitud per obtenir una llista d'adreces de totes les cadenes de blocs sincronitzades. Aquesta sol·licitud compartirà les adreces seleccionades i informació de la cadena com ara l'id, el nom, el símbol, els decimals i el chainId. Ves amb compte, ja que les teves adreces es compartiran amb el sol·licitant.",
     "addresses_requests_info_error": "Error obtenint informació sobre les adreces.",
     "no_addresses": "Cadena no sincronitzada. No s'han trobat adreces.",
     "select_addresses": "Seleccionar adreces per compartir"
@@ -692,14 +692,14 @@
     "claim_with_fusion": "Reclama amb Fusion!",
     "claim_reward": "Reclama recompensa",
     "claim_pa_reward": "Reclama recompensa d'actius paral·lels",
-    "pa_info": "Els Actius Paral·lels (PA) són actius addicionals de Flux a diverses cadenes de blocs. Pots reclamar la teva recompensa d'actius paral·lels aquí mitjançant el pont Fusion. Fusion reclamarà automàticament les teves recompenses PA, les convertirà en Flux i les enviarà a la teva cartera Flux.",
+    "pa_info": "Els Actius Paral·lels (PA) són actius addicionals de Flux a diverses cadenes de blocs. Pots reclamar la teva recompensa d'actius paral·lels aquí mitjançant el pont Fusion. Fusion reclamarà automàticament les teves recompenses PA, les convertirà en Flux i les enviarà al teu moneder Flux.",
     "total_to_claim": "Total de PAs a reclamar: {{amount}} {{symbol}}",
     "fees_to_pay": "Comissions de Fusion a pagar: {{amount}} {{symbol}}",
     "total_reward": "Recompensa total a rebre: {{amount}} {{symbol}}",
     "fusion_maintenance": "Fusion està en manteniment. Torna a intentar-ho més tard.",
     "signature_error": "Error en signar la sol·licitud Fusion. Torna a intentar-ho més tard.",
-    "claim_successful": "Reclama Fusion amb èxit!",
-    "claim_received": "Reclama rebuda!"
+    "claim_successful": "Reclamació de Fusion completada!",
+    "claim_received": "Reclamació rebuda!"
   },
   "contacts": {
     "no_contacts": "No hi ha contactes emmagatzemats",
@@ -714,7 +714,7 @@
     "contacts_updated": "Contactes actualitzats",
     "err_saving_contacts": "Error guardant els contactes. Torna a intentar-ho.",
     "contact_deleted": "Contacte eliminat",
-    "created_at": "Creat a",
+    "created_at": "Creat el",
     "address_copied": "S'ha copiat l'adreça al porta-retalls",
     "copy_address": "Copia l'adreça"
   },
@@ -725,11 +725,11 @@
     "add_to_list": "Afegir a la llista",
     "remove_token": "Eliminar token",
     "remove": "Eliminar",
-    "remove_token_info": "Aquesta acció amagarà el token de la teva cartera. Pots afegir-lo de nou en qualsevol moment.",
+    "remove_token_info": "Aquesta acció amagarà el token del teu moneder. Pots afegir-lo de nou en qualsevol moment.",
     "search_token": "Cercar token",
     "enter_contract_address": "Introdueix l'adreça del contracte del token",
     "token_already_imported": "Token ja importat",
-    "unable_to_fetch_metadata": "No es pot obtenir les metadades del token. Torna a intentar-ho més tard.",
+    "unable_to_fetch_metadata": "No es poden obtenir les metadades del token. Torna a intentar-ho més tard.",
     "token_imported": "Token importat!",
     "invalid_token_contract": "Contracte de token no vàlid.",
     "delete_token": "Eliminar token",
@@ -739,7 +739,7 @@
     "custom_tokens": "Tokens personalitzats"
   },
   "buy_sell_crypto": {
-    "third_party_service": "Servei de Tercer Part",
+    "third_party_service": "Servei de tercers",
     "consent_info": "La compra i venda de criptomonedes es faciliten mitjançant un servei de tercer proporcionat per Onramper. Tot i que SSP es compromet a garantir el màxim nivell de seguretat per als seus usuaris, no podem garantir la seguretat i la privadesa dels serveis de tercers.",
     "consent_info_2": "Reconec els riscos associats i desitjo continuar.",
     "not_available_later": "Les transaccions de criptomonedes actualment no estan disponibles. Torna a intentar-ho més tard.",
@@ -752,8 +752,8 @@
     "you_send": "Enviaràs",
     "you_get": "Rebràs",
     "chain_sync_required": "Cal sincronitzar la cadena primer",
-    "select_receiving_wallet": "Selecciona la cartera receptora",
-    "select_sending_wallet": "Selecciona la cartera emissora",
+    "select_receiving_wallet": "Selecciona el moneder receptor",
+    "select_sending_wallet": "Selecciona el moneder emissor",
     "select_buy_asset": "Selecciona l’actiu a comprar",
     "select_sell_asset": "Selecciona l’actiu a vendre",
     "estimated_amount_title": "Import estimat",
@@ -776,7 +776,7 @@
     "finished": "Finalitzat",
     "failed": "Fallit",
     "refunded": "Reemborsat",
-    "hold": "Retingut",
+    "hold": "En espera",
     "expired": "Caducat",
     "unknown": "Desconegut",
     "provider": "Proveïdor",
@@ -1052,23 +1052,23 @@
     "steps": {
       "welcome_overview": {
         "title": "Et donem la benvinguda al moneder SSP!",
-        "content": "You've successfully synced SSP Wallet with SSP Key and connected to the Bitcoin blockchain! Your wallet is now ready to use. Here you can see your wallet address and balance. Always verify that the wallet address displayed here matches the address shown on your SSP Key device."
+        "content": "Has sincronitzat correctament el Moneder SSP amb la Clau SSP i t'has connectat a la cadena de blocs de Bitcoin! Això és Inici — l'adreça i el saldo del moneder actiu. Verifica sempre que l'adreça que es mostra aquí coincideixi amb l'adreça del teu dispositiu Clau SSP."
       },
       "backup_health": {
         "title": "Estat de la còpia de seguretat",
         "content": "Sempre que quedi alguna cosa per protegir (la frase de llavor encara no verificada o la clau SSP encara no emparellada), apareixerà aquí mateix, sota el saldo, una targeta ambre d'estat de la còpia de seguretat que mostra exactament què està en joc. Quan tot estigui protegit, desapareixerà."
       },
       "multi_chain_intro": {
-        "title": "Multiple Blockchain Support",
-        "content": "SSP Wallet supports multiple blockchains! This dropdown shows your current wallet and chain. Click on it to access chain switching options."
+        "title": "El botó de moneder i cadena",
+        "content": "Aquest botó mostra el moneder i la cadena actius — el punt de color i l'identicona fan que reconeguis el teu moneder d'un cop d'ull. Toca'l per obrir el selector de moneders i xarxes."
       },
       "find_switch_chain": {
-        "title": "Switch Chain Button",
-        "content": "Perfect! Now click on \"Switch Chain\" to open the blockchain selection where you can choose different networks."
+        "title": "Xarxes",
+        "content": "Aquest és el selector. Els teus moneders apareixen a dalt; la secció Xarxes de sota et permet saltar a una altra cadena de blocs. Fes clic a la capçalera Xarxes per continuar."
       },
       "select_ethereum": {
         "title": "Selecciona Ethereum",
-        "content": "Great! The chain selection modal is open. Now click on Ethereum to switch to the Ethereum blockchain. This will trigger synchronization with the Ethereum network."
+        "content": "Ara fes clic a Ethereum per canviar a la cadena de blocs d'Ethereum. Això iniciarà la sincronització amb la xarxa d'Ethereum."
       },
       "ethereum_sync_waiting": {
         "title": "Sincronitza amb la clau SSP",
@@ -1085,11 +1085,11 @@
       },
       "receive_intro": {
         "title": "Rebre fons",
-        "content": "Click Receive to get your Ethereum address. This address can receive ETH and any ERC-20 tokens. You can copy the address or use the QR code."
+        "content": "Rebre mostra la teva adreça per a la cadena activa — copia-la o comparteix el codi QR. A Ethereum accepta ETH i qualsevol token ERC-20."
       },
       "send_intro": {
         "title": "Enviar fons",
-        "content": "The Send button opens the transaction interface where you can send cryptocurrency to other addresses. It includes fields for recipient, amount, and fees."
+        "content": "Enviar obre un procés guiat de tres passos: introdueix el destinatari i l'import, revisa la comissió i els detalls i, després, confirma-ho a la teva Clau SSP. Cada transacció necessita els dos dispositius — aquesta és la seguretat de doble signatura."
       },
       "swap_feature": {
         "title": "Funció d'intercanvi",
@@ -1124,12 +1124,12 @@
         "content": "La cartera mostra el valor total de totes les cadenes, moneders i tokens en un sol lloc, amb la distribució d'un cop d'ull. Les cadenes que encara no has activat es poden activar directament des de la llista."
       },
       "extended_menu_intro": {
-        "title": "Advanced Menu Features",
-        "content": "This menu provides access to advanced features: WalletConnect for connecting to dApps, Address Details, SSP Wallet Details, Settings and more. The lock icon on the right securely logs you out."
+        "title": "La pestanya Menú",
+        "content": "Menú és la caixa d'eines completa: configuració (idioma, moneda, tema), WalletConnect per a dApps, detalls de l'adreça i del Moneder SSP, signatura de missatges, configuració de xarxa i aquest tutorial. La icona del cadenat a dalt a la dreta tanca la sessió de manera segura."
       },
       "address_management": {
         "title": "Gestió de moneders",
-        "content": "This dropdown manages multiple addresses per blockchain. You can create new addresses, switch between existing ones, or remove the last created address. Each address is independent with its own balance and transaction history."
+        "content": "El botó del moneder a dalt obre el selector, on gestiones diversos moneders per cadena de blocs: crea'n de nous, posa'ls nom i color, canvia entre ells o elimina l'últim que has creat. Cada moneder és independent i té el seu propi saldo i historial."
       },
       "tutorial_complete": {
         "title": "Tutorial completat!",
