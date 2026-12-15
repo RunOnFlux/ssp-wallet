@@ -86,7 +86,7 @@
     "open_fluxos": "Otwórz FluxOS",
     "open_fluxos_info": "Ta akcja otworzy FluxOS w Twojej przeglądarce, minimalizując SSP Wallet.",
     "setup_node": "Skonfiguruj węzeł {{chainName}}",
-    "err_start": "Błąd podczas uruchamiania węzła {{chainName}}. Upewnij się, że Twoje zabezpieczenie ma 100 potwierdzeń, a status węzła to offline, a następnie spróbuj ponownie.",
+    "err_start": "Błąd podczas uruchamiania węzła {{chainName}}. Upewnij się, że twoje zabezpieczenie ma 100 potwierdzeń, a status węzła to offline, a następnie spróbuj ponownie.",
     "offline": "Offline",
     "confirmed": "Potwierdzony",
     "started": "Uruchomiony",
@@ -365,7 +365,7 @@
     "verify_words_match": "Zgadzają się – kontynuuj",
     "verify_words_mismatch": "Nie zgadzają się",
     "verify_words_attested": "Twój SSP Key również podpisał te klucze. Porównaj słowa, zanim przejdziesz dalej.",
-    "verify_mismatch_warning": "Kody weryfikacyjne nie zgadzały się. Ten skarbiec nie został aktywowany – rozpocznij synchronizację od nowa, aby spróbować ponownie.",
+    "verify_mismatch_warning": "Kody weryfikacyjne nie zgadzały się. Ten portfel nie został aktywowany – rozpocznij synchronizację od nowa, aby spróbować ponownie.",
     "verify_words_no_code_hint": "Aktualne wersje SSP Key wyświetlają ten kod po synchronizacji. Jeśli Twój SSP Key nie pokazuje kodu, zaktualizuj go i zsynchronizuj ponownie, zamiast kontynuować.",
     "batch_request_selected_one": "Zażądaj {{count}} wybranego łańcucha",
     "batch_request_selected_other": "Zażądaj wybranych łańcuchów ({{count}})"
