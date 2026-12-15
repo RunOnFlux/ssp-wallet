@@ -31,7 +31,7 @@
   "name": "Назва",
   "address": "Адреса",
   "activity": "Активність",
-  "nodes": "Nodes",
+  "nodes": "Вузли",
   "tokens": "Токени",
   "add_custom_token": "Додати свій токен",
   "loading": "Завантаження...",
