@@ -86,7 +86,7 @@
     "open_fluxos": "Abrir FluxOS",
     "open_fluxos_info": "Esta acción abrirá FluxOS en su navegador, minimizando la Cartera SSP.",
     "setup_node": "Configurar Nodo {{chainName}}",
-    "err_start": "Error al iniciar el Nodo {{chainName}}. Asegúrese de que su colateral tiene 100 confirmaciones y el estado del nodo está desconectado, luego vuelva a intentarlo por favor.",
+    "err_start": "Error al iniciar el Nodo {{chainName}}. Asegúrese de que su colateral tiene 100 confirmaciones y de que el estado del nodo es desconectado; luego vuelva a intentarlo.",
     "offline": "Desconectado",
     "confirmed": "Confirmado",
     "started": "Iniciado",
@@ -365,7 +365,7 @@
     "verify_words_match": "Coinciden: continuar",
     "verify_words_mismatch": "No coinciden",
     "verify_words_attested": "Su Clave SSP también firmó estas claves. Compare las palabras antes de continuar.",
-    "verify_mismatch_warning": "Los códigos de verificación no coincidían. Esta bóveda no se ha activado: vuelva a iniciar la sincronización para reintentarlo.",
+    "verify_mismatch_warning": "Los códigos de verificación no coincidieron. Esta cartera no se ha activado: vuelva a iniciar la sincronización para reintentarlo.",
     "verify_words_no_code_hint": "Las versiones actuales de la Clave SSP muestran este código después de sincronizar. Si su Clave SSP no muestra ningún código, actualícela y vuelva a sincronizar en lugar de continuar.",
     "batch_request_selected_one": "Solicitar {{count}} cadena seleccionada",
     "batch_request_selected_other": "Solicitar {{count}} cadenas seleccionadas"
