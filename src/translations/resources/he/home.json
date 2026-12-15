@@ -365,7 +365,7 @@
     "verify_words_match": "הן תואמות — המשך",
     "verify_words_mismatch": "הן אינן תואמות",
     "verify_words_attested": "מפתח SSP שלך גם חתם על המפתחות האלה. השווה את המילים לפני שתמשיך.",
-    "verify_mismatch_warning": "קודי האימות לא תאמו. הכספת הזו לא הופעלה — התחל את הסנכרון מחדש כדי לנסות שוב.",
+    "verify_mismatch_warning": "קודי האימות לא תאמו. הארנק הזה לא הופעל — התחל את הסנכרון מחדש כדי לנסות שוב.",
     "verify_words_no_code_hint": "גרסאות עדכניות של מפתח SSP מציגות קוד זה לאחר הסנכרון. אם מפתח SSP שלך אינו מציג קוד, עדכן אותו וסנכרן שוב במקום להמשיך.",
     "batch_request_selected_one": "בקש שרשרת שנבחרה ({{count}})",
     "batch_request_selected_other": "בקש שרשראות שנבחרו ({{count}})"
