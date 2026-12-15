@@ -42,7 +42,7 @@
     "txid": "TXID",
     "output_id": "ID εξόδου",
     "txid_link": "TXID: {{txid}}",
-    "out_id": "Output ID: {{vout}}",
+    "out_id": "ID εξόδου: {{vout}}",
     "fee_with_symbol": "Τέλη: {{fee}} {{symbol}}",
     "note_with_note": "Σημείωση: {{note}}",
     "direction": "Κατεύθυνση",
