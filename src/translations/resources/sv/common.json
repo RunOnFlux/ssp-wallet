@@ -1,6 +1,6 @@
 {
   "appName": {
-    "full": "SSP-plånbok",
+    "full": "SSP Wallet",
     "moto": "Säker. Enkel. Kraftfull."
   },
   "back": "Tillbaka",
@@ -20,9 +20,9 @@
   "password": "Lösenord",
   "backup": "Säkerhetskopia",
   "sync": "Synkronisera",
-  "make_it": "Make it",
-  "yours": "Yours",
-  "ssp_key": "SSP-nyckel",
+  "make_it": "Gör den",
+  "yours": "till din",
+  "ssp_key": "SSP Key",
   "start": "Starta",
   "delete": "Radera",
   "edit": "Redigera",
@@ -46,24 +46,24 @@
   "to": "Till",
   "from": "Från",
   "change": "Ändra",
-  "privacy_policy": "Privacy Policy",
-  "terms_of_service": "Terms of Service",
-  "my_wallets": "My Wallets",
-  "rename_wallet": "Rename wallet",
-  "retry": "Retry",
-  "done": "Done",
-  "saved": "Saved",
-  "show": "Show",
-  "hide": "Hide",
-  "copy": "Copy",
+  "privacy_policy": "Integritetspolicy",
+  "terms_of_service": "Användarvillkor",
+  "my_wallets": "Mina plånböcker",
+  "rename_wallet": "Byt namn på plånbok",
+  "retry": "Försök igen",
+  "done": "Klar",
+  "saved": "Sparat",
+  "show": "Visa",
+  "hide": "Dölj",
+  "copy": "Kopiera",
   "notification_categories": {
-    "title": "Choose which emails to receive",
-    "incoming": "Incoming transactions",
-    "outgoing": "Outgoing transactions",
-    "large_tx": "Large transactions",
-    "low_balance": "Low balance",
-    "weekly_report": "Weekly summary",
-    "marketing": "SSP product news and offers"
+    "title": "Välj vilka e-postmeddelanden du vill få",
+    "incoming": "Inkommande transaktioner",
+    "outgoing": "Utgående transaktioner",
+    "large_tx": "Stora transaktioner",
+    "low_balance": "Lågt saldo",
+    "weekly_report": "Veckosammanfattning",
+    "marketing": "Produktnyheter och erbjudanden från SSP"
   },
-  "powered_by_flux_link": "Powered by Flux — visit runonflux.com"
+  "powered_by_flux_link": "Drivs av Flux – besök runonflux.com"
 }
