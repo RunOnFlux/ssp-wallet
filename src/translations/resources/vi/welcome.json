@@ -1,19 +1,19 @@
 {
   "welcome_to": "Chào mừng đến Ví SSP",
-  "description": "Ví đặc điểm đôi cho một thế giới phi tập trung.",
+  "description": "Ví chữ ký kép cho thế giới phi tập trung.",
   "get_started": "Bắt đầu nào!",
-  "restore_with_seed": "Khôi phục với cụm từ phục hồi",
-  "watch_guide": "New to SSP? Watch guide",
+  "restore_with_seed": "Khôi phục bằng cụm từ khôi phục",
+  "watch_guide": "Mới dùng SSP? Xem hướng dẫn",
   "help": {
-    "tooltip": "Help & Support",
-    "guide_desc": "Video tutorials and guides",
-    "website": "Visit Website",
-    "website_desc": "Learn more about SSP Wallet",
-    "support": "Get Support",
-    "support_desc": "Contact our support team",
-    "privacy": "Privacy Policy",
-    "privacy_desc": "How we protect your data",
-    "terms": "Terms of Service",
-    "terms_desc": "Terms and conditions"
+    "tooltip": "Trợ giúp và hỗ trợ",
+    "guide_desc": "Video hướng dẫn và tài liệu",
+    "website": "Truy cập trang web",
+    "website_desc": "Tìm hiểu thêm về Ví SSP",
+    "support": "Nhận hỗ trợ",
+    "support_desc": "Liên hệ đội ngũ hỗ trợ",
+    "privacy": "Chính sách quyền riêng tư",
+    "privacy_desc": "Cách chúng tôi bảo vệ dữ liệu của bạn",
+    "terms": "Điều khoản Dịch vụ",
+    "terms_desc": "Điều khoản và điều kiện"
   }
 }
