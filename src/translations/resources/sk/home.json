@@ -365,7 +365,7 @@
     "verify_words_match": "Zhodujú sa — pokračovať",
     "verify_words_mismatch": "Nezhodujú sa",
     "verify_words_attested": "Váš SSP Key tieto kľúče tiež podpísal. Pred pokračovaním porovnajte slová.",
-    "verify_mismatch_warning": "Overovacie kódy sa nezhodovali. Tento trezor nebol aktivovaný — začnite synchronizáciu znova a skúste to ešte raz.",
+    "verify_mismatch_warning": "Overovacie kódy sa nezhodovali. Táto peňaženka nebola aktivovaná — začnite synchronizáciu znova a skúste to ešte raz.",
     "verify_words_no_code_hint": "Aktuálne verzie SSP Key zobrazia tento kód po synchronizácii. Ak váš SSP Key žiadny kód nezobrazuje, namiesto pokračovania ho aktualizujte a synchronizujte znova.",
     "batch_request_selected_one": "Vyžiadať {{count}} vybraný reťazec",
     "batch_request_selected_other": "Vyžiadať vybrané reťazce ({{count}})"
