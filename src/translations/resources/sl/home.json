@@ -74,7 +74,7 @@
     "ip": "IP naslov",
     "tier": "Nivo",
     "amount": "Znesek",
-    "status": "Status",
+    "status": "Stanje",
     "identitypk": "Ključ identitete vozlišča",
     "sspid": "ID SSP denarnice (FluxID)",
     "start_node": "Zaženi {{chainName}} vozlišče",
