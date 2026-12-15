@@ -10,7 +10,7 @@
   "enter_pw": "Ipasok ang Password",
   "unlock_wallet": "I-unlock ang Wallet",
   "forgot_pw": "Nakalimutan ang Password?",
-  "restore": "Ibalik",
+  "restore": "I-restore",
   "recovery_dialog_title": "May natukoy na pagbabago sa browser",
   "recovery_dialog_body": "Nagbago ang iyong browser environment. Buksan ang SSP Key sa iyong phone at aprubahan ang recovery request para ma-unlock ang iyong wallet.",
   "recovery_waiting": "Hinihintay ang pag-apruba ng SSP Key…",
