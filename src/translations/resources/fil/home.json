@@ -25,8 +25,8 @@
   },
   "txRejected": {
     "tx_rejected": "Tinanggihan ang Transaksyon!",
-    "tx_rejected_info": "Transaction Rejected ng SSP Key.",
-    "tx_rejected_info_2": "Ang iyong transaksyon ay hindi isasama sa blockchain. Ang iyong funds ay ganap na magagamit at posibleng maipadala."
+    "tx_rejected_info": "Tinanggihan ng SSP Key ang transaksyon.",
+    "tx_rejected_info_2": "Hindi isasama sa blockchain ang iyong transaksyon. Ganap na magagamit ang iyong pondo at maaari itong ipadala."
   },
   "publicNoncesRejected": {
     "public_nonces_rejected": "Public Nonces ay Tinanggihan!",
@@ -38,13 +38,13 @@
     "public_nonces_received_info": "Natanggap at matagumpay na naitago ang mga Public Nonces. Ginagamit ang mga Public Nonces para gumawa ng mga transaksyon sa mga EVM chain."
   },
   "transactionsTable": {
-    "no_tx_history": "Walang Transaction History na nakita",
+    "no_tx_history": "Walang Nakitang Kasaysayan ng Transaksyon",
     "txid": "TXID",
     "output_id": "Output ID",
     "txid_link": "TXID: {{txid}}",
     "out_id": "Output ID: {{vout}}",
     "fee_with_symbol": "Bayad: {{fee}} {{symbol}}",
-    "note_with_note": "Tandaan: {{note}}",
+    "note_with_note": "Tala: {{note}}",
     "direction": "Direksyon",
     "date": "Petsa",
     "amount": "Halaga",
@@ -57,12 +57,12 @@
     "tx_part": "{{ord}} sa {{total}}",
     "export_tx": "I-export ang mga Transaksyon",
     "tx_confirmed": "Kumpirmado.",
-    "tx_unconfirmed": "Hindo Kumpirmado. Transaction ay hindi pa mined.",
-    "tx_pending": "Pending. Transaction ay hinihintay ang SSP Key authorization.",
+    "tx_unconfirmed": "Hindi Kumpirmado. Hindi pa nami-mine ang transaksyon.",
+    "tx_pending": "Nakabinbin. Hinihintay ng transaksyon ang awtorisasyon ng SSP Key.",
     "replace_by_fee": "Palitan ang Bayad",
     "replace_by_fee_info": "Nagtataas ng bayad, pinapalitan o kinakansela ang transaksyon.",
     "replace_by_fee_desc": "Ang Replace by Fee (RBF) ay nagbibigay-daan sa iyo na palitan ang isang hindi kumpirmadong transaksyon ng isa pang transaksyon na nag-aalok ng mas mataas na bayad. Kung ang iyong transaksyon ay nananatiling hindi nakumpirma para sa isang pinalawig na panahon, maaari mong isaalang-alang ang paggamit ng tampok na RBF upang taasan ang bayarin sa transaksyon. Bukod pa rito, posibleng baguhin ang receiver, halaga, o mga tala sa pagbabayad. Sa pamamagitan ng pagpapadala ng mga pondo sa isa sa iyong mga address, maaari mo ring kanselahin ang transaksyon.",
-    "replace_by_fee_desc_b": "Ang RBF ay nangangailangan ng mas mataas na bayad sa transaksyon sa anumang kaso. Ang pagpapalit ay hindi ginagarantiyahan at i-block ang mga producer, ang mga minero ay maaari pa ring paboran ang nakaraang transaksyon. Ang mga hindi kumpirmadong transaksyon lamang ang maaaring palitan.",
+    "replace_by_fee_desc_b": "Ang RBF ay nangangailangan ng mas mataas na bayad sa transaksyon sa anumang kaso. Hindi garantisado ang pagpapalit, at maaari pa ring paboran ng mga block producer at minero ang naunang transaksyon. Ang mga hindi kumpirmadong transaksyon lamang ang maaaring palitan.",
     "err_export": "Nagka-error habang ine-export ang mga transaksyon. Pakisubukang muli.",
     "transactions_being_exported": "Ine-export ang mga transaksyon...",
     "transactions_exported": "Na-export ang mga transaksyon!"
@@ -152,18 +152,18 @@
     "err_invalid_wallet_seed_2": "Di-wastong seed ng wallet, hindi ma-decrypt",
     "err_invalid_wallet_xpub_id": "Di-wastong wallet xpub ng pagkakakilanlan",
     "err_invalid_wallet_xpub_2_id": "Di-wastong wallet xpub ng pagkakakilanlan, hindi ma-decrypt.",
-    "err_s1": "Code S1: Nagkaproblema habang nagde-decryption ng password.",
+    "err_s1": "Code S1: Nagkaproblema habang dine-decrypt ang password.",
     "ssp_bip": "Mga Detalye ng {{chain}} SSP Wallet (BIP-48)",
     "ssp_mnemonic": "SSP Wallet Mnemonic Seed Phrase",
     "ssp_sync_wallet_key": "SSP Sync sa SSP Key",
     "chain_sync_ssp_key": "{{chain}} Sync sa SSP Key",
     "chain_extended_pub": "{{chain}} Extended Public Key",
     "chain_extended_priv": "{{chain}} Extended Private Key",
-    "ssp_mnemonic_desc": "Ang Seed Phrase ay ang pinakamahalagang bahagi ng iyong wallet. Ito ay ginagamit upang makuha ang lahat ng iyong pinalawig na pribado, pampublikong mga susi. Mangyaring isulat ito at panatilihin itong ligtas. Kung mawala mo ang iyong Seed Phrase, mawawalan ka ng access sa iyong mga pondo. HUWAG magbahagi sa sinuman dahil nagbibigay ito ng ganap na kontrol sa bahagi ng SSP Wallet.",
+    "ssp_mnemonic_desc": "Ang Seed Phrase ang pinakamahalagang bahagi ng iyong wallet. Ginagamit ito para i-derive ang lahat ng iyong extended private at public key. Mangyaring isulat ito at panatilihin itong ligtas. Kung mawala mo ang iyong Seed Phrase, mawawalan ka ng access sa iyong mga pondo. HUWAG itong ibahagi kailanman sa sinuman dahil nagbibigay ito ng ganap na kontrol sa bahagi ng SSP Wallet.",
     "ssp_sync_wallet_key_desc": "Ginagamit ang QR code na ito upang i-sync ang iyong SSP Wallet sa iyong SSP Key. I-scan ang QR code na ito gamit ang iyong SSP Key upang i-sync ang iyong SSP Wallet sa iyong SSP Key. Automatic rin nitong sini-sync ang chain ng Bitcoin.",
     "chain_sync_ssp_key_desc": "Ginagamit ang QR code na ito upang i-sync ang iyong {{chain}} SSP Wallet sa iyong SSP Key. I-scan ang QR code na ito gamit ang iyong SSP Key upang i-sync ang iyong {{chain}} chain.",
-    "chain_extended_pub_desc": "Ang Extended Public key ay ginagamit upang makuha ang lahat ng iyong {{chain}} public keys kung saan ang mga address ay binuo. Ito ay isang pampublikong bahagi, ligtas na ibahagi, hindi nagbibigay ng access sa mga pondo. Ito ang sini-sync ng SSP Wallet sa iyong SSP Key upang makabuo ng mga address.",
-    "chain_extended_priv_desc": "Ginagamit ang Extended Private key upang makuha ang lahat ng iyong {{chain}} private key na kumokontrol sa iyong mga pampublikong key - mga address. Ito ay isang pribadong bahagi, HUWAG magbahagi dahil nagbibigay ito ng access sa mga pondo.",
+    "chain_extended_pub_desc": "Ginagamit ang Extended Public Key para i-derive ang lahat ng iyong {{chain}} public key kung saan binubuo ang mga address. Isa itong pampublikong bahagi, ligtas ibahagi, at hindi nagbibigay ng access sa mga pondo. Ito ang sini-sync ng SSP Wallet sa iyong SSP Key para makabuo ng mga address.",
+    "chain_extended_priv_desc": "Ginagamit ang Extended Private Key para i-derive ang lahat ng iyong {{chain}} private key na kumokontrol sa iyong mga public key - mga address. Isa itong pribadong bahagi, HUWAG itong ibahagi kailanman dahil nagbibigay ito ng access sa mga pondo.",
     "copy_data": "Kopyahin ang {{data}}",
     "show_data": "Ipakita ang {{data}}",
     "wk_identity": "WK Identity (SSP Enterprise)",
@@ -175,7 +175,7 @@
     "wallet_witness_script": "Wallet Witness Script",
     "wallet_priv_key": "Wallet Private Key",
     "wallet_redeem_script_desc": "Ang redeem script code ay naglalarawan sa mga kundisyon na dapat matugunan para gumastos ng mga pondo ng iyong wallet. Sa pangkalahatan, hindi mo kakailanganin ang code na ito, ngunit mainam na i-save ito sa isang lugar kung sakaling kailanganin mo ito. Ito ay ligtas na ibahagi, hindi nagbibigay ng kontrol sa iyong mga pondo ngunit inilalantad ang mga public keys.",
-    "wallet_witness_script_desc": "Ang script code ng saksi ay naglalarawan sa mga kundisyon na dapat matugunan para gumastos ng mga pondo ng iyong wallet. Sa pangkalahatan, hindi mo kakailanganin ang code na ito, ngunit mainam na i-save ito sa isang lugar kung sakaling kailanganin mo ito. Ito ay ligtas na ibahagi, hindi nagbibigay ng kontrol sa iyong mga pondo ngunit inilalantad ang mga public keys.",
+    "wallet_witness_script_desc": "Ang witness script code ay naglalarawan sa mga kundisyon na dapat matugunan para gumastos ng mga pondo ng iyong wallet. Sa pangkalahatan, hindi mo kakailanganin ang code na ito, ngunit mainam na i-save ito sa isang lugar kung sakaling kailanganin mo ito. Ito ay ligtas na ibahagi, hindi nagbibigay ng kontrol sa iyong mga pondo ngunit inilalantad ang mga public key.",
     "wallet_priv_key_desc": "Ang private key ay nagbibigay ng kontrol sa iyong partikular na wallet address. Ito ay isang pribadong bahagi, HUWAG magbahagi dahil nagbibigay ito ng access sa mga pondo."
   },
   "settings": {
@@ -279,24 +279,24 @@
     "info_1": "Para kumpirmahin ang transaksyon sa iyong SSP Key, buksan ang iyong SSP Key sa iyong mobile phone at kumpirmahin ang aksyon. Maaari kang mag-tap para mag-refresh o i-scan ang sumusunod na QR code.",
     "info_2": "Upang kumpirmahin ang transaksyon sa iyong SSP Key, buksan ang iyong SSP Key sa iyong mobile phone at kumpirmahin ang pagkilos. Maaari kang mag-tap para i-refresh o gumamit ng manu-manong input.",
     "soft_timeout_title": "Mas matagal kaysa karaniwan?",
-    "soft_timeout_description": "Make sure SSP Key is open and online. You can also scan the QR code below to load the request manually."
+    "soft_timeout_description": "Siguraduhing bukas at online ang SSP Key. Maaari mo ring ipakita ang fallback QR code sa ibaba para manu-manong i-load ang request."
   },
   "confirmPublicNoncesKey": {
     "confirm_public_nonces_key": "Kumpirmahin ang Public Nonces sa SSP Key",
     "confirm_public_nonces_key_info": "Para makapagpadala ng transaksyong EVM, kailangan muna naming kumuha ng mga public nonces mula sa SSP Key na ginagamit para sa pagtatayo ng transaksyon.",
-    "confirm_public_nonces_key_info_2": "Upang kumpirmahin ang mga public nonces sa iyong SSP Key, buksan ang iyong SSP Key sa aming mobile phone at kumpirmahin ang aksyon. Maaari mong i-tap para i-refresh o i-scan ang sumusunod na QR code.",
+    "confirm_public_nonces_key_info_2": "Upang kumpirmahin ang public nonces sa iyong SSP Key, buksan ang iyong SSP Key sa iyong mobile phone at kumpirmahin ang aksyon. Maaari mong i-tap para i-refresh o i-scan ang sumusunod na QR code.",
     "manual_input": "Sa halip ay manu-manong mag-input ng Mga Public Nonces",
-    "public_nonces_stored": "Mga Pampublikong Nonces na naitago!",
+    "public_nonces_stored": "Naitago ang Public Nonces!",
     "invalid_public_nonces": "Maling Public Nonces."
   },
   "navbar": {
     "refresh": "I-refresh",
     "chain_wallet": "{{chain}} {{wallet}}",
-    "addr_details": "Address Details",
+    "addr_details": "Mga detalye ng address",
     "generate_new_wallet": "Gumawa ng bagong Wallet",
-    "remove_last_wallet": "Tanggaling ang huling Wallet",
+    "remove_last_wallet": "Tanggalin ang huling Wallet",
     "remove": "Tanggalin",
-    "remove_last_wallet_desc": "Aalisin ng pagkilos na ito ang iyong pinakakamakailang nabuong wallet. Maaari kang bumuo ng parehong bagong wallet anumang oras.",
+    "remove_last_wallet_desc": "Aalisin ng pagkilos na ito ang iyong pinakahuling nabuong wallet. Maaari mong buuin muli ang parehong wallet anumang oras.",
     "max_wallets": "42. Ang sagot sa pinakahuling tanong ng buhay, sansinukob, at lahat ng bagay. Naabot mo na ang maximum na bilang ng mga wallet.",
     "ssp_message_sign": "Pagpirma ng Mensahe",
     "swap_history": "Kasaysayan ng Swap",
@@ -304,7 +304,7 @@
   },
   "passwordConfirm": {
     "err_pw_not_valid_try": "Hindi wasto ang password. Pakisubukang muli.",
-    "err_pc1": "Code PC1: Nawawala ang data ng pitaka. Paki-restore ang iyong pitaka.",
+    "err_pc1": "Code PC1: Nawawala ang data ng wallet. Paki-restore ang iyong wallet.",
     "grant_access_info_1": "Malapit mo nang ma-access ang sensitibong impormasyon.",
     "grant_access_info_2": "Bigyan ng access gamit ang password.",
     "confirm_with_pw": "Kumpirmahin gamit ang Password",
@@ -312,7 +312,7 @@
   },
   "key": {
     "sync_key": "I-sync ang Key",
-    "err_sync_fail": "Synchronisation failed. Generated address does not match. Try again manually and recheck that the same address is constructed in both SSP Wallet and SSP Key. SSP Wallet and SSP Key must both be using unique, different seed phrases.",
+    "err_sync_fail": "Nabigo ang pag-synchronize. Hindi tugma ang nabuong address. Subukang muli nang manu-mano at tiyaking parehong address ang nabubuo sa SSP Wallet at sa SSP Key. Ang SSP Wallet at SSP Key ay dapat parehong gumagamit ng natatangi at magkaibang seed phrase.",
     "warn_await_sync": "Naghihintay ng SSP Key synchronization o manual input.",
     "err_sync_1": "Pakilagay ang SSP Key XPUB. Ang SSP Key XPUB ay iba sa SSP Wallet XPUB. Tiyaking gumagamit ang SSP Wallet at SSP Key ng natatangi at magkaibang seed phrase.",
     "err_invalid_key": "Mali ang SSP Key.",
@@ -321,14 +321,14 @@
     "cancel_sync_q": "Kanselahin ang SSP Key Sync?",
     "cancel_sync": "Kanselahin ang SSP Sync",
     "back_to_sync": "Bumalik sa SSP Key Sync",
-    "sync_info_content": "Hindi maaaring gamitin ang SSP Wallet nang walang SSP Key. I-log out ka nito sa SSP Wallet.",
-    "dual_factor_key": "Dual Factor SSP Key",
+    "sync_info_content": "Hindi maaaring gamitin ang SSP Wallet nang walang SSP Key. Ila-log out ka nito sa SSP Wallet.",
+    "dual_factor_key": "Dual Signature na SSP Key",
     "sync_info_1": "Ang SSP Wallet ay isang Dual Signature Wallet. Kakailanganin mong i-download ang SSP Key sa iyong mobile device upang ma-access ang iyong wallet.",
-    "sync_info_2": "Scan the following QR code using your 2FA SSP Key mobile app to synchronise your SSP Wallet with your SSP Key.",
+    "sync_info_2": "I-scan ang sumusunod na QR code gamit ang iyong SSP Key mobile app para i-synchronize ang iyong SSP Wallet sa iyong SSP Key.",
     "issues_syncing": "Mga isyu sa pag-sync? Manu-manong Input",
-    "dual_factor_key_chain": "Dual Factor SSP Key para sa {{chain}}",
+    "dual_factor_key_chain": "Dual Signature SSP Key para sa {{chain}}",
     "input_xpub": "Ipasok ang SSP Key {{chain}} Extended Public Key {{path}} dito",
-    "sync_key_chain": "Sync Key para sa {{chain}}",
+    "sync_key_chain": "I-sync ang Key para sa {{chain}}",
     "warn_await_sync_chain": "Naghihintay sa pag-synchronize ng SSP Key o manu-manong input.",
     "err_sync_1_chain": "Pakilagay ang SSP Key XPUB ng {{chain}} chain. Ang SSP Key XPUB ay iba sa SSP Wallet XPUB.",
     "cancel_sync_q_chain": "Kanselahin ang SSP Key Sync para sa {{chain}}?",
@@ -337,9 +337,9 @@
     "setup_ssp_key": "I-setup ang SSP Key",
     "ssp_key_download_here": "Wala ka pang SSP Key? I-click dito para mag-download!",
     "ssp_key_ready": "Handa na ang aking SSP Key!",
-    "ssp_key_2fa": "SSP Key is a 2FA for your SSP Wallet",
+    "ssp_key_2fa": "Ang SSP Key ang ikalawang pirma para sa iyong SSP Wallet",
     "ssp_key_download": "I-download at i-synchronise ang iyong SSP Key sa iyong SSP Wallet sa pamamagitan ng pag-scan ng QR code sa ibaba gamit ang iyong Camera o QR code reader.",
-    "ssp_key_download_2": "SSP Key has it's own SSP Key recovery seed phrase. This is a different seed phrase than your SSP Wallet.",
+    "ssp_key_download_2": "May sariling recovery seed phrase ang SSP Key. Iba ang seed phrase na ito sa seed phrase ng iyong SSP Wallet.",
     "tab_scan": "I-scan gamit ang SSP Key",
     "tab_manual": "Manu-manong ilagay",
     "chips_label_identity": "I-activate din ang mga chain na ito sa isang pag-apruba sa iyong SSP Key:",
@@ -377,22 +377,22 @@
   },
   "payment_request": {
     "payment_request": "Kahilingan sa Pagbabayad",
-    "pay_for": "Humiling ng pagbabayad para sa",
+    "pay_for": "Kahilingan sa pagbabayad para sa",
     "on_chain": "sa {{chain}} chain",
     "to": "sa",
     "received": "natanggap",
     "attached_message": "Kalakip na mensahe: {{message}}",
-    "proceed_to_pay": "Magpatuloy sa Magbayad",
+    "proceed_to_pay": "Magpatuloy sa Pagbabayad",
     "tx_rejected": "Tinanggihan ang Transaksyon",
     "invalid_request": "Di-wastong Kahilingan",
     "transaction_sent": "Naipadala ang Transaksyon",
     "review_details": "Suriin ang bayad sa ibaba. Kukumpirmahin mo pa rin ang transaksyon bago may maipadala."
   },
   "signMessage": {
-    "sign_message": "Lagda ng Mensahe",
-    "sign_message_sspwid": "Lagda ng mensahe gamit ang iyong SSP Wallet Identity:",
-    "sign_message_info": "Lagda ng mensahe gamit ang iyong {{chainName}} address:",
-    "sign": "Lagda",
+    "sign_message": "Pirmahan ang Mensahe",
+    "sign_message_sspwid": "Pirmahan ang mensahe gamit ang iyong SSP Wallet Identity:",
+    "sign_message_info": "Pirmahan ang mensahe gamit ang iyong {{chainName}} address:",
+    "sign": "Pirmahan",
     "message": "Mensahe",
     "signature": "Lagda",
     "err_sign_message": "Nagka-error sa pagpirma ng mensahe.",
@@ -443,7 +443,7 @@
     "title": "Request sa Enterprise Vault Key",
     "description": "May natanggap na request na magbigay ng mga public key para sa isang enterprise vault. Pakisuri ang mga detalye sa ibaba.",
     "vault_name": "Vault",
-    "org_name": "Organisation",
+    "org_name": "Organisasyon",
     "chain": "Chain",
     "ssp_identity": "SSP Identity",
     "approve": "Aprubahan",
@@ -451,7 +451,7 @@
     "waiting_for_key": "Hinihintay ang pag-apruba ng SSP Key...",
     "key_rejected": "Tinanggihan ng SSP Key ang request",
     "err_not_logged_in": "Hindi naka-log in",
-    "err_not_synced": "SSP Wallet is not yet synchronised with SSP Key. Please complete the sync first.",
+    "err_not_synced": "Hindi pa naka-synchronize ang SSP Wallet sa SSP Key. Pakitapos muna ang pag-sync.",
     "err_invalid_chain": "Di-wastong chain",
     "err_seed_unavailable": "Hindi makuha ang wallet seed",
     "err_decrypt_password": "Nabigong i-decrypt ang password",
@@ -460,14 +460,14 @@
     "err_decrypt_identity_key": "Nabigong i-decrypt ang identity key"
   },
   "enterpriseNonceSync": {
-    "title": "Enterprise Nonce Synchronisation",
-    "description": "SSP Enterprise is requesting to synchronise cryptographic nonces used for vault transaction signing. This will sync both your wallet and SSP Key nonces.",
+    "title": "Pag-synchronize ng Enterprise Nonce",
+    "description": "Humihiling ang SSP Enterprise na i-synchronize ang mga cryptographic nonce na ginagamit sa pagpirma ng mga transaction ng vault. Isi-sync nito ang mga nonce ng iyong wallet at ng SSP Key.",
     "info": "Gagawa ito ng mga bagong signing nonce at isi-sync ang mga ito sa relay server. Walang pondong gagalaw.",
     "approve": "I-sync ang mga Nonce",
-    "syncing": "Synchronising nonces...",
-    "syncing_wallet": "Synchronising wallet nonces...",
+    "syncing": "Sini-synchronize ang mga nonce...",
+    "syncing_wallet": "Sini-synchronize ang mga nonce ng wallet...",
     "syncing_key": "Hinihintay ang SSP Key na i-sync ang mga nonce...",
-    "success": "Wallet and Key nonces synchronised successfully!",
+    "success": "Matagumpay na na-synchronize ang mga nonce ng Wallet at Key!",
     "wallet_not_ready": "Hindi naka-unlock ang wallet. Paki-unlock muna ang iyong wallet.",
     "key_sync_failed": "Nabigo ang nonce sync ng SSP Key. Pakisubukang muli.",
     "key_sync_timeout": "Hindi tumugon ang SSP Key. Buksan ang SSP Key at subukang muli.",
@@ -483,7 +483,7 @@
     "err_tex_not_paid": "Hindi binabayaran ng transaksyong ito ang TEX recipient na nakasaad sa proposal.",
     "description": "May natanggap na request na pirmahan ang isang vault transaction. Pakisuri ang mga detalye ng transaksyon sa ibaba.",
     "vault_name": "Vault",
-    "org_name": "Organisation",
+    "org_name": "Organisasyon",
     "chain": "Chain",
     "source_address": "Pinagmulang Address",
     "ssp_identity": "SSP Identity",
@@ -493,10 +493,10 @@
     "sign_message": "Mensaheng pipirmahan",
     "sign_dapp": "Hiniling ng",
     "decoded_notice": "Ang data sa ibaba ay direktang na-decode mula sa raw transaction na pinipirmahan mo. Palaging i-verify ang mga tatanggap at halaga bago mag-apruba.",
-    "decode_error": "Could not fully decode transaction data. Proceed with caution.",
+    "decode_error": "Hindi ma-verify ang transaksyong ito sa device na ito — naka-block ang pagpirma.",
     "sol_decode_mismatch_blocked": "HINDI tugma ang raw transaction bytes sa mga ipinapakitang tatanggap at halaga. Maaaring isa itong atake — naka-block ang pagpirma.",
-    "sol_undecodable_warning": "This device could not independently verify the transaction bytes. Amounts shown come from the relay and are NOT verified.",
-    "sol_approve_only_notice": "This is an on-chain approval of an existing proposal. Amounts shown are from the proposal record, verified when the proposal was created.",
+    "sol_undecodable_warning": "Hindi ma-verify ng device na ito ang transaksyon — naka-block ang pagpirma.",
+    "sol_approve_only_notice": "Inaaprubahan nito ang isang umiiral nang on-chain na proposal. Ang mga tatanggap at halaga sa ibaba ay binasa mula sa proposal na iyon on-chain at na-verify ng device na ito.",
     "unknown_token": "Hindi kilalang token",
     "base_units": "base units (hindi na-verify na token)",
     "unverified_token": "Hindi na-verify na token: wala ito sa token list ng iyong wallet, kaya ipinapakita ang halaga sa raw base units. Suriing mabuti ang token address.",
@@ -667,7 +667,7 @@
   "chainsInfo": {
     "chain_requests": "Request sa Impormasyon ng mga Chain",
     "chain_requests_info": "May natanggap na request para makakuha ng impormasyon tungkol sa lahat ng chain na naka-integrate sa SSP. Ibabahagi ang sumusunod na data ng bawat chain: id, name, symbol, decimals at chainId. Walang personal na data na ibinabahagi.",
-    "chain_requests_info_user": "A request to get information about chains that your SSP Wallet has synchronised was received. Following data of each chain will be shared: id, name, symbol, decimals and chainId. While no personal data is shared, this request can be used to get information of what chains you are using.",
+    "chain_requests_info_user": "May natanggap na request para makakuha ng impormasyon tungkol sa mga chain na na-synchronize ng iyong SSP Wallet. Ibabahagi ang sumusunod na data ng bawat chain: id, name, symbol, decimals at chainId. Bagama't walang personal na data na ibinabahagi, maaaring gamitin ang request na ito para malaman kung aling mga chain ang ginagamit mo.",
     "chain_requests_info_error": "Nagka-error sa pagkuha ng impormasyon ng mga chain."
   },
   "tokensInfo": {
@@ -680,36 +680,36 @@
   },
   "addressesInfo": {
     "addresses_requests": "Request sa Impormasyon ng mga Address",
-    "addresses_requests_info": "A request to get the list of addresses for {{chain}} chain was received. This request will share your selected addresses. Excersice caution as your addresses will be shared with the requester.",
-    "addresses_requests_info_all": "A request to get a list of addresses for all synchronised blockchains was received. This request will share your selected addresses as well as chain information such as id, name, symbol, decimals and chainId. Excersice caution as your addresses will be shared with the requester.",
+    "addresses_requests_info": "May natanggap na request para makuha ang listahan ng mga address para sa {{chain}} chain. Ibabahagi ng request na ito ang mga napili mong address. Mag-ingat dahil ibabahagi ang iyong mga address sa humihiling.",
+    "addresses_requests_info_all": "May natanggap na request para makuha ang listahan ng mga address para sa lahat ng naka-synchronize na blockchain. Ibabahagi ng request na ito ang mga napili mong address pati na ang impormasyon ng chain gaya ng id, name, symbol, decimals at chainId. Mag-ingat dahil ibabahagi ang iyong mga address sa humihiling.",
     "addresses_requests_info_error": "Nagka-error sa pagkuha ng impormasyon ng mga address.",
-    "no_addresses": "Chain not synchronised. No addresses found.",
+    "no_addresses": "Hindi naka-synchronize ang chain. Walang nakitang address.",
     "select_addresses": "Piliin ang mga Address na Ibabahagi"
   },
   "fusion": {
     "pa_reward": "Parallel Assets Reward",
     "x_y_available": "{{amount}} {{symbol}} ang available",
-    "claim_with_fusion": "I-claim na may Fusion!",
+    "claim_with_fusion": "I-claim gamit ang Fusion!",
     "claim_reward": "I-claim ang Gantimpala",
     "claim_pa_reward": "I-claim ang Parallel Assets Reward",
-    "pa_info": "Ang Parallel Assets (PA) ay mga karagdagang asset ng Flux sa iba't ibang blockchain. Maaari mong i-claim ang iyong Parallel Assets Reward dito gamit ang Fusion bridge. Awtomatikong kukunin ng Fusion ang iyong mga reward sa PA, i-convert ang mga ito sa Flux at ipadala ang mga ito sa iyong Flux wallet .",
+    "pa_info": "Ang Parallel Assets (PA) ay mga karagdagang asset ng Flux sa iba't ibang blockchain. Maaari mong i-claim ang iyong Parallel Assets Reward dito gamit ang Fusion bridge. Awtomatikong kukunin ng Fusion ang iyong mga reward sa PA, iko-convert ang mga ito sa Flux at ipapadala ang mga ito sa iyong Flux wallet.",
     "total_to_claim": "Kabuuang PA na I-claim: {{amount}} {{symbol}}",
     "fees_to_pay": "Mga Bayarin sa Fusion na Babayaran: {{amount}} {{symbol}}",
     "total_reward": "Kabuuang Gantimpala na Matatanggap: {{amount}} {{symbol}}",
-    "fusion_maintenance": "Ang fusion ay sumasailalim sa maintenance. Subukang muli mamaya.",
+    "fusion_maintenance": "Sumasailalim sa maintenance ang Fusion. Subukang muli mamaya.",
     "signature_error": "Error sa pagpirma sa kahilingan ng Fusion. Subukang muli mamaya.",
     "claim_successful": "Ang Fusion Claim ay Matagumpay!",
     "claim_received": "Natanggap ang Claim!"
   },
   "contacts": {
-    "no_contacts": "Walang natagong na Mga Contact",
+    "no_contacts": "Walang Naka-save na Contact",
     "contacts": "Mga contact",
     "manage_contacts": "Pamahalaan ang Mga Contact",
     "create_new_contact": "Lumikha ng Bagong Contact",
     "add_contact": "Magdagdag ng Contact",
     "edit_contact": "I-edit ang Contact",
     "delete_contact": "Burahin ang Contact",
-    "err_no_name": "Pakingalanan muna ang iyong contact",
+    "err_no_name": "Pakipangalanan muna ang iyong contact",
     "err_no_address": "Pakilagay muna ang address",
     "contacts_updated": "Na-update ang Mga Contact",
     "err_saving_contacts": "Error habang nagse-save ng mga contact. Pakisubukang muli.",
@@ -721,11 +721,11 @@
   "tokens": {
     "import_token": "Mag-Import ng Token",
     "import": "Mag-Import",
-    "import_selected": "Napili ang Import",
+    "import_selected": "I-import ang Napili",
     "add_to_list": "Idagdag Sa Listahan",
-    "remove_token": "Tanggaling ang Token",
+    "remove_token": "Tanggalin ang Token",
     "remove": "Tanggalin",
-    "remove_token_info": "Itatago ng pagkilos na ito ang token mula sa iyong wallet. Maaari mo itong idagdag anumang oras.",
+    "remove_token_info": "Itatago ng pagkilos na ito ang token mula sa iyong wallet. Maaari mo itong idagdag muli anumang oras.",
     "search_token": "Maghanap ng Token",
     "enter_contract_address": "Ipasok ang Token Contract Address",
     "token_already_imported": "Na-import na ang token",
@@ -733,7 +733,7 @@
     "token_imported": "Na-import ang Token!",
     "invalid_token_contract": "Di-wastong kontrata ng token.",
     "delete_token": "Burahin ang Token",
-    "token_deleted": "Token Tinanggal!",
+    "token_deleted": "Natanggal ang Token!",
     "err_delete_token": "Error habang tinatanggal ang token. Pakisubukang muli.",
     "no_tokens": "Wala pang token sa wallet na ito",
     "custom_tokens": "Mga custom token"
@@ -751,7 +751,7 @@
     "search_asset": "Maghanap ng Asset",
     "you_send": "Ipapadala Mo",
     "you_get": "Matatanggap Mo",
-    "chain_sync_required": "Chain synchronisation required first",
+    "chain_sync_required": "Kailangan munang i-synchronize ang chain",
     "select_receiving_wallet": "Piliin ang Tatanggap na Wallet",
     "select_sending_wallet": "Piliin ang Nagpapadalang Wallet",
     "select_buy_asset": "Piliin ang Asset na Bibilhin",
@@ -776,7 +776,7 @@
     "finished": "Tapos na",
     "failed": "Nabigo",
     "refunded": "Na-refund",
-    "hold": "Hold",
+    "hold": "Naka-hold",
     "expired": "Nag-expire",
     "unknown": "Hindi alam",
     "provider": "Provider",
@@ -1052,23 +1052,23 @@
     "steps": {
       "welcome_overview": {
         "title": "Maligayang pagdating sa SSP Wallet!",
-        "content": "You've successfully synced SSP Wallet with SSP Key and connected to the Bitcoin blockchain! Your wallet is now ready to use. Here you can see your wallet address and balance. Always verify that the wallet address displayed here matches the address shown on your SSP Key device."
+        "content": "Matagumpay mong na-sync ang SSP Wallet sa SSP Key at nakakonekta ka na sa Bitcoin blockchain! Ito ang Home — ang address at balance ng iyong aktibong wallet. Laging tiyakin na tugma ang address na ipinapakita rito sa address sa iyong SSP Key device."
       },
       "backup_health": {
         "title": "Kalusugan ng Backup",
         "content": "Tuwing may kailangan pang i-secure — hindi pa na-verify ang iyong seed phrase o hindi pa naka-pair ang iyong SSP Key — lalabas dito mismo sa ilalim ng iyong balanse ang isang amber na backup-health card, na nagpapakita nang eksakto kung ano ang nakataya. Kapag secure na ang lahat, mawawala ito."
       },
       "multi_chain_intro": {
-        "title": "Multiple Blockchain Support",
-        "content": "SSP Wallet supports multiple blockchains! This dropdown shows your current wallet and chain. Click on it to access chain switching options."
+        "title": "Ang Iyong Wallet at Chain Pill",
+        "content": "Ipinapakita ng pill na ito ang aktibong wallet at chain — dahil sa color dot at identicon nito, madali mong makikilala ang iyong wallet sa isang tingin. I-tap ito para buksan ang switcher ng mga wallet at network."
       },
       "find_switch_chain": {
-        "title": "Switch Chain Button",
-        "content": "Perfect! Now click on \"Switch Chain\" to open the blockchain selection where you can choose different networks."
+        "title": "Mga Network",
+        "content": "Ito ang switcher. Nakalista sa itaas ang iyong mga wallet; sa seksyong Mga Network sa ibaba, puwede kang lumipat sa ibang blockchain. I-click ang header ng Mga Network para magpatuloy."
       },
       "select_ethereum": {
         "title": "Piliin ang Ethereum",
-        "content": "Great! The chain selection modal is open. Now click on Ethereum to switch to the Ethereum blockchain. This will trigger synchronization with the Ethereum network."
+        "content": "Ngayon, i-click ang Ethereum para lumipat sa Ethereum blockchain. Sisimulan nito ang pag-synchronize sa Ethereum network."
       },
       "ethereum_sync_waiting": {
         "title": "I-sync sa SSP Key",
@@ -1085,11 +1085,11 @@
       },
       "receive_intro": {
         "title": "Pagtanggap ng Pondo",
-        "content": "Click Receive to get your Ethereum address. This address can receive ETH and any ERC-20 tokens. You can copy the address or use the QR code."
+        "content": "Ipinapakita ng Tanggapin ang iyong address para sa aktibong chain — kopyahin ito o ibahagi ang QR code. Sa Ethereum, tumatanggap ito ng ETH at anumang ERC-20 token."
       },
       "send_intro": {
         "title": "Pagpapadala ng Pondo",
-        "content": "The Send button opens the transaction interface where you can send cryptocurrency to other addresses. It includes fields for recipient, amount, and fees."
+        "content": "Binubuksan ng Ipadala ang isang guided na tatlong-hakbang na proseso: ilagay ang recipient at halaga, suriin ang fee at mga detalye, saka kumpirmahin sa iyong SSP Key. Kailangan ng bawat transaction ang parehong device — iyan ang dual-signature security."
       },
       "swap_feature": {
         "title": "Swap Feature",
@@ -1124,12 +1124,12 @@
         "content": "Ipinapakita ng Portfolio ang iyong kabuuang halaga sa lahat ng chain, wallet at token sa iisang lugar — kasama ang allocation sa isang sulyap. Ang mga chain na hindi mo pa na-activate ay maaaring i-activate mismo mula sa listahan."
       },
       "extended_menu_intro": {
-        "title": "Advanced Menu Features",
-        "content": "This menu provides access to advanced features: WalletConnect for connecting to dApps, Address Details, SSP Wallet Details, Settings and more. The lock icon on the right securely logs you out."
+        "title": "Ang Menu Tab",
+        "content": "Ang Menu ang kumpletong toolbox: mga setting (wika, currency, theme), WalletConnect para sa mga dApp, mga detalye ng Address at SSP Wallet, pagpirma ng mensahe, configuration ng network at ang tutorial na ito. Ligtas kang ila-log out ng lock icon sa kanang itaas."
       },
       "address_management": {
         "title": "Pamamahala ng mga Wallet",
-        "content": "This dropdown manages multiple addresses per blockchain. You can create new addresses, switch between existing ones, or remove the last created address. Each address is independent with its own balance and transaction history."
+        "content": "Binubuksan ng wallet pill sa itaas ang switcher, kung saan mo pinamamahalaan ang maraming wallet sa bawat blockchain: gumawa ng bago, pangalanan at kulayan ang mga ito, magpalipat-lipat sa mga ito, o alisin ang huling ginawa. Hiwalay ang bawat wallet at may sarili itong balance at history."
       },
       "tutorial_complete": {
         "title": "Tapos na ang Tutorial!",
