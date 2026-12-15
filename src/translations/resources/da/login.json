@@ -2,7 +2,7 @@
   "err_pw_required": "Angiv din adgangskode.",
   "err_invalid_pw": "Ikke en gyldig adgangskode. Prøv venligst igen.",
   "err_invalid_pw_2": "Ugyldig adgangskode. Prøv venligst igen.",
-  "err_lx": "Kode {{code}}: Wallet data mangler. Genskab venligst din wallet.",
+  "err_lx": "Kode {{code}}: Wallet-data mangler. Gendan venligst din wallet.",
   "err_pairing_in_progress": "SSP Wallet er ved at parre med SSP-nøgle i et andet vindue. Fuldfør eller annuller parringen der, og lås derefter op igen.",
   "welcome_back": "Velkommen tilbage!",
   "to_secure_wallet": "Til den sikreste wallet",
