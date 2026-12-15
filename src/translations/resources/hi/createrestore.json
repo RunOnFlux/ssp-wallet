@@ -38,7 +38,7 @@
   "copy_short": "कॉपी करें",
   "wallet_seed_phrase": "वॉलेट सीड फ्रेज",
   "phrase_backed_up": "मैंने अपने वॉलेट सीड फ्रेज का बैकअप सुरक्षित स्थान पर रख लिया है।",
-  "err_wallet_phrase_invalid_login": "वॉलेट सीड फ्रेज अमान्य है.",
+  "err_wallet_phrase_invalid_login": "वॉलेट सीड फ्रेज अमान्य है।",
   "err_c1": "कोड C1: वॉलेट बनाते समय कुछ गलत हो गया।",
   "create_pw": "पासवर्ड बनाएं",
   "create_wallet": "वॉलेट बनाएं",
