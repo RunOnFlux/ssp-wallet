@@ -2,18 +2,18 @@
   "welcome_to": "Selamat datang ke SSP Wallet",
   "description": "Dompet tandatangan dua untuk dunia terdesentralisasi.",
   "get_started": "Mula Sekarang!",
-  "restore_with_seed": "Pulihkan dengan Seed",
-  "watch_guide": "New to SSP? Watch guide",
+  "restore_with_seed": "Pulihkan dengan Benih",
+  "watch_guide": "Baru dengan SSP? Tonton panduan",
   "help": {
-    "tooltip": "Help & Support",
-    "guide_desc": "Video tutorials and guides",
-    "website": "Visit Website",
-    "website_desc": "Learn more about SSP Wallet",
-    "support": "Get Support",
-    "support_desc": "Contact our support team",
-    "privacy": "Privacy Policy",
-    "privacy_desc": "How we protect your data",
-    "terms": "Terms of Service",
-    "terms_desc": "Terms and conditions"
+    "tooltip": "Bantuan & Sokongan",
+    "guide_desc": "Tutorial video dan panduan",
+    "website": "Lawati Laman Web",
+    "website_desc": "Ketahui lebih lanjut tentang SSP Wallet",
+    "support": "Dapatkan Sokongan",
+    "support_desc": "Hubungi pasukan sokongan kami",
+    "privacy": "Dasar Privasi",
+    "privacy_desc": "Cara kami melindungi data anda",
+    "terms": "Terma Perkhidmatan",
+    "terms_desc": "Terma dan syarat"
   }
 }
