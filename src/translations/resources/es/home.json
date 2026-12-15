@@ -42,7 +42,7 @@
     "txid": "TXID",
     "output_id": "ID de salida",
     "txid_link": "TXID: {{txid}}",
-    "out_id": "Output ID: {{vout}}",
+    "out_id": "ID de salida: {{vout}}",
     "fee_with_symbol": "Comisión: {{fee}} {{symbol}}",
     "note_with_note": "Nota: {{note}}",
     "direction": "Dirección",
