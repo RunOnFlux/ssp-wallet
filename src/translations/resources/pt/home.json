@@ -86,7 +86,7 @@
     "open_fluxos": "Abrir FluxOS",
     "open_fluxos_info": "Esta ação abrirá o FluxOS no seu browser, minimizando a SSP Wallet.",
     "setup_node": "Configurar nó {{chainName}}",
-    "err_start": "Erro ao iniciar o nó {{chainName}}. Certifique-se de que a sua garantia tem 100 confirmações e que o estado do nó é offline e, depois, tente novamente.",
+    "err_start": "Erro ao iniciar o Nó {{chainName}}. Certifique-se de que a sua garantia tem 100 confirmações e de que o estado do nó é offline e, em seguida, tente novamente.",
     "offline": "Offline",
     "confirmed": "Confirmado",
     "started": "Iniciado",
@@ -365,7 +365,7 @@
     "verify_words_match": "Correspondem — continuar",
     "verify_words_mismatch": "Não correspondem",
     "verify_words_attested": "A sua SSP Key também assinou estas chaves. Compare as palavras antes de continuar.",
-    "verify_mismatch_warning": "Os códigos de verificação não corresponderam. Este cofre não foi ativado — inicie a sincronização novamente para tentar outra vez.",
+    "verify_mismatch_warning": "Os códigos de verificação não corresponderam. Esta carteira não foi ativada — inicie a sincronização novamente para tentar outra vez.",
     "verify_words_no_code_hint": "As versões atuais da SSP Key mostram este código após a sincronização. Se a sua SSP Key não mostrar nenhum código, atualize-a e sincronize novamente em vez de continuar.",
     "batch_request_selected_one": "Pedir {{count}} cadeia selecionada",
     "batch_request_selected_other": "Pedir {{count}} cadeias selecionadas"
