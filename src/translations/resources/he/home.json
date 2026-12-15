@@ -279,12 +279,12 @@
     "info_1": "כדי לאשר את העסקה במפתח SSP, פתח את מפתח SSP בטלפון הנייד שלך ואשר את הפעולה. ניתן להקיש לרענון או לסרוק את קוד ה-QR הבא.",
     "info_2": "כדי לאשר את העסקה במפתח SSP, פתח את מפתח SSP בטלפון הנייד שלך ואשר את הפעולה. ניתן להקיש לרענון או להשתמש בקלט ידני.",
     "soft_timeout_title": "לוקח יותר זמן מהרגיל?",
-    "soft_timeout_description": "Make sure SSP Key is open and online. You can also scan the QR code below to load the request manually."
+    "soft_timeout_description": "ודא שמפתח SSP פתוח ומחובר לאינטרנט. אפשר גם להציג את קוד ה-QR החלופי למטה כדי לטעון את הבקשה ידנית."
   },
   "confirmPublicNoncesKey": {
     "confirm_public_nonces_key": "אשר מספרים אקראיים ציבוריים במפתח SSP",
     "confirm_public_nonces_key_info": "כדי לשלוח עסקת EVM, עלינו לקבל תחילה ממפתח SSP מספרים אקראיים ציבוריים, המשמשים לבניית העסקה.",
-    "confirm_public_nonces_key_info_2": "To confirm the public nonces on your SSP Key, open your SSP Key on our mobile phone and confirm the action. You can tap to refresh or scan the following QR code.",
+    "confirm_public_nonces_key_info_2": "כדי לאשר את המספרים האקראיים הציבוריים במפתח SSP, פתח את מפתח SSP בטלפון הנייד ואשר את הפעולה. אפשר להקיש לרענון או לסרוק את קוד ה-QR הבא.",
     "manual_input": "הזן מספרים אקראיים ציבוריים ידנית במקום",
     "public_nonces_stored": "המספרים האקראיים הציבוריים נשמרו!",
     "invalid_public_nonces": "מספרים אקראיים ציבוריים לא חוקיים."
@@ -292,13 +292,13 @@
   "navbar": {
     "refresh": "רענן",
     "chain_wallet": "{{chain}} {{wallet}}",
-    "addr_details": "Address Details",
+    "addr_details": "פרטי כתובת",
     "generate_new_wallet": "צור ארנק חדש",
     "remove_last_wallet": "הסר את הארנק האחרון",
     "remove": "הסר",
     "remove_last_wallet_desc": "פעולה זו תסיר את הארנק האחרון שיצרת. ניתן ליצור את אותו ארנק חדש בכל עת.",
     "max_wallets": "42. התשובה לשאלה האולטימטיבית של החיים, היקום וכל השאר. הגעת למספר המרבי של ארנקים.",
-    "ssp_message_sign": "Message Signing",
+    "ssp_message_sign": "חתימה על הודעות",
     "swap_history": "היסטוריית החלפות",
     "lock": "נעל"
   },
@@ -312,8 +312,8 @@
   },
   "key": {
     "sync_key": "סנכרן מפתח",
-    "err_sync_fail": "Synchronisation failed. Generated address does not match. Try again manually and recheck that the same address is constructed in both SSP Wallet and SSP Key. SSP Wallet and SSP Key must both be using unique, different seed phrases.",
-    "warn_await_sync": "Awaiting SSP Key synchronisation or manual input.",
+    "err_sync_fail": "הסנכרון נכשל. הכתובת שנוצרה אינה תואמת. נסה שוב ידנית ובדוק שוב שאותה כתובת נבנית גם בארנק SSP וגם במפתח SSP. ארנק SSP ומפתח SSP חייבים שניהם להשתמש בביטויי זרע ייחודיים ושונים.",
+    "warn_await_sync": "ממתין לסנכרון מפתח SSP או להזנה ידנית.",
     "err_sync_1": "אנא הזן את ה-XPUB של מפתח SSP. ה-XPUB של מפתח SSP שונה מה-XPUB של ארנק SSP. ודא שארנק SSP ומפתח SSP משתמשים בביטויי זרע ייחודיים ושונים.",
     "err_invalid_key": "מפתח SSP לא חוקי.",
     "err_k2": "קוד K2: משהו השתבש בעת פענוח הסיסמה.",
@@ -322,14 +322,14 @@
     "cancel_sync": "בטל סנכרון SSP",
     "back_to_sync": "חזרה לסנכרון מפתח SSP",
     "sync_info_content": "לא ניתן להשתמש בארנק SSP ללא מפתח SSP. פעולה זו תנתק אותך מארנק SSP.",
-    "dual_factor_key": "Dual Factor SSP Key",
+    "dual_factor_key": "מפתח SSP לחתימה כפולה",
     "sync_info_1": "ארנק SSP הוא ארנק עם חתימה כפולה. תצטרך להוריד את מפתח SSP למכשיר הנייד שלך כדי לגשת לארנק.",
-    "sync_info_2": "Scan the following QR code using your 2FA SSP Key mobile app to synchronise your SSP Wallet with your SSP Key.",
+    "sync_info_2": "סרוק את קוד ה-QR הבא באפליקציית מפתח SSP בנייד כדי לסנכרן את ארנק SSP עם מפתח SSP.",
     "issues_syncing": "בעיות בסנכרון? קלט ידני",
-    "dual_factor_key_chain": "Dual Factor SSP Key for {{chain}}",
+    "dual_factor_key_chain": "מפתח SSP לחתימה כפולה עבור {{chain}}",
     "input_xpub": "הזן כאן את המפתח הציבורי המורחב של מפתח SSP עבור {{chain}} {{path}}",
     "sync_key_chain": "סנכרן מפתח עבור {{chain}}",
-    "warn_await_sync_chain": "Awaiting SSP Key synchronisation or manual input.",
+    "warn_await_sync_chain": "ממתין לסנכרון מפתח SSP או להזנה ידנית.",
     "err_sync_1_chain": "אנא הזן את ה-XPUB של מפתח SSP עבור שרשרת {{chain}}. ה-XPUB של מפתח SSP שונה מה-XPUB של ארנק SSP.",
     "cancel_sync_q_chain": "לבטל את סנכרון מפתח SSP עבור {{chain}}?",
     "sync_info_content_chain": "לא ניתן להשתמש בארנק SSP עבור שרשרת {{chain}} ללא מפתח SSP. פעולה זו תחזיר אותך לשרשרת Bitcoin",
@@ -337,9 +337,9 @@
     "setup_ssp_key": "הגדר מפתח SSP",
     "ssp_key_download_here": "אין לך מפתח SSP? לחץ כאן להורדה!",
     "ssp_key_ready": "מפתח SSP שלי מוכן!",
-    "ssp_key_2fa": "SSP Key is a 2FA for your SSP Wallet",
+    "ssp_key_2fa": "מפתח SSP הוא החתימה השנייה של ארנק SSP שלך",
     "ssp_key_download": "הורד את מפתח SSP וסנכרן אותו עם ארנק SSP שלך על ידי סריקת קוד ה-QR שלהלן באמצעות המצלמה או קורא קודי QR.",
-    "ssp_key_download_2": "SSP Key has it's own SSP Key recovery seed phrase. This is a different seed phrase than your SSP Wallet.",
+    "ssp_key_download_2": "למפתח SSP יש ביטוי זרע משלו לשחזור. זהו ביטוי זרע שונה מזה של ארנק SSP שלך.",
     "tab_scan": "סרוק עם מפתח SSP",
     "tab_manual": "הזן ידנית",
     "chips_label_identity": "הפעל גם את השרשראות האלה באישור אחד במפתח SSP שלך:",
@@ -443,7 +443,7 @@
     "title": "בקשת מפתח לכספת ארגונית",
     "description": "התקבלה בקשה לספק מפתחות ציבוריים עבור כספת ארגונית. אנא עיין בפרטים שלהלן.",
     "vault_name": "כספת",
-    "org_name": "Organisation",
+    "org_name": "ארגון",
     "chain": "שרשרת",
     "ssp_identity": "זהות SSP",
     "approve": "אשר",
@@ -451,7 +451,7 @@
     "waiting_for_key": "ממתין לאישור מפתח SSP...",
     "key_rejected": "הבקשה נדחתה על ידי מפתח SSP",
     "err_not_logged_in": "לא מחובר",
-    "err_not_synced": "SSP Wallet is not yet synchronised with SSP Key. Please complete the sync first.",
+    "err_not_synced": "ארנק SSP עדיין לא מסונכרן עם מפתח SSP. אנא השלם קודם את הסנכרון.",
     "err_invalid_chain": "שרשרת לא חוקית",
     "err_seed_unavailable": "לא ניתן לאחזר את זרע הארנק",
     "err_decrypt_password": "פענוח הסיסמה נכשל",
@@ -460,14 +460,14 @@
     "err_decrypt_identity_key": "פענוח מפתח הזהות נכשל"
   },
   "enterpriseNonceSync": {
-    "title": "Enterprise Nonce Synchronisation",
-    "description": "SSP Enterprise is requesting to synchronise cryptographic nonces used for vault transaction signing. This will sync both your wallet and SSP Key nonces.",
+    "title": "סנכרון מספרים אקראיים לארגונים",
+    "description": "SSP Enterprise מבקש לסנכרן מספרים אקראיים קריפטוגרפיים המשמשים לחתימה על עסקאות כספת. פעולה זו תסנכרן את המספרים האקראיים גם בארנק שלך וגם במפתח SSP.",
     "info": "פעולה זו תיצור מספרים אקראיים חדשים לחתימה ותסנכרן אותם עם שרת הממסר. שום כסף לא יועבר.",
     "approve": "סנכרן מספרים אקראיים",
-    "syncing": "Synchronising nonces...",
-    "syncing_wallet": "Synchronising wallet nonces...",
+    "syncing": "מסנכרן מספרים אקראיים...",
+    "syncing_wallet": "מסנכרן את המספרים האקראיים של הארנק...",
     "syncing_key": "ממתין למפתח SSP שיסנכרן מספרים אקראיים...",
-    "success": "Wallet and Key nonces synchronised successfully!",
+    "success": "המספרים האקראיים של הארנק והמפתח סונכרנו בהצלחה!",
     "wallet_not_ready": "הארנק אינו פתוח. אנא פתח את הארנק שלך תחילה.",
     "key_sync_failed": "סנכרון המספרים האקראיים של מפתח SSP נכשל. אנא נסה שוב.",
     "key_sync_timeout": "מפתח SSP לא הגיב. פתח את מפתח SSP ונסה שוב.",
@@ -483,7 +483,7 @@
     "err_tex_not_paid": "נמען ה-TEX שצוין בהצעה אינו מקבל תשלום בעסקה זו.",
     "description": "התקבלה בקשה לחתום על עסקת כספת. אנא עיין בפרטי העסקה שלהלן.",
     "vault_name": "כספת",
-    "org_name": "Organisation",
+    "org_name": "ארגון",
     "chain": "שרשרת",
     "source_address": "כתובת מקור",
     "ssp_identity": "זהות SSP",
@@ -493,10 +493,10 @@
     "sign_message": "הודעה לחתימה",
     "sign_dapp": "התבקש על ידי",
     "decoded_notice": "הנתונים שלהלן מפוענחים ישירות מהעסקה הגולמית שעליה אתה חותם. תמיד ודא את הנמענים והסכומים לפני האישור.",
-    "decode_error": "Could not fully decode transaction data. Proceed with caution.",
+    "decode_error": "לא ניתן היה לאמת את העסקה הזו במכשיר הזה — החתימה חסומה.",
     "sol_decode_mismatch_blocked": "הבייטים של העסקה הגולמית אינם תואמים לנמענים ולסכומים המוצגים. ייתכן שזו מתקפה — החתימה חסומה.",
-    "sol_undecodable_warning": "This device could not independently verify the transaction bytes. Amounts shown come from the relay and are NOT verified.",
-    "sol_approve_only_notice": "This is an on-chain approval of an existing proposal. Amounts shown are from the proposal record, verified when the proposal was created.",
+    "sol_undecodable_warning": "המכשיר הזה לא הצליח לאמת את העסקה — החתימה חסומה.",
+    "sol_approve_only_notice": "פעולה זו מאשרת הצעה קיימת על השרשרת. הנמענים והסכומים שלהלן נקראו מאותה הצעה על השרשרת ואומתו על ידי המכשיר הזה.",
     "unknown_token": "טוקן לא ידוע",
     "base_units": "יחידות בסיס (טוקן לא מאומת)",
     "unverified_token": "טוקן לא מאומת: הוא אינו ברשימת הטוקנים של הארנק שלך, ולכן הסכום מוצג ביחידות בסיס גולמיות. בדוק את כתובת הטוקן בקפידה.",
@@ -667,7 +667,7 @@
   "chainsInfo": {
     "chain_requests": "בקשת מידע על שרשראות",
     "chain_requests_info": "התקבלה בקשה לקבל מידע על כל השרשראות המשולבות ב-SSP. הנתונים הבאים של כל שרשרת ישותפו: id, name, symbol, decimals ו-chainId. לא ישותפו נתונים אישיים.",
-    "chain_requests_info_user": "A request to get information about chains that your SSP Wallet has synchronised was received. Following data of each chain will be shared: id, name, symbol, decimals and chainId. While no personal data is shared, this request can be used to get information of what chains you are using.",
+    "chain_requests_info_user": "התקבלה בקשה לקבלת מידע על השרשראות שארנק SSP שלך סנכרן. הנתונים הבאים של כל שרשרת ישותפו: מזהה, שם, סמל, מספרים עשרוניים ו-chainId. אמנם לא משותפים נתונים אישיים, אך ניתן להשתמש בבקשה זו כדי לגלות באילו שרשראות אתה משתמש.",
     "chain_requests_info_error": "שגיאה בקבלת המידע על השרשראות."
   },
   "tokensInfo": {
@@ -680,10 +680,10 @@
   },
   "addressesInfo": {
     "addresses_requests": "בקשת מידע על כתובות",
-    "addresses_requests_info": "A request to get the list of addresses for {{chain}} chain was received. This request will share your selected addresses. Excersice caution as your addresses will be shared with the requester.",
-    "addresses_requests_info_all": "A request to get a list of addresses for all synchronised blockchains was received. This request will share your selected addresses as well as chain information such as id, name, symbol, decimals and chainId. Excersice caution as your addresses will be shared with the requester.",
+    "addresses_requests_info": "התקבלה בקשה לקבלת רשימת הכתובות של שרשרת {{chain}}. בקשה זו תשתף את הכתובות שבחרת. היזהר, כי הכתובות שלך ישותפו עם מגיש הבקשה.",
+    "addresses_requests_info_all": "התקבלה בקשה לקבלת רשימת כתובות של כל הבלוקצ'יינים המסונכרנים. בקשה זו תשתף את הכתובות שבחרת וכן מידע על השרשראות כגון מזהה, שם, סמל, מספרים עשרוניים ו-chainId. היזהר, כי הכתובות שלך ישותפו עם מגיש הבקשה.",
     "addresses_requests_info_error": "שגיאה בקבלת המידע על הכתובות.",
-    "no_addresses": "Chain not synchronised. No addresses found.",
+    "no_addresses": "השרשרת אינה מסונכרנת. לא נמצאו כתובות.",
     "select_addresses": "בחר כתובות לשיתוף"
   },
   "fusion": {
@@ -751,7 +751,7 @@
     "search_asset": "חפש נכס",
     "you_send": "אתה שולח",
     "you_get": "אתה מקבל",
-    "chain_sync_required": "Chain synchronisation required first",
+    "chain_sync_required": "נדרש קודם סנכרון של השרשרת",
     "select_receiving_wallet": "בחר ארנק מקבל",
     "select_sending_wallet": "בחר ארנק שולח",
     "select_buy_asset": "בחר נכס לקנייה",
@@ -776,7 +776,7 @@
     "finished": "הסתיים",
     "failed": "נכשל",
     "refunded": "הוחזר",
-    "hold": "Hold",
+    "hold": "מושהה",
     "expired": "פג תוקף",
     "unknown": "לא ידוע",
     "provider": "ספק",
@@ -1052,23 +1052,23 @@
     "steps": {
       "welcome_overview": {
         "title": "ברוכים הבאים לארנק SSP!",
-        "content": "You've successfully synced SSP Wallet with SSP Key and connected to the Bitcoin blockchain! Your wallet is now ready to use. Here you can see your wallet address and balance. Always verify that the wallet address displayed here matches the address shown on your SSP Key device."
+        "content": "סנכרנת בהצלחה את ארנק SSP עם מפתח SSP והתחברת לבלוקצ'יין של Bitcoin! זהו מסך הבית: כתובת הארנק והיתרה של הארנק הפעיל. ודא תמיד שהכתובת המוצגת כאן תואמת לכתובת שבמכשיר מפתח SSP."
       },
       "backup_health": {
         "title": "מצב הגיבוי",
         "content": "בכל פעם שמשהו עדיין דורש אבטחה — ביטוי הזרע שלך עדיין לא אומת או שמפתח SSP שלך עדיין לא צומד — יופיע כאן מתחת ליתרה כרטיס מצב גיבוי בצבע ענבר, שמראה בדיוק מה עומד על הפרק. ברגע שהכול מאובטח, הוא נעלם."
       },
       "multi_chain_intro": {
-        "title": "Multiple Blockchain Support",
-        "content": "SSP Wallet supports multiple blockchains! This dropdown shows your current wallet and chain. Click on it to access chain switching options."
+        "title": "תגית הארנק והשרשרת",
+        "content": "התגית הזו מציגה את הארנק והשרשרת הפעילים. נקודת הצבע והאייקון הייחודי שלה מאפשרים לזהות את הארנק במבט אחד. הקש עליה כדי לפתוח את המחליף של ארנקים ורשתות."
       },
       "find_switch_chain": {
-        "title": "Switch Chain Button",
-        "content": "Perfect! Now click on \"Switch Chain\" to open the blockchain selection where you can choose different networks."
+        "title": "רשתות",
+        "content": "זהו המחליף. הארנקים שלך מופיעים למעלה, ומקטע הרשתות שלמטה מאפשר לעבור לבלוקצ'יין אחר. לחץ על כותרת הרשתות כדי להמשיך."
       },
       "select_ethereum": {
         "title": "בחר Ethereum",
-        "content": "Great! The chain selection modal is open. Now click on Ethereum to switch to the Ethereum blockchain. This will trigger synchronization with the Ethereum network."
+        "content": "עכשיו לחץ על Ethereum כדי לעבור לבלוקצ'יין של Ethereum. פעולה זו תפעיל סנכרון עם רשת Ethereum."
       },
       "ethereum_sync_waiting": {
         "title": "סנכרון עם מפתח SSP",
@@ -1085,11 +1085,11 @@
       },
       "receive_intro": {
         "title": "קבלת כספים",
-        "content": "Click Receive to get your Ethereum address. This address can receive ETH and any ERC-20 tokens. You can copy the address or use the QR code."
+        "content": "קבל מציג את הכתובת שלך בשרשרת הפעילה. אפשר להעתיק אותה או לשתף את קוד ה-QR. ב-Ethereum היא מקבלת ETH וכל טוקן ERC-20."
       },
       "send_intro": {
         "title": "שליחת כספים",
-        "content": "The Send button opens the transaction interface where you can send cryptocurrency to other addresses. It includes fields for recipient, amount, and fees."
+        "content": "שלח פותח תהליך מודרך בשלושה שלבים: הזן נמען וסכום, בדוק את העמלה והפרטים, ואז אשר במפתח SSP. כל עסקה דורשת את שני המכשירים, וזו האבטחה של החתימה הכפולה."
       },
       "swap_feature": {
         "title": "תכונת ההחלפה",
@@ -1124,12 +1124,12 @@
         "content": "תיק ההשקעות מציג את השווי הכולל שלך בכל השרשראות, הארנקים והטוקנים במקום אחד — כולל חלוקת הנכסים במבט אחד. שרשראות שעדיין לא הפעלת ניתן להפעיל ישירות מהרשימה."
       },
       "extended_menu_intro": {
-        "title": "Advanced Menu Features",
-        "content": "This menu provides access to advanced features: WalletConnect for connecting to dApps, Address Details, SSP Wallet Details, Settings and more. The lock icon on the right securely logs you out."
+        "title": "לשונית התפריט",
+        "content": "התפריט הוא ארגז הכלים המלא: הגדרות (שפה, מטבע, ערכת נושא), WalletConnect לאפליקציות dApp, פרטי כתובת וארנק SSP, חתימה על הודעות, הגדרות רשת והמדריך הזה. סמל המנעול בפינה הימנית העליונה מנתק אותך בצורה מאובטחת."
       },
       "address_management": {
         "title": "ניהול ארנקים",
-        "content": "This dropdown manages multiple addresses per blockchain. You can create new addresses, switch between existing ones, or remove the last created address. Each address is independent with its own balance and transaction history."
+        "content": "תגית הארנק שלמעלה פותחת את המחליף, שבו מנהלים כמה ארנקים לכל בלוקצ'יין: יוצרים חדשים, נותנים להם שם וצבע, עוברים ביניהם או מסירים את האחרון שנוצר. כל ארנק עצמאי, עם יתרה והיסטוריה משלו."
       },
       "tutorial_complete": {
         "title": "המדריך הושלם!",
