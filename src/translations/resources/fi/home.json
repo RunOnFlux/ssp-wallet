@@ -365,7 +365,7 @@
     "verify_words_match": "Ne täsmäävät – jatka",
     "verify_words_mismatch": "Ne eivät täsmää",
     "verify_words_attested": "SSP-avaimesi allekirjoitti myös nämä avaimet. Vertaa sanoja ennen kuin jatkat.",
-    "verify_mismatch_warning": "Vahvistuskoodit eivät täsmänneet. Tätä holvia ei aktivoitu – aloita synkronointi alusta yrittääksesi uudelleen.",
+    "verify_mismatch_warning": "Vahvistuskoodit eivät täsmänneet. Tätä lompakkoa ei aktivoitu – aloita synkronointi alusta yrittääksesi uudelleen.",
     "verify_words_no_code_hint": "Nykyiset SSP-avaimen versiot näyttävät tämän koodin synkronoinnin jälkeen. Jos SSP-avaimesi ei näytä koodia, päivitä se ja synkronoi uudelleen sen sijaan, että jatkaisit.",
     "batch_request_selected_one": "Pyydä {{count}} valittu ketju",
     "batch_request_selected_other": "Pyydä {{count}} valittua ketjua"
