@@ -86,7 +86,7 @@
     "open_fluxos": "FluxOSを開く",
     "open_fluxos_info": "このアクションは、FluxOSをブラウザで開き、SSPウォレットを最小化します。",
     "setup_node": "{{chainName}}ノードの設定",
-    "err_start": "{{chainName}}ノードの開始中にエラーが発生しました。担保が 100 回の確認を経て、ノードの状態がオフラインであることを確認してください。その後、もう一度お試しください。",
+    "err_start": "{{chainName}}ノードの開始中にエラーが発生しました。担保に100回の確認があり、ノードの状態がオフラインであることを確認してから、もう一度お試しください。",
     "offline": "オフライン",
     "confirmed": "確認済み",
     "started": "開始済み",
@@ -365,7 +365,7 @@
     "verify_words_match": "一致しています：続行",
     "verify_words_mismatch": "一致しません",
     "verify_words_attested": "SSPキーもこれらのキーに署名しました。続行する前に単語を比較してください。",
-    "verify_mismatch_warning": "確認コードが一致しませんでした。このボールトは有効化されていません。同期をやり直して再試行してください。",
+    "verify_mismatch_warning": "確認コードが一致しませんでした。このウォレットは有効化されていません。同期をやり直して再試行してください。",
     "verify_words_no_code_hint": "現在のバージョンのSSPキーでは、同期後にこのコードが表示されます。SSPキーにコードが表示されない場合は、続行せずにアップデートしてから再度同期してください。",
     "batch_request_selected_one": "選択した{{count}}個のチェーンをリクエスト",
     "batch_request_selected_other": "選択した{{count}}個のチェーンをリクエスト"
