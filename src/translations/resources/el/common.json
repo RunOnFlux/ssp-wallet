@@ -31,7 +31,7 @@
   "name": "Όνομα",
   "address": "Διεύθυνση",
   "activity": "Δραστηριότητα",
-  "nodes": "Κόμβοι [Nodes]",
+  "nodes": "Κόμβοι",
   "tokens": "Tokens",
   "add_custom_token": "Προσθήκη Προσαρμοσμένου Token",
   "loading": "Φόρτωση...",
