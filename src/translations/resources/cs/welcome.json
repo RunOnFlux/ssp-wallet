@@ -1,9 +1,9 @@
 {
-  "welcome_to": "Vítejte do SSP Peněženky",
-  "description": "Peněženka pro decentralizovaný svět.",
+  "welcome_to": "Vítejte v SSP Peněžence",
+  "description": "Peněženka s dvojím podpisem pro decentralizovaný svět.",
   "get_started": "Pojďme Začít!",
   "restore_with_seed": "Obnovit se Seed Frází",
-  "watch_guide": "Nováček v SSP? Spusťě průvodce ",
+  "watch_guide": "Jste v SSP nováčkem? Spusťte průvodce",
   "help": {
     "tooltip": "Nápověda & Podpora",
     "guide_desc": "Video tutoriály a návody",
