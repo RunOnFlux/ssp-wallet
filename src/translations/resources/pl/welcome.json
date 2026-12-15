@@ -3,17 +3,17 @@
   "description": "Portfel z podwójnym podpisem dla zdecentralizowanego świata.",
   "get_started": "Rozpocznij!",
   "restore_with_seed": "Przywróć za pomocą seed",
-  "watch_guide": "New to SSP? Watch guide",
+  "watch_guide": "Nowy w SSP? Obejrzyj przewodnik",
   "help": {
-    "tooltip": "Help & Support",
-    "guide_desc": "Video tutorials and guides",
-    "website": "Visit Website",
-    "website_desc": "Learn more about SSP Wallet",
-    "support": "Get Support",
-    "support_desc": "Contact our support team",
-    "privacy": "Privacy Policy",
-    "privacy_desc": "How we protect your data",
-    "terms": "Terms of Service",
-    "terms_desc": "Terms and conditions"
+    "tooltip": "Pomoc i wsparcie",
+    "guide_desc": "Samouczki wideo i przewodniki",
+    "website": "Odwiedź stronę",
+    "website_desc": "Dowiedz się więcej o SSP Wallet",
+    "support": "Uzyskaj pomoc",
+    "support_desc": "Skontaktuj się z naszym zespołem wsparcia",
+    "privacy": "Polityka prywatności",
+    "privacy_desc": "Jak chronimy Twoje dane",
+    "terms": "Warunki korzystania z usługi",
+    "terms_desc": "Regulamin"
   }
 }
