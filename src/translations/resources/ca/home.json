@@ -86,7 +86,7 @@
     "open_fluxos": "Obre FluxOS",
     "open_fluxos_info": "Aquesta acció obrirà FluxOS al teu navegador i minimitzarà el moneder SSP.",
     "setup_node": "Configura el node {{chainName}}",
-    "err_start": "Error en iniciar el node {{chainName}}. Assegura't que el teu col·lateral tingui 100 confirmacions i que l'estat del node sigui desconnectat; després, intenta-ho de nou.",
+    "err_start": "Error en iniciar el node {{chainName}}. Assegura't que el teu col·lateral tingui 100 confirmacions i que l'estat del node sigui fora de línia; després torna-ho a provar.",
     "offline": "Desconnectat",
     "confirmed": "Confirmat",
     "started": "Iniciat",
@@ -365,7 +365,7 @@
     "verify_words_match": "Coincideixen: continua",
     "verify_words_mismatch": "No coincideixen",
     "verify_words_attested": "La teva clau SSP també ha signat aquestes claus. Compara les paraules abans de continuar.",
-    "verify_mismatch_warning": "Els codis de verificació no coincideixen. Aquesta caixa forta no s'ha activat: torna a iniciar la sincronització per reintentar-ho.",
+    "verify_mismatch_warning": "Els codis de verificació no coincideixen. Aquest moneder no s'ha activat: torna a iniciar la sincronització per reintentar-ho.",
     "verify_words_no_code_hint": "Les versions actuals de la clau SSP mostren aquest codi després de sincronitzar. Si la teva clau SSP no mostra cap codi, actualitza-la i torna a sincronitzar en lloc de continuar.",
     "batch_request_selected_one": "Sol·licita {{count}} cadena seleccionada",
     "batch_request_selected_other": "Sol·licita {{count}} cadenes seleccionades"
