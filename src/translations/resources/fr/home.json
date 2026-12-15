@@ -45,7 +45,7 @@
     "out_id": "ID de sortie : {{vout}}",
     "fee_with_symbol": "Frais : {{fee}} {{symbol}}",
     "note_with_note": "Note : {{note}}",
-    "direction": "Direction",
+    "direction": "Sens",
     "date": "Date",
     "amount": "Quantité",
     "confirmations": "Confirmations",
