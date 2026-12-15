@@ -33,3 +33,5 @@ export { default as ro } from './ro/_index'; // Romanian
 export { default as sk } from './sk/_index'; // Slovak
 export { default as no } from './no/_index'; // Norwegian
 export { default as sv } from './sv/_index'; // Swedish
+export { default as da } from './da/_index'; // Danish
+export { default as tr } from './tr/_index'; // Turkish

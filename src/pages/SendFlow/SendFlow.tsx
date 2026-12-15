@@ -473,7 +473,7 @@ function SendFlowInner({ chainType }: { chainType: 'utxo' | 'evm' | 'sol' }) {
                 justifyContent: 'space-between',
                 textAlign: 'left',
               }}
-              title={t('common:change')}
+              title={t('common:change_action')}
             >
               <span
                 style={{
@@ -489,7 +489,7 @@ function SendFlowInner({ chainType }: { chainType: 'utxo' | 'evm' | 'sol' }) {
                 </span>
               </span>
               <span style={{ color: token.colorPrimary, fontSize: 12 }}>
-                {t('common:change')}
+                {t('common:change_action')}
               </span>
             </Button>
           </Form.Item>
