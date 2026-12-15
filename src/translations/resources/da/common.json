@@ -1,7 +1,7 @@
 {
   "appName": {
     "full": "SSP Wallet",
-    "moto": "Secure. Simple. Powerful."
+    "moto": "Sikker. Enkel. Kraftfuld."
   },
   "back": "Tilbage",
   "cancel": "Fortryd",
@@ -9,9 +9,9 @@
   "ok": "OK",
   "save": "Gem",
   "confirm": "Bekræft",
-  "reset": "Reset",
+  "reset": "Nulstil",
   "close": "Luk",
-  "chain": "Chain",
+  "chain": "Kæde",
   "get": "Hent",
   "started": "Startet!",
   "import": "Importer",
