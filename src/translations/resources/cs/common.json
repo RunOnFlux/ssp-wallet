@@ -20,8 +20,8 @@
   "password": "Heslo",
   "backup": "Záloha",
   "sync": "Synchronizovat",
-  "make_it": "Make it",
-  "yours": "Yours",
+  "make_it": "Udělejte si ji",
+  "yours": "po svém",
   "ssp_key": "SSP Klíč",
   "start": "Spustit",
   "delete": "Smazat",
@@ -51,19 +51,19 @@
   "my_wallets": "Moje Peněženky",
   "rename_wallet": "Přejmenovat peněženku",
   "retry": "Zkusit znovu",
-  "done": "Done",
-  "saved": "Saved",
-  "show": "Show",
-  "hide": "Hide",
-  "copy": "Copy",
+  "done": "Hotovo",
+  "saved": "Uloženo",
+  "show": "Zobrazit",
+  "hide": "Skrýt",
+  "copy": "Kopírovat",
   "notification_categories": {
-    "title": "Choose which emails to receive",
-    "incoming": "Incoming transactions",
-    "outgoing": "Outgoing transactions",
-    "large_tx": "Large transactions",
-    "low_balance": "Low balance",
-    "weekly_report": "Weekly summary",
-    "marketing": "SSP product news and offers"
+    "title": "Vyberte, které e-maily chcete dostávat",
+    "incoming": "Příchozí transakce",
+    "outgoing": "Odchozí transakce",
+    "large_tx": "Velké transakce",
+    "low_balance": "Nízký zůstatek",
+    "weekly_report": "Týdenní souhrn",
+    "marketing": "Novinky a nabídky produktů SSP"
   },
-  "powered_by_flux_link": "Powered by Flux — visit runonflux.com"
+  "powered_by_flux_link": "Běží na Flux – navštivte runonflux.com"
 }
