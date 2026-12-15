@@ -1,17 +1,17 @@
 {
   "appName": {
     "full": "SSP Wallet",
-    "moto": "Secure. Simple. Powerful."
+    "moto": "Sigurno. Jednostavno. Moćno."
   },
   "back": "Natrag",
   "cancel": "Poništi",
   "flux": "Flux",
-  "ok": "OK",
+  "ok": "U redu",
   "save": "Spremi",
   "confirm": "Potvrdi",
   "reset": "Resetiraj",
   "close": "Zatvori",
-  "chain": "Chain",
+  "chain": "Lanac",
   "get": "Dobiti",
   "started": "Započeta!",
   "import": "Uvoz",
