@@ -1,5 +1,5 @@
 {
-  "err_panic": "حالة طوارئ: مفتاح الأس ب بي غير صالح.",
+  "err_panic": "حالة طوارئ: مفتاح SSP غير صالح.",
   "backupHealth": {
     "verify": "تحقق",
     "verify_title": "تحقق من نسختك الاحتياطية",
@@ -25,26 +25,26 @@
   },
   "txRejected": {
     "tx_rejected": "تم رفض المعاملة!",
-    "tx_rejected_info": "رفض المعاملة بواسطة مفتاح الأس ب بي.",
-    "tx_rejected_info_2": "لن تتم إضافة معاملاتك إلى البلوك تشين. أموالكم متاحة بالكامل ويمكن إرسالها."
+    "tx_rejected_info": "رُفضت المعاملة بواسطة مفتاح SSP.",
+    "tx_rejected_info_2": "لن تُضاف معاملتك إلى البلوكشين. أموالك متاحة بالكامل ويمكن إرسالها."
   },
   "publicNoncesRejected": {
-    "public_nonces_rejected": "تم رفض الرموز العامة!",
-    "public_nonces_rejected_info": "تم رفض الرموز العامة بواسطة مفتاح الأس ب بي.",
-    "public_nonces_rejected_info_2": "رفض مفتاح الأس ب بي لإرسال الرموز العامة. بِدون الرموز العامة، لا يمكن لمحفظة الأس ب بي."
+    "public_nonces_rejected": "تم رفض الأرقام العشوائية العامة!",
+    "public_nonces_rejected_info": "رفض مفتاح SSP الأرقام العشوائية العامة.",
+    "public_nonces_rejected_info_2": "رفض مفتاح SSP إرسال الأرقام العشوائية العامة. بدون الأرقام العشوائية العامة لا يمكن لمحفظة SSP إنشاء المعاملات على شبكات EVM."
   },
   "publicNoncesReceived": {
-    "public_nonces_received": "تم استلام الرموز العامة!",
-    "public_nonces_received_info": "تم استلام الرموز العامة وتخزينه بنجاح. تستخدم الرموز العامة لإنشاء المعاملات على شبكات EVM."
+    "public_nonces_received": "تم استلام الأرقام العشوائية العامة!",
+    "public_nonces_received_info": "تم استلام الأرقام العشوائية العامة وتخزينها بنجاح. تُستخدم الأرقام العشوائية العامة لإنشاء المعاملات على شبكات EVM."
   },
   "transactionsTable": {
-    "no_tx_history": "لم يتم العثور على سجل أرشِيف المعاملات",
+    "no_tx_history": "لم يتم العثور على سجل معاملات",
     "txid": "معرّف المعاملة (TXID)",
-    "output_id": "ID إخراج",
+    "output_id": "معرّف المُخرج",
     "txid_link": "معرّف المعاملة: {{txid}}",
-    "out_id": "ID: {{vout}} إخراج",
+    "out_id": "معرّف المُخرج: {{vout}}",
     "fee_with_symbol": "الرسوم: {{fee}} {{symbol}}",
-    "note_with_note": "الاتجاه",
+    "note_with_note": "ملاحظة: {{note}}",
     "direction": "الاتجاه",
     "date": "التاريخ",
     "amount": "المبلغ",
@@ -57,27 +57,27 @@
     "tx_part": "{{ord}} من {{total}}",
     "export_tx": "تصدير المعاملات",
     "tx_confirmed": "مؤكدة.",
-    "tx_unconfirmed": "غير مؤكد. المعاملة لم تُّعد بعد.",
-    "tx_pending": "قيد الانتظار. المعاملة بانتظار تفويض مفتاح الأس ب بي.",
+    "tx_unconfirmed": "غير مؤكدة. لم يتم تعدين المعاملة بعد.",
+    "tx_pending": "قيد الانتظار. المعاملة بانتظار تفويض مفتاح SSP.",
     "replace_by_fee": "استبدال بالرسوم",
-    "replace_by_fee_info": "زيادة الرسوم، تستبدل المعاملة أو تلغيها.",
-    "replace_by_fee_desc": "الاستبدال بالرسوم (RBF) تتيح لك باستبدال معاملة غير مؤكدة بمعاملة أخرى تقدم رسومًا أعلى. إذا ظلت معاملتك غير مؤكدة لفترة طويلة، يمكنك التفكير في استخدام مِيزة \"الاستبدال بالرسوم\" لزيادة رسوم المعاملة. بالإضافة إلى ذلك،يمكنك تعديل المستلم أو المبلغ أو ملاحظات الدفع. كما يمكنك إلغاء المعاملة عن طريق إرسال الأموال إلى أحد عناوين.",
-    "replace_by_fee_desc_b": "يتطلب RBF رسوم معاملة عالية في جميع الحالات. لا يمكن ضَمان الاستبدال وقد يفضل منتجع الكتل أو المعاملة السابقة. إلا المعاملات الغير مؤكدة قابلة للتعويض.",
+    "replace_by_fee_info": "يزيد الرسوم ويستبدل المعاملة أو يلغيها.",
+    "replace_by_fee_desc": "يتيح لك الاستبدال بالرسوم (RBF) استبدال معاملة غير مؤكدة بمعاملة أخرى تقدم رسومًا أعلى. إذا ظلت معاملتك غير مؤكدة لفترة طويلة، يمكنك التفكير في استخدام ميزة \"الاستبدال بالرسوم\" لزيادة رسوم المعاملة. بالإضافة إلى ذلك، يمكنك تعديل المستلم أو المبلغ أو ملاحظات الدفع. كما يمكنك إلغاء المعاملة عن طريق إرسال الأموال إلى أحد عناوينك.",
+    "replace_by_fee_desc_b": "يتطلب RBF رسوم معاملة أعلى في جميع الحالات. الاستبدال غير مضمون، وقد يظل منتجو الكتل والمعدّنون يفضّلون المعاملة السابقة. لا يمكن استبدال إلا المعاملات غير المؤكدة.",
     "err_export": "خطأ أثناء تصدير المعاملات. يرجى المحاولة مرة أخرى.",
     "transactions_being_exported": "جاري تصدير المعاملات...",
     "transactions_exported": "تم تصدير المعاملات!"
   },
   "nodesTable": {
-    "no_nodes": "العنوان لا يحتاج على عقد",
+    "no_nodes": "لا يحتوي العنوان على أي عقد",
     "what_is_node": "ما هي عقدة {{chainName}}؟",
-    "name": "ماهو عقد {{chainName}}",
+    "name": "الاسم",
     "ip": "عنوان IP",
     "tier": "الدرجة",
     "amount": "المبلغ",
     "status": "الحالة",
-    "identitypk": "مفتاح هويِة العقدة",
-    "sspid": "معرفة محفظة SPP فلوكس",
-    "start_node": "بدءْ عقدة {{chainName}}",
+    "identitypk": "مفتاح هوية العقدة",
+    "sspid": "معرّف محفظة SSP (FluxID)",
+    "start_node": "بدء عقدة {{chainName}}",
     "start_node_info": "سيبث هذا الإجراء معاملة البدء إلى البلوكشين في محاولة لبدء عقدة {{chainName}} الخاصة بك.",
     "start_node_info_2": "تأكد من أن عقدة {{chainName}} تعمل وتجتاز اختبار الأداء (benchmark) قبل بدئها لتجنب حالة DoS.",
     "delete_node": "حذف عقدة {{chainName}}",
@@ -279,12 +279,12 @@
     "info_1": "لتأكيد المعاملة على مفتاح SSP، افتح تطبيق مفتاح SSP على هاتفك المحمول وأكّد الإجراء. يمكنك الضغط للتحديث أو مسح رمز QR التالي.",
     "info_2": "لتأكيد المعاملة على مفتاح SSP، افتح تطبيق مفتاح SSP على هاتفك المحمول وأكّد الإجراء. يمكنك الضغط للتحديث أو استخدام الإدخال اليدوي.",
     "soft_timeout_title": "هل يستغرق الأمر وقتًا أطول من المعتاد؟",
-    "soft_timeout_description": "Make sure SSP Key is open and online. You can also scan the QR code below to load the request manually."
+    "soft_timeout_description": "تأكد من أن مفتاح SSP مفتوح ومتصل بالإنترنت. يمكنك أيضًا عرض رمز QR البديل أدناه لتحميل الطلب يدويًا."
   },
   "confirmPublicNoncesKey": {
     "confirm_public_nonces_key": "تأكيد الأرقام العشوائية العامة على مفتاح SSP",
     "confirm_public_nonces_key_info": "لإرسال معاملة EVM، نحتاج أولًا إلى الحصول على الأرقام العشوائية العامة من مفتاح SSP، والتي تُستخدم في بناء المعاملة.",
-    "confirm_public_nonces_key_info_2": "To confirm the public nonces on your SSP Key, open your SSP Key on our mobile phone and confirm the action. You can tap to refresh or scan the following QR code.",
+    "confirm_public_nonces_key_info_2": "لتأكيد الأرقام العشوائية العامة على مفتاح SSP، افتح تطبيق مفتاح SSP على هاتفك المحمول وأكّد الإجراء. يمكنك النقر للتحديث أو مسح رمز QR التالي.",
     "manual_input": "إدخال الأرقام العشوائية العامة يدويًا بدلًا من ذلك",
     "public_nonces_stored": "تم حفظ الأرقام العشوائية العامة!",
     "invalid_public_nonces": "أرقام عشوائية عامة غير صالحة."
@@ -292,13 +292,13 @@
   "navbar": {
     "refresh": "تحديث",
     "chain_wallet": "{{chain}} {{wallet}}",
-    "addr_details": "Address Details",
+    "addr_details": "تفاصيل العنوان",
     "generate_new_wallet": "إنشاء محفظة جديدة",
     "remove_last_wallet": "إزالة آخر محفظة",
     "remove": "إزالة",
     "remove_last_wallet_desc": "سيزيل هذا الإجراء آخر محفظة أنشأتها. يمكنك إنشاء المحفظة الجديدة نفسها في أي وقت.",
     "max_wallets": "42. الإجابة عن السؤال الأعظم عن الحياة والكون وكل شيء. لقد وصلت إلى الحد الأقصى لعدد المحافظ.",
-    "ssp_message_sign": "Message Signing",
+    "ssp_message_sign": "توقيع الرسائل",
     "swap_history": "سجل المبادلات",
     "lock": "قفل"
   },
@@ -312,8 +312,8 @@
   },
   "key": {
     "sync_key": "مزامنة المفتاح",
-    "err_sync_fail": "Synchronisation failed. Generated address does not match. Try again manually and recheck that the same address is constructed in both SSP Wallet and SSP Key. SSP Wallet and SSP Key must both be using unique, different seed phrases.",
-    "warn_await_sync": "Awaiting SSP Key synchronisation or manual input.",
+    "err_sync_fail": "فشلت المزامنة. العنوان المُنشأ غير مطابق. حاول مرة أخرى يدويًا وتحقق مجددًا من أن العنوان نفسه يُنشأ في كل من محفظة SSP ومفتاح SSP. يجب أن تستخدم محفظة SSP ومفتاح SSP عبارتي استعادة فريدتين ومختلفتين.",
+    "warn_await_sync": "في انتظار مزامنة مفتاح SSP أو الإدخال اليدوي.",
     "err_sync_1": "يرجى إدخال XPUB مفتاح SSP. يختلف XPUB مفتاح SSP عن XPUB محفظة SSP. تأكد من أن محفظة SSP ومفتاح SSP يستخدمان عبارتي استعادة فريدتين ومختلفتين.",
     "err_invalid_key": "مفتاح SSP غير صالح.",
     "err_k2": "رمز K2: حدث خطأ أثناء فك تشفير كلمة المرور.",
@@ -322,14 +322,14 @@
     "cancel_sync": "إلغاء مزامنة SSP",
     "back_to_sync": "العودة إلى مزامنة مفتاح SSP",
     "sync_info_content": "لا يمكن استخدام محفظة SSP بدون مفتاح SSP. سيؤدي هذا إلى تسجيل خروجك من محفظة SSP.",
-    "dual_factor_key": "Dual Factor SSP Key",
+    "dual_factor_key": "مفتاح SSP للتوقيع المزدوج",
     "sync_info_1": "محفظة SSP هي محفظة ذات توقيع مزدوج. ستحتاج إلى تنزيل مفتاح SSP على جهازك المحمول للوصول إلى محفظتك.",
-    "sync_info_2": "Scan the following QR code using your 2FA SSP Key mobile app to synchronise your SSP Wallet with your SSP Key.",
+    "sync_info_2": "امسح رمز QR التالي باستخدام تطبيق مفتاح SSP على هاتفك لمزامنة محفظة SSP مع مفتاح SSP.",
     "issues_syncing": "مشكلات في المزامنة؟ الإدخال اليدوي",
-    "dual_factor_key_chain": "Dual Factor SSP Key for {{chain}}",
+    "dual_factor_key_chain": "مفتاح SSP للتوقيع المزدوج لـ {{chain}}",
     "input_xpub": "أدخل هنا المفتاح العام الموسّع لـ {{chain}} من مفتاح SSP {{path}}",
     "sync_key_chain": "مزامنة المفتاح لـ {{chain}}",
-    "warn_await_sync_chain": "Awaiting SSP Key synchronisation or manual input.",
+    "warn_await_sync_chain": "في انتظار مزامنة مفتاح SSP أو الإدخال اليدوي.",
     "err_sync_1_chain": "يرجى إدخال XPUB مفتاح SSP لسلسلة {{chain}}. يختلف XPUB مفتاح SSP عن XPUB محفظة SSP.",
     "cancel_sync_q_chain": "إلغاء مزامنة مفتاح SSP لـ {{chain}}؟",
     "sync_info_content_chain": "لا يمكن استخدام محفظة SSP لسلسلة {{chain}} بدون مفتاح SSP. سيؤدي هذا إلى العودة إلى سلسلة Bitcoin",
@@ -337,9 +337,9 @@
     "setup_ssp_key": "إعداد مفتاح SSP",
     "ssp_key_download_here": "ليس لديك مفتاح SSP؟ انقر هنا للتنزيل!",
     "ssp_key_ready": "مفتاح SSP الخاص بي جاهز!",
-    "ssp_key_2fa": "SSP Key is a 2FA for your SSP Wallet",
+    "ssp_key_2fa": "مفتاح SSP هو التوقيع الثاني لمحفظة SSP الخاصة بك",
     "ssp_key_download": "نزّل مفتاح SSP وزامنه مع محفظة SSP بمسح رمز QR أدناه باستخدام الكاميرا أو قارئ رموز QR.",
-    "ssp_key_download_2": "SSP Key has it's own SSP Key recovery seed phrase. This is a different seed phrase than your SSP Wallet.",
+    "ssp_key_download_2": "لمفتاح SSP عبارة استعادة خاصة به، وهي عبارة مختلفة عن عبارة استعادة محفظة SSP.",
     "tab_scan": "المسح باستخدام مفتاح SSP",
     "tab_manual": "الإدخال يدويًا",
     "chips_label_identity": "فعّل أيضًا هذه السلاسل بموافقة واحدة على مفتاح SSP:",
@@ -443,7 +443,7 @@
     "title": "طلب مفتاح خزنة مؤسسية",
     "description": "تم استلام طلب لتقديم المفاتيح العامة لخزنة مؤسسية. يرجى مراجعة التفاصيل أدناه.",
     "vault_name": "الخزنة",
-    "org_name": "Organisation",
+    "org_name": "المؤسسة",
     "chain": "السلسلة",
     "ssp_identity": "هوية SSP",
     "approve": "موافقة",
@@ -451,7 +451,7 @@
     "waiting_for_key": "بانتظار موافقة مفتاح SSP...",
     "key_rejected": "رفض مفتاح SSP الطلب",
     "err_not_logged_in": "لم يتم تسجيل الدخول",
-    "err_not_synced": "SSP Wallet is not yet synchronised with SSP Key. Please complete the sync first.",
+    "err_not_synced": "محفظة SSP غير متزامنة بعد مع مفتاح SSP. يرجى إكمال المزامنة أولًا.",
     "err_invalid_chain": "سلسلة غير صالحة",
     "err_seed_unavailable": "تعذّر استرداد عبارة استعادة المحفظة",
     "err_decrypt_password": "فشل فك تشفير كلمة المرور",
@@ -460,14 +460,14 @@
     "err_decrypt_identity_key": "فشل فك تشفير مفتاح الهوية"
   },
   "enterpriseNonceSync": {
-    "title": "Enterprise Nonce Synchronisation",
-    "description": "SSP Enterprise is requesting to synchronise cryptographic nonces used for vault transaction signing. This will sync both your wallet and SSP Key nonces.",
+    "title": "مزامنة الأرقام العشوائية للمؤسسات",
+    "description": "يطلب SSP Enterprise مزامنة الأرقام العشوائية التشفيرية المستخدمة لتوقيع معاملات الخزنة. سيؤدي ذلك إلى مزامنة الأرقام العشوائية في محفظتك وفي مفتاح SSP.",
     "info": "سيؤدي هذا إلى إنشاء أرقام توقيع عشوائية جديدة ومزامنتها مع خادم Relay. لن تتحرك أي أموال.",
     "approve": "مزامنة الأرقام العشوائية",
-    "syncing": "Synchronising nonces...",
-    "syncing_wallet": "Synchronising wallet nonces...",
+    "syncing": "جارٍ مزامنة الأرقام العشوائية...",
+    "syncing_wallet": "جارٍ مزامنة الأرقام العشوائية للمحفظة...",
     "syncing_key": "بانتظار مفتاح SSP لمزامنة الأرقام العشوائية...",
-    "success": "Wallet and Key nonces synchronised successfully!",
+    "success": "تمت مزامنة الأرقام العشوائية للمحفظة والمفتاح بنجاح!",
     "wallet_not_ready": "المحفظة غير مفتوحة. يرجى فتح قفل محفظتك أولًا.",
     "key_sync_failed": "فشلت مزامنة الأرقام العشوائية لمفتاح SSP. يرجى المحاولة مرة أخرى.",
     "key_sync_timeout": "لم يستجب مفتاح SSP. افتح مفتاح SSP وحاول مرة أخرى.",
@@ -483,7 +483,7 @@
     "err_tex_not_paid": "مستلم TEX المذكور في المقترح لا تدفع له هذه المعاملة.",
     "description": "تم استلام طلب لتوقيع معاملة خزنة. يرجى مراجعة تفاصيل المعاملة أدناه.",
     "vault_name": "الخزنة",
-    "org_name": "Organisation",
+    "org_name": "المؤسسة",
     "chain": "السلسلة",
     "source_address": "عنوان المصدر",
     "ssp_identity": "هوية SSP",
@@ -493,10 +493,10 @@
     "sign_message": "الرسالة المراد توقيعها",
     "sign_dapp": "مطلوب من قِبل",
     "decoded_notice": "البيانات أدناه مفكوكة الترميز مباشرة من المعاملة الخام التي توقّعها. تحقق دائمًا من المستلمين والمبالغ قبل الموافقة.",
-    "decode_error": "Could not fully decode transaction data. Proceed with caution.",
+    "decode_error": "تعذّر التحقق من هذه المعاملة على هذا الجهاز — التوقيع محظور.",
     "sol_decode_mismatch_blocked": "بايتات المعاملة الخام لا تتطابق مع المستلمين والمبالغ المعروضة. قد يكون هذا هجومًا، والتوقيع محظور.",
-    "sol_undecodable_warning": "This device could not independently verify the transaction bytes. Amounts shown come from the relay and are NOT verified.",
-    "sol_approve_only_notice": "This is an on-chain approval of an existing proposal. Amounts shown are from the proposal record, verified when the proposal was created.",
+    "sol_undecodable_warning": "تعذّر على هذا الجهاز التحقق من المعاملة — التوقيع محظور.",
+    "sol_approve_only_notice": "يوافق هذا على مقترح موجود على السلسلة. تمت قراءة المستلمين والمبالغ أدناه من ذلك المقترح على السلسلة وتحقق منها هذا الجهاز.",
     "unknown_token": "توكن غير معروف",
     "base_units": "وحدات أساسية (توكن غير موثّق)",
     "unverified_token": "توكن غير موثّق: غير موجود في قائمة توكنات محفظتك، لذا يُعرض المبلغ بالوحدات الأساسية الخام. تحقق من عنوان التوكن بعناية.",
@@ -667,7 +667,7 @@
   "chainsInfo": {
     "chain_requests": "طلب معلومات السلاسل",
     "chain_requests_info": "تم استلام طلب للحصول على معلومات عن جميع السلاسل المدمجة في SSP. ستتم مشاركة البيانات التالية لكل سلسلة: id وname وsymbol وdecimals وchainId. لا تتم مشاركة أي بيانات شخصية.",
-    "chain_requests_info_user": "A request to get information about chains that your SSP Wallet has synchronised was received. Following data of each chain will be shared: id, name, symbol, decimals and chainId. While no personal data is shared, this request can be used to get information of what chains you are using.",
+    "chain_requests_info_user": "تم استلام طلب للحصول على معلومات حول السلاسل التي زامنتها محفظة SSP الخاصة بك. ستتم مشاركة البيانات التالية لكل سلسلة: المعرّف والاسم والرمز والكسور العشرية وchainId. ورغم عدم مشاركة أي بيانات شخصية، يمكن استخدام هذا الطلب لمعرفة السلاسل التي تستخدمها.",
     "chain_requests_info_error": "خطأ أثناء الحصول على معلومات السلاسل."
   },
   "tokensInfo": {
@@ -680,10 +680,10 @@
   },
   "addressesInfo": {
     "addresses_requests": "طلب معلومات العناوين",
-    "addresses_requests_info": "A request to get the list of addresses for {{chain}} chain was received. This request will share your selected addresses. Excersice caution as your addresses will be shared with the requester.",
-    "addresses_requests_info_all": "A request to get a list of addresses for all synchronised blockchains was received. This request will share your selected addresses as well as chain information such as id, name, symbol, decimals and chainId. Excersice caution as your addresses will be shared with the requester.",
+    "addresses_requests_info": "تم استلام طلب للحصول على قائمة العناوين لسلسلة {{chain}}. سيشارك هذا الطلب العناوين التي اخترتها. توخَّ الحذر لأن عناوينك ستتم مشاركتها مع مقدّم الطلب.",
+    "addresses_requests_info_all": "تم استلام طلب للحصول على قائمة العناوين لجميع سلاسل الكتل المتزامنة. سيشارك هذا الطلب العناوين التي اخترتها بالإضافة إلى معلومات السلاسل مثل المعرّف والاسم والرمز والكسور العشرية وchainId. توخَّ الحذر لأن عناوينك ستتم مشاركتها مع مقدّم الطلب.",
     "addresses_requests_info_error": "خطأ أثناء الحصول على معلومات العناوين.",
-    "no_addresses": "Chain not synchronised. No addresses found.",
+    "no_addresses": "السلسلة غير متزامنة. لم يتم العثور على عناوين.",
     "select_addresses": "اختر العناوين المراد مشاركتها"
   },
   "fusion": {
@@ -751,7 +751,7 @@
     "search_asset": "البحث عن أصل",
     "you_send": "ترسل",
     "you_get": "تحصل على",
-    "chain_sync_required": "Chain synchronisation required first",
+    "chain_sync_required": "يلزم مزامنة السلسلة أولًا",
     "select_receiving_wallet": "اختر المحفظة المستلِمة",
     "select_sending_wallet": "اختر المحفظة المرسِلة",
     "select_buy_asset": "اختر الأصل المراد شراؤه",
@@ -776,7 +776,7 @@
     "finished": "منتهية",
     "failed": "فاشلة",
     "refunded": "مستردّة",
-    "hold": "Hold",
+    "hold": "معلّق",
     "expired": "منتهية الصلاحية",
     "unknown": "غير معروفة",
     "provider": "المزوّد",
@@ -1052,23 +1052,23 @@
     "steps": {
       "welcome_overview": {
         "title": "مرحبًا بك في محفظة SSP!",
-        "content": "You've successfully synced SSP Wallet with SSP Key and connected to the Bitcoin blockchain! Your wallet is now ready to use. Here you can see your wallet address and balance. Always verify that the wallet address displayed here matches the address shown on your SSP Key device."
+        "content": "لقد نجحت في مزامنة محفظة SSP مع مفتاح SSP واتصلت بسلسلة كتل Bitcoin! هذه هي الصفحة الرئيسية، وتعرض عنوان محفظتك ورصيد المحفظة النشطة. تحقق دائمًا من أن العنوان المعروض هنا يطابق العنوان الظاهر على جهاز مفتاح SSP."
       },
       "backup_health": {
         "title": "حالة النسخة الاحتياطية",
         "content": "عندما يكون هناك ما يحتاج إلى تأمين، كأن لم يتم التحقق من عبارة الاستعادة بعد أو لم يُقرن مفتاح SSP بعد، تظهر هنا تحت رصيدك بطاقة كهرمانية لحالة النسخة الاحتياطية توضح بالضبط ما هو معرّض للخطر. وبمجرد تأمين كل شيء، تختفي."
       },
       "multi_chain_intro": {
-        "title": "Multiple Blockchain Support",
-        "content": "SSP Wallet supports multiple blockchains! This dropdown shows your current wallet and chain. Click on it to access chain switching options."
+        "title": "شارة المحفظة والسلسلة",
+        "content": "تعرض هذه الشارة المحفظة والسلسلة النشطتين، وتجعل نقطتها الملونة وأيقونتها المميزة محفظتك سهلة التعرّف بنظرة واحدة. انقر عليها لفتح أداة التبديل بين المحافظ والشبكات."
       },
       "find_switch_chain": {
-        "title": "Switch Chain Button",
-        "content": "Perfect! Now click on \"Switch Chain\" to open the blockchain selection where you can choose different networks."
+        "title": "الشبكات",
+        "content": "هذه أداة التبديل. تظهر محافظك في الأعلى، ويتيح لك قسم الشبكات في الأسفل الانتقال إلى سلسلة كتل أخرى. انقر على عنوان قسم الشبكات للمتابعة."
       },
       "select_ethereum": {
         "title": "اختر Ethereum",
-        "content": "Great! The chain selection modal is open. Now click on Ethereum to switch to the Ethereum blockchain. This will trigger synchronization with the Ethereum network."
+        "content": "انقر الآن على Ethereum للتبديل إلى سلسلة كتل Ethereum. سيبدأ ذلك المزامنة مع شبكة Ethereum."
       },
       "ethereum_sync_waiting": {
         "title": "المزامنة مع مفتاح SSP",
@@ -1085,11 +1085,11 @@
       },
       "receive_intro": {
         "title": "استلام الأموال",
-        "content": "Click Receive to get your Ethereum address. This address can receive ETH and any ERC-20 tokens. You can copy the address or use the QR code."
+        "content": "يعرض زر الاستلام عنوانك للسلسلة النشطة، ويمكنك نسخه أو مشاركة رمز QR. على Ethereum يقبل هذا العنوان ETH وأي توكنات ERC-20."
       },
       "send_intro": {
         "title": "إرسال الأموال",
-        "content": "The Send button opens the transaction interface where you can send cryptocurrency to other addresses. It includes fields for recipient, amount, and fees."
+        "content": "يفتح زر الإرسال خطوات إرشادية من ثلاث مراحل: أدخل المستلم والمبلغ، ثم راجع الرسوم والتفاصيل، ثم أكّد على مفتاح SSP. تحتاج كل معاملة إلى كلا الجهازين، وهذا هو أمان التوقيع المزدوج."
       },
       "swap_feature": {
         "title": "ميزة المبادلة",
@@ -1124,12 +1124,12 @@
         "content": "تعرض المحفظة الاستثمارية قيمتك الإجمالية عبر جميع السلاسل والمحافظ والتوكنات في مكان واحد، مع توزيع الأصول بنظرة سريعة. ويمكن تفعيل السلاسل التي لم تفعّلها بعد مباشرة من القائمة."
       },
       "extended_menu_intro": {
-        "title": "Advanced Menu Features",
-        "content": "This menu provides access to advanced features: WalletConnect for connecting to dApps, Address Details, SSP Wallet Details, Settings and more. The lock icon on the right securely logs you out."
+        "title": "علامة تبويب القائمة",
+        "content": "القائمة هي صندوق الأدوات الكامل: الإعدادات (اللغة والعملة والمظهر)، وWalletConnect لتطبيقات dApp، وتفاصيل العنوان ومحفظة SSP، وتوقيع الرسائل، وإعدادات الشبكة، وهذا الدليل التعليمي. تتيح لك أيقونة القفل في أعلى اليمين تسجيل الخروج بأمان."
       },
       "address_management": {
         "title": "إدارة المحافظ",
-        "content": "This dropdown manages multiple addresses per blockchain. You can create new addresses, switch between existing ones, or remove the last created address. Each address is independent with its own balance and transaction history."
+        "content": "تفتح شارة المحفظة في الأعلى أداة التبديل، حيث يمكنك إدارة عدة محافظ لكل سلسلة كتل: إنشاء محافظ جديدة، وتسميتها وتلوينها، والتبديل بينها، أو إزالة آخر محفظة تم إنشاؤها. كل محفظة مستقلة برصيدها وسجلها الخاصين."
       },
       "tutorial_complete": {
         "title": "اكتمل الدليل!",
