@@ -27,7 +27,7 @@
   "i_agree": "Jeg accepterer",
   "ssp_wallet_disclaimer": "SSP Wallet Disclaimer",
   "import_wallet": "Importer wallet",
-  "wallet_seed_info": "Wallet seed bruges til at generere alle adresser. Alle med adgang til wallet seed har delvis kontrol over tegnebogen.",
+  "wallet_seed_info": "Wallet seed bruges til at generere alle adresser. Alle med adgang til wallet seed har delvis kontrol over din wallet.",
   "wallet_seed_info_2": "SSP Wallet og SSP-nøgle skal begge bruge unikke, forskellige seed-fraser.",
   "seed_handling_sec": "Del aldrig din seed-frase med nogen. Skriv ordene ned i hånden, og opbevar dem offline — undgå kopier i udklipsholderen og skærmbilleder, som andre apps kan læse.",
   "backup_wallet_seed": "Sikkerhedskopier wallet seed",
@@ -44,8 +44,8 @@
   "create_wallet": "Opret wallet",
   "restore_wallet": "Gendan wallet",
   "restore_with_seed": "Gendan med seed-frase",
-  "backup_confirmed": "Sikkerhedskopi Bekræftet!",
-  "confirm_wallet_seed_word": "Bekræft wallet Seed",
+  "backup_confirmed": "Sikkerhedskopi bekræftet!",
+  "confirm_wallet_seed_word": "Bekræft wallet seed",
   "word_number": "Ord #{{number}}",
   "steps": {
     "get_started": "Kom i gang",
@@ -65,7 +65,7 @@
     "subtitle": "Par derefter din SSP-nøgle for at låse op for sikker afsendelse."
   },
   "incorrect_backup_confirmation": "Forkert ord",
-  "strong_password": "Stærk adgangskode skal indeholde mindst 8 tegn, 1 stort bogstav, 1 lille bogstav, 1 nummer og 1 specialtegn.",
+  "strong_password": "En stærk adgangskode skal indeholde mindst 8 tegn, 1 stort bogstav, 1 lille bogstav, 1 tal og 1 specialtegn.",
   "weak_password": "Svag adgangskode brugt",
   "weak_password_info": "Din adgangskode er svag, hvilket påvirker sikkerheden i din wallet.",
   "weak_password_confirm": "Vi anbefaler, at du vælger en stærkere adgangskode.",
