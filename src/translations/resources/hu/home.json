@@ -86,7 +86,7 @@
     "open_fluxos": "FluxOS megnyitása",
     "open_fluxos_info": "Ez a művelet megnyitja a FluxOS-t a böngészőben, és minimalizálja az SSP tárcát.",
     "setup_node": "{{chainName}} Node beállítása",
-    "err_start": "Hiba a(z) {{chainName}} node indításakor. Győződjön meg arról, hogy a fedezetnek 100 megerősítése van, és a node offline állapotú, majd próbálja meg újra.",
+    "err_start": "Hiba a {{chainName}} Node indításakor. Győződjön meg arról, hogy a fedezetnek 100 megerősítése van, és hogy a Node állapota offline, majd próbálja meg újra.",
     "offline": "Offline",
     "confirmed": "Megerősítve",
     "started": "Elindítva",
@@ -365,7 +365,7 @@
     "verify_words_match": "Egyeznek — tovább",
     "verify_words_mismatch": "Nem egyeznek",
     "verify_words_attested": "Az SSP kulcs is aláírta ezeket a kulcsokat. A folytatás előtt hasonlítsa össze a szavakat.",
-    "verify_mismatch_warning": "Az ellenőrző kódok nem egyeztek. Ez a széf nem lett aktiválva — az újrapróbáláshoz kezdje újra a szinkronizálást.",
+    "verify_mismatch_warning": "Az ellenőrző kódok nem egyeztek. Ez a tárca nem lett aktiválva — az újrapróbáláshoz kezdje újra a szinkronizálást.",
     "verify_words_no_code_hint": "Az SSP kulcs jelenlegi verziói szinkronizálás után megjelenítik ezt a kódot. Ha az SSP kulcsa nem mutat kódot, ne folytassa, hanem frissítse és szinkronizálja újra.",
     "batch_request_selected_one": "{{count}} kijelölt lánc kérése",
     "batch_request_selected_other": "{{count}} kijelölt lánc kérése"
