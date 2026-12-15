@@ -3,17 +3,17 @@
   "description": "Merkezi olmayan dünya için çift imzalı cüzdan.",
   "get_started": "Başlayın!",
   "restore_with_seed": "Seed ile Geri Yükle",
-  "watch_guide": "New to SSP? Watch guide",
+  "watch_guide": "SSP'de yeni misiniz? Rehberi izleyin",
   "help": {
-    "tooltip": "Help & Support",
-    "guide_desc": "Video tutorials and guides",
-    "website": "Visit Website",
-    "website_desc": "Learn more about SSP Wallet",
-    "support": "Get Support",
-    "support_desc": "Contact our support team",
-    "privacy": "Privacy Policy",
-    "privacy_desc": "How we protect your data",
-    "terms": "Terms of Service",
-    "terms_desc": "Terms and conditions"
+    "tooltip": "Yardım ve Destek",
+    "guide_desc": "Video eğitimleri ve rehberler",
+    "website": "Web Sitesini Ziyaret Et",
+    "website_desc": "SSP Cüzdan hakkında daha fazla bilgi edinin",
+    "support": "Destek Alın",
+    "support_desc": "Destek ekibimizle iletişime geçin",
+    "privacy": "Gizlilik Politikası",
+    "privacy_desc": "Verilerinizi nasıl koruyoruz",
+    "terms": "Hizmet Şartları",
+    "terms_desc": "Şartlar ve koşullar"
   }
 }
