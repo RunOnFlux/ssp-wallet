@@ -25,7 +25,7 @@
   "confirm_password": "Bekræft adgangskode",
   "pls_conf_pwd": "Bekræft venligst din adgangskode!",
   "i_agree": "Jeg accepterer",
-  "ssp_wallet_disclaimer": "SSP Wallet Disclaimer",
+  "ssp_wallet_disclaimer": "Ansvarsfraskrivelse for SSP Wallet",
   "import_wallet": "Importer wallet",
   "wallet_seed_info": "Wallet seed bruges til at generere alle adresser. Alle med adgang til wallet seed har delvis kontrol over din wallet.",
   "wallet_seed_info_2": "SSP Wallet og SSP-nøgle skal begge bruge unikke, forskellige seed-fraser.",
