@@ -1,5 +1,5 @@
 {
-  "err_panic": "PANIC : Clé SSP invalide.",
+  "err_panic": "PANIQUE : Clé SSP invalide.",
   "backupHealth": {
     "verify": "Vérifier",
     "verify_title": "Vérifiez votre sauvegarde",
@@ -31,18 +31,18 @@
   "publicNoncesRejected": {
     "public_nonces_rejected": "Nonces publics rejetés !",
     "public_nonces_rejected_info": "Nonces publics rejetés par la clé SSP.",
-    "public_nonces_rejected_info_2": "La clé SSP a été rejetée pour envoyer des nonces publics. Sans nonces publics, le portefeuille SSP ne peut pas construire de transactions sur les chaînes EVM."
+    "public_nonces_rejected_info_2": "La clé SSP a refusé d'envoyer des nonces publics. Sans nonces publics, le portefeuille SSP ne peut pas construire de transactions sur les chaînes EVM."
   },
   "publicNoncesReceived": {
     "public_nonces_received": "Nonces publics reçus !",
-    "public_nonces_received_info": "Les Nonces publics ont été reçus et stockées avec succès. Les Nonces publics sont utilisées pour construire des transactions sur les chaînes EVM."
+    "public_nonces_received_info": "Les nonces publics ont été reçus et stockés avec succès. Les nonces publics sont utilisés pour construire des transactions sur les chaînes EVM."
   },
   "transactionsTable": {
     "no_tx_history": "Aucun historique de transaction trouvé",
     "txid": "TXID",
-    "output_id": "ID de Sortie",
+    "output_id": "ID de sortie",
     "txid_link": "TXID : {{txid}}",
-    "out_id": "ID de Sortie : {{vout}}",
+    "out_id": "ID de sortie : {{vout}}",
     "fee_with_symbol": "Frais : {{fee}} {{symbol}}",
     "note_with_note": "Note : {{note}}",
     "direction": "Direction",
@@ -58,7 +58,7 @@
     "export_tx": "Exporter les transactions",
     "tx_confirmed": "Confirmé.",
     "tx_unconfirmed": "Non confirmé. Transaction pas encore minée.",
-    "tx_pending": "En attente. La transaction est en attente d'autorisation de clé SSP.",
+    "tx_pending": "En attente. La transaction attend l'autorisation de la clé SSP.",
     "replace_by_fee": "Remplacer par frais",
     "replace_by_fee_info": "Augmente les frais, remplace ou annule la transaction.",
     "replace_by_fee_desc": "Remplacer par Frais (RBF) vous permet de remplacer une transaction non confirmée par une autre transaction qui offre des frais plus élevés. Si votre transaction n'est pas confirmée pour une période prolongée, vous pouvez envisager d'utiliser la fonction RBF pour augmenter les frais de transaction. De plus, il est possible de modifier le destinataire, le montant ou les notes de paiement. En envoyant les fonds à l'une de vos adresses, vous pouvez également annuler la transaction.",
@@ -69,20 +69,20 @@
   },
   "nodesTable": {
     "no_nodes": "L'adresse n'a pas de nœuds",
-    "what_is_node": "Qu'est-ce qu'un nœud {{chainName}}?",
+    "what_is_node": "Qu'est-ce qu'un nœud {{chainName}} ?",
     "name": "Nom",
     "ip": "Adresse IP",
-    "tier": "Tiers",
+    "tier": "Niveau",
     "amount": "Quantité",
     "status": "État",
     "identitypk": "Clé d'identité du nœud",
     "sspid": "ID du portefeuille SSP (FluxID)",
     "start_node": "Démarrer le nœud {{chainName}}",
     "start_node_info": "Cette action va diffuser la transaction de démarrage vers la blockchain en essayant de démarrer votre nœud {{chainName}}.",
-    "start_node_info_2": "Assurez-vous que votre nœud {{chainName}} fonctionne et passe le benchmark avant de démarrer votre nœud pour éviter le statut DOS.",
+    "start_node_info_2": "Assurez-vous que votre nœud {{chainName}} fonctionne et passe le benchmark avant de démarrer votre nœud, pour éviter le statut DoS.",
     "delete_node": "Supprimer le nœud {{chainName}}",
     "delete_node_info": "Cette action rendra votre garantie verrouillée sur le nœud {{chainName}} disponible pour les dépenses.",
-    "delete_node_info_2": "Votre nœud {{chainName}} continuera à fonctionner et pourra être configuré à nouveau si votre nœud n'est pas dépensé.",
+    "delete_node_info_2": "Votre nœud {{chainName}} continuera à fonctionner et pourra être configuré à nouveau si la garantie de votre nœud n'est pas dépensée.",
     "open_fluxos": "Ouvrir FluxOS",
     "open_fluxos_info": "Cette action ouvrira FluxOS dans votre navigateur, réduisant ainsi votre portefeuille SSP.",
     "setup_node": "Configurer le nœud {{chainName}}",
@@ -102,7 +102,7 @@
     "node_uploaded_storage": "Nœud {{chainName}} téléversé vers Flux Storage !",
     "err_upload_storage": "Erreur lors du téléversement du nœud {{chainName}} vers Flux Storage. Veuillez réessayer.",
     "storage_phrase": "Phrase de stockage",
-    "add_to_storage_added": "Votre nœud Flux est disponible dans Flux Storage,  vous pouvez maintenant l'utiliser dans votre configuration FluxOS.",
+    "add_to_storage_added": "Votre nœud Flux est disponible dans Flux Storage, vous pouvez maintenant l'utiliser dans votre configuration FluxOS.",
     "add_to_storage_added_info": "Copiez la phrase de Flux Storage et utilisez-la dans la configuration de FluxOS.",
     "start_all_nodes": "Démarrer tous les nœuds",
     "start_all_nodes_title": "Démarrer tous les nœuds {{chainName}}",
@@ -159,11 +159,11 @@
     "chain_sync_ssp_key": "Synchronisation {{chain}} avec clé SSP",
     "chain_extended_pub": "Clé publique étendue {{chain}}",
     "chain_extended_priv": "Clé privée étendue {{chain}}",
-    "ssp_mnemonic_desc": "La phrase de seed est la partie la plus importante de votre portefeuille. Elle est utilisée pour dériver toutes vos clés publiques privées étendues. S'il vous plaît, notez-la et gardez-la en sécurité. Si vous perdez votre phrase de graine, vous perdrez l’accès à vos fonds. Ne partagez jamais avec qui que ce soit, car elle accorde un contrôle total sur la partie portefeuille SSP.",
+    "ssp_mnemonic_desc": "La phrase de graine est la partie la plus importante de votre portefeuille. Elle est utilisée pour dériver toutes vos clés privées et publiques étendues. Veuillez la noter et la conserver en sécurité. Si vous perdez votre phrase de graine, vous perdrez l'accès à vos fonds. Ne la partagez JAMAIS avec qui que ce soit, car elle accorde un contrôle total sur la partie portefeuille SSP.",
     "ssp_sync_wallet_key_desc": "Ce code QR est utilisé pour synchroniser votre portefeuille SSP avec votre clé SSP. Scannez ce code QR avec votre clé SSP pour synchroniser votre portefeuille SSP avec votre clé SSP. Cela synchronise également automatiquement la chaîne Bitcoin.",
     "chain_sync_ssp_key_desc": "Ce code QR est utilisé pour synchroniser votre portefeuille SSP {{chain}} avec votre clé SSP. Scannez ce code QR avec votre clé SSP pour synchroniser votre chaîne {{chain}}.",
-    "chain_extended_pub_desc": "La clé publique étendue est utilisée pour dériver toutes vos clés publiques {{chain}} à partir desquelles les adresses sont construites. Il s'agit d'une partie publique, sûre à partager, n'accorde pas l'accès aux fonds. C'est ce que SSP Wallet synchronise avec votre clé SSP pour générer des adresses.",
-    "chain_extended_priv_desc": "La clé privée étendue est utilisée pour dériver toutes vos clés privées {{chain}} qui contrôlent vos clés publiques - adresses. Il s'agit d'une partie privée, ne partagez JAMAIS car elle donne accès aux fonds.",
+    "chain_extended_pub_desc": "La clé publique étendue est utilisée pour dériver toutes vos clés publiques {{chain}} à partir desquelles les adresses sont construites. Il s'agit d'une partie publique, sûre à partager, qui n'accorde pas l'accès aux fonds. C'est ce que le portefeuille SSP synchronise avec votre clé SSP pour générer des adresses.",
+    "chain_extended_priv_desc": "La clé privée étendue est utilisée pour dériver toutes vos clés privées {{chain}} qui contrôlent vos clés publiques - adresses. Il s'agit d'une partie privée : ne la partagez JAMAIS, car elle donne accès aux fonds.",
     "copy_data": "Copier : {{data}}",
     "show_data": "Afficher : {{data}}",
     "wk_identity": "Identité WK (SSP Enterprise)",
@@ -176,7 +176,7 @@
     "wallet_priv_key": "Clé privée du portefeuille",
     "wallet_redeem_script_desc": "Le code de script d'échange décrit les conditions qui doivent être remplies pour dépenser les fonds de votre portefeuille. Vous n'aurez généralement jamais besoin de ce code, mais il est bon de l'avoir enregistré quelque part au cas où vous en auriez besoin. Vous pouvez le partager, il n'accorde pas de contrôle sur vos fonds, mais expose les clés publiques.",
     "wallet_witness_script_desc": "Le code de script témoin décrit les conditions qui doivent être remplies pour dépenser des fonds de votre portefeuille. Vous n'aurez généralement jamais besoin de ce code, mais il est bon de l'avoir enregistré quelque part au cas où vous en auriez besoin. Vous pouvez le partager, il n'accorde pas de contrôle sur vos fonds, mais expose les clés publiques.",
-    "wallet_priv_key_desc": "La clé privée octroie le contrôle sur l'adresse spécifique de votre portefeuille. Il s'agit d'une partie privée, ne partagez JAMAIS car elle donne accès aux fonds."
+    "wallet_priv_key_desc": "La clé privée octroie le contrôle sur l'adresse spécifique de votre portefeuille. Il s'agit d'une partie privée : ne la partagez JAMAIS, car elle donne accès aux fonds."
   },
   "settings": {
     "err_saving_conf": "Erreur lors de la sauvegarde de la configuration. Veuillez réessayer.",
@@ -279,19 +279,19 @@
     "info_1": "Pour confirmer la transaction sur votre clé SSP, ouvrez la clé SSP sur votre téléphone mobile et confirmez l'action. Vous pouvez appuyer pour actualiser ou scanner le code QR suivant.",
     "info_2": "Pour confirmer la transaction sur votre clé SSP, ouvrez votre clé SSP sur votre téléphone portable et confirmez l'action. Vous pouvez appuyer pour actualiser ou utiliser une entrée manuelle.",
     "soft_timeout_title": "Cela prend plus de temps que d'habitude ?",
-    "soft_timeout_description": "Make sure SSP Key is open and online. You can also scan the QR code below to load the request manually."
+    "soft_timeout_description": "Assurez-vous que la clé SSP est ouverte et en ligne. Vous pouvez aussi afficher le code QR de secours ci-dessous pour charger la demande manuellement."
   },
   "confirmPublicNoncesKey": {
-    "confirm_public_nonces_key": "Confirmer les Nonces publics sur la clé SSP",
+    "confirm_public_nonces_key": "Confirmer les nonces publics sur la clé SSP",
     "confirm_public_nonces_key_info": "Afin d'envoyer une transaction EVM, nous devons d'abord obtenir des nonces publics à partir de la clé SSP qui sont utilisés pour la construction de la transaction.",
     "confirm_public_nonces_key_info_2": "Pour confirmer les nonces publics de votre clé SSP, ouvrez votre clé SSP sur votre téléphone portable et confirmez l'action. Vous pouvez appuyer pour actualiser ou scanner le code QR suivant.",
-    "manual_input": "Saisir manuellement les Nonces publics à la place",
+    "manual_input": "Saisir plutôt les nonces publics manuellement",
     "public_nonces_stored": "Nonces publics stockés !",
     "invalid_public_nonces": "Nonces publics non valides."
   },
   "navbar": {
     "refresh": "Actualiser",
-    "chain_wallet": " {{wallet}}{{chain}}",
+    "chain_wallet": "{{chain}} {{wallet}}",
     "addr_details": "Détails de l'adresse",
     "generate_new_wallet": "Générer un nouveau portefeuille",
     "remove_last_wallet": "Supprimer le dernier portefeuille",
@@ -322,24 +322,24 @@
     "cancel_sync": "Annuler la synchronisation SSP",
     "back_to_sync": "Retour à la synchronisation de la clé SSP",
     "sync_info_content": "Le portefeuille SSP ne peut pas être utilisé sans clé SSP. Cela vous déconnectera du portefeuille SSP.",
-    "dual_factor_key": "Clé SSP double facteur",
+    "dual_factor_key": "Clé SSP à double signature",
     "sync_info_1": "Le portefeuille SSP est un portefeuille à double signature. Vous devrez télécharger la clé SSP sur votre appareil mobile pour accéder à votre portefeuille.",
-    "sync_info_2": "Scan the following QR code using your 2FA SSP Key mobile app to synchronise your SSP Wallet with your SSP Key.",
+    "sync_info_2": "Scannez le code QR suivant avec votre application mobile Clé SSP pour synchroniser votre portefeuille SSP avec votre clé SSP.",
     "issues_syncing": "Problèmes de synchronisation ? Saisie manuelle",
-    "dual_factor_key_chain": "Clé SSP double facteur pour {{chain}}",
-    "input_xpub": "Entrez le {{path}} de la clé publique étendue pour la clé SSP {{chain}} ici",
+    "dual_factor_key_chain": "Clé SSP à double signature pour {{chain}}",
+    "input_xpub": "Entrez ici la clé publique étendue {{chain}} {{path}} de la clé SSP",
     "sync_key_chain": "Synchroniser la clé pour {{chain}}",
     "warn_await_sync_chain": "En attente de synchronisation de la clé SSP ou de saisie manuelle.",
     "err_sync_1_chain": "Veuillez entrer le XPUB de la clé SSP pour la chaîne {{chain}}. Le XPUB de la clé SSP est différent du XPUB du portefeuille SSP.",
-    "cancel_sync_q_chain": "Annuler la synchronisation de la clé SSP pour {{chain}}?",
+    "cancel_sync_q_chain": "Annuler la synchronisation de la clé SSP pour {{chain}} ?",
     "sync_info_content_chain": "Le portefeuille SSP pour la chaîne {{chain}} ne peut pas être utilisé sans clé SSP. Cela basculera vers la chaîne Bitcoin",
     "sync_info_2_chain": "Scannez le code QR suivant pour synchroniser votre portefeuille SSP pour la chaîne {{chain}} avec votre clé SSP.",
     "setup_ssp_key": "Configurer la clé SSP",
     "ssp_key_download_here": "Vous n'avez pas la clé SSP ? Cliquez ici pour la télécharger !",
     "ssp_key_ready": "Ma clé SSP est prête !",
-    "ssp_key_2fa": "SSP Key is a 2FA for your SSP Wallet",
+    "ssp_key_2fa": "La clé SSP est la seconde signature de votre portefeuille SSP",
     "ssp_key_download": "Téléchargez votre clé SSP et synchronisez-la avec votre portefeuille SSP en scannant le code QR ci-dessous avec votre appareil photo ou un lecteur de code QR.",
-    "ssp_key_download_2": "SSP Key has it's own SSP Key recovery seed phrase. This is a different seed phrase than your SSP Wallet.",
+    "ssp_key_download_2": "La clé SSP possède sa propre phrase de graine de récupération. Cette phrase de graine est différente de celle de votre portefeuille SSP.",
     "tab_scan": "Scanner avec la clé SSP",
     "tab_manual": "Saisir manuellement",
     "chips_label_identity": "Activez aussi ces chaînes avec une seule approbation sur votre clé SSP :",
@@ -380,7 +380,7 @@
     "pay_for": "Demande de paiement pour",
     "on_chain": "sur la chaîne {{chain}}",
     "to": "à",
-    "received": "Reçu",
+    "received": "reçu",
     "attached_message": "Message attaché : {{message}}",
     "proceed_to_pay": "Procéder au paiement",
     "tx_rejected": "Transaction rejetée",
@@ -391,7 +391,7 @@
   "signMessage": {
     "sign_message": "Signer le message",
     "sign_message_sspwid": "Signer le message avec votre identité de portefeuille SSP :",
-    "sign_message_info": "Signer le message avec votre adresse {{chainName}}:",
+    "sign_message_info": "Signer le message avec votre adresse {{chainName}} :",
     "sign": "Signer",
     "message": "Message",
     "signature": "Signature",
@@ -451,7 +451,7 @@
     "waiting_for_key": "En attente de l'approbation de la clé SSP...",
     "key_rejected": "Demande rejetée par la clé SSP",
     "err_not_logged_in": "Non connecté",
-    "err_not_synced": "SSP Wallet is not yet synchronised with SSP Key. Please complete the sync first.",
+    "err_not_synced": "Le portefeuille SSP n'est pas encore synchronisé avec la clé SSP. Veuillez d'abord terminer la synchronisation.",
     "err_invalid_chain": "Chaîne non valide",
     "err_seed_unavailable": "Impossible de récupérer la graine du portefeuille",
     "err_decrypt_password": "Échec du déchiffrement du mot de passe",
@@ -460,14 +460,14 @@
     "err_decrypt_identity_key": "Échec du déchiffrement de la clé d'identité"
   },
   "enterpriseNonceSync": {
-    "title": "Enterprise Nonce Synchronisation",
-    "description": "SSP Enterprise is requesting to synchronise cryptographic nonces used for vault transaction signing. This will sync both your wallet and SSP Key nonces.",
+    "title": "Synchronisation des nonces Enterprise",
+    "description": "SSP Enterprise demande à synchroniser les nonces cryptographiques utilisés pour signer les transactions des coffres. Cela synchronisera les nonces de votre portefeuille et de votre clé SSP.",
     "info": "De nouveaux nonces de signature seront générés et synchronisés avec le serveur de relais. Aucun fonds ne sera déplacé.",
     "approve": "Synchroniser les nonces",
-    "syncing": "Synchronising nonces...",
-    "syncing_wallet": "Synchronising wallet nonces...",
+    "syncing": "Synchronisation des nonces...",
+    "syncing_wallet": "Synchronisation des nonces du portefeuille...",
     "syncing_key": "En attente de la synchronisation des nonces par la clé SSP...",
-    "success": "Wallet and Key nonces synchronised successfully!",
+    "success": "Nonces du portefeuille et de la clé synchronisés avec succès !",
     "wallet_not_ready": "Le portefeuille n'est pas déverrouillé. Veuillez d'abord déverrouiller votre portefeuille.",
     "key_sync_failed": "Échec de la synchronisation des nonces de la clé SSP. Veuillez réessayer.",
     "key_sync_timeout": "La clé SSP n'a pas répondu. Ouvrez la clé SSP et réessayez.",
@@ -493,10 +493,10 @@
     "sign_message": "Message à signer",
     "sign_dapp": "Demandé par",
     "decoded_notice": "Les données ci-dessous sont décodées directement à partir de la transaction brute que vous signez. Vérifiez toujours les destinataires et les montants avant d'approuver.",
-    "decode_error": "Could not fully decode transaction data. Proceed with caution.",
+    "decode_error": "Cette transaction n'a pas pu être vérifiée sur cet appareil — la signature est bloquée.",
     "sol_decode_mismatch_blocked": "Les octets de la transaction brute NE correspondent PAS aux destinataires et montants affichés. Il peut s'agir d'une attaque : la signature est bloquée.",
-    "sol_undecodable_warning": "This device could not independently verify the transaction bytes. Amounts shown come from the relay and are NOT verified.",
-    "sol_approve_only_notice": "This is an on-chain approval of an existing proposal. Amounts shown are from the proposal record, verified when the proposal was created.",
+    "sol_undecodable_warning": "Cet appareil n'a pas pu vérifier la transaction — la signature est bloquée.",
+    "sol_approve_only_notice": "Ceci approuve une proposition on-chain existante. Les destinataires et montants ci-dessous ont été lus on-chain dans cette proposition et vérifiés par cet appareil.",
     "unknown_token": "Jeton inconnu",
     "base_units": "unités de base (jeton non vérifié)",
     "unverified_token": "Jeton non vérifié : il ne figure pas dans la liste de jetons de votre portefeuille ; le montant est donc affiché en unités de base brutes. Vérifiez attentivement l'adresse du jeton.",
@@ -667,7 +667,7 @@
   "chainsInfo": {
     "chain_requests": "Demande d'informations sur les chaînes",
     "chain_requests_info": "Une demande d'informations sur toutes les chaînes intégrées à SSP a été reçue. Les données suivantes de chaque chaîne seront partagées : id, nom, symbole, décimales et chainId. Aucune donnée personnelle n'est partagée.",
-    "chain_requests_info_user": "A request to get information about chains that your SSP Wallet has synchronised was received. Following data of each chain will be shared: id, name, symbol, decimals and chainId. While no personal data is shared, this request can be used to get information of what chains you are using.",
+    "chain_requests_info_user": "Une demande d'informations sur les chaînes synchronisées par votre portefeuille SSP a été reçue. Les données suivantes de chaque chaîne seront partagées : id, name, symbol, decimals et chainId. Bien qu'aucune donnée personnelle ne soit partagée, cette demande peut servir à savoir quelles chaînes vous utilisez.",
     "chain_requests_info_error": "Erreur lors de la récupération des informations sur les chaînes."
   },
   "tokensInfo": {
@@ -680,22 +680,22 @@
   },
   "addressesInfo": {
     "addresses_requests": "Demande d'informations sur les adresses",
-    "addresses_requests_info": "A request to get the list of addresses for {{chain}} chain was received. This request will share your selected addresses. Excersice caution as your addresses will be shared with the requester.",
-    "addresses_requests_info_all": "A request to get a list of addresses for all synchronised blockchains was received. This request will share your selected addresses as well as chain information such as id, name, symbol, decimals and chainId. Excersice caution as your addresses will be shared with the requester.",
+    "addresses_requests_info": "Une demande de liste d'adresses pour la chaîne {{chain}} a été reçue. Cette demande partagera vos adresses sélectionnées. Soyez prudent, car vos adresses seront partagées avec le demandeur.",
+    "addresses_requests_info_all": "Une demande de liste d'adresses pour toutes les blockchains synchronisées a été reçue. Cette demande partagera vos adresses sélectionnées ainsi que des informations sur les chaînes telles que id, name, symbol, decimals et chainId. Soyez prudent, car vos adresses seront partagées avec le demandeur.",
     "addresses_requests_info_error": "Erreur lors de la récupération des informations sur les adresses.",
-    "no_addresses": "Chain not synchronised. No addresses found.",
+    "no_addresses": "Chaîne non synchronisée. Aucune adresse trouvée.",
     "select_addresses": "Sélectionnez les adresses à partager"
   },
   "fusion": {
     "pa_reward": "Récompense d'actifs parallèles",
     "x_y_available": "{{amount}} {{symbol}} disponible",
     "claim_with_fusion": "Réclamez avec Fusion !",
-    "claim_reward": "Réclamer la Récompense",
+    "claim_reward": "Réclamer la récompense",
     "claim_pa_reward": "Réclamer la récompense d'actifs parallèles",
-    "pa_info": "Les actifs parallèles (PA) sont des actifs supplémentaires de Flux sur différentes blockchains. Vous pouvez réclamer votre récompense d'actifs parallèles ici en utilisant le bridge de Fusion. Fusion réclamera automatiquement vos récompenses PA, convertissez-les en Flux et envoyez-les à votre portefeuille Flux.",
-    "total_to_claim": "PAs totaux à réclamer :  {{amount}} {{symbol}}",
-    "fees_to_pay": "Frais de fusion à payer : {{amount}} {{symbol}}",
-    "total_reward": "Récompense Totale à recevoir: {{amount}} {{symbol}}",
+    "pa_info": "Les actifs parallèles (PA) sont des actifs supplémentaires de Flux sur différentes blockchains. Vous pouvez réclamer votre récompense d'actifs parallèles ici en utilisant le bridge Fusion. Fusion réclamera automatiquement vos récompenses PA, les convertira en Flux et les enverra à votre portefeuille Flux.",
+    "total_to_claim": "Total des PA à réclamer : {{amount}} {{symbol}}",
+    "fees_to_pay": "Frais Fusion à payer : {{amount}} {{symbol}}",
+    "total_reward": "Récompense totale à recevoir : {{amount}} {{symbol}}",
     "fusion_maintenance": "Fusion est en cours de maintenance. Réessayez plus tard.",
     "signature_error": "Erreur lors de la signature de la requête Fusion. Réessayez plus tard.",
     "claim_successful": "Réussite de la réclamation de Fusion !",
@@ -726,7 +726,7 @@
     "remove_token": "Supprimer le jeton",
     "remove": "Supprimer",
     "remove_token_info": "Cette action masquera le jeton de votre portefeuille. Vous pouvez le rajouter à tout moment.",
-    "search_token": "Rechercher un token",
+    "search_token": "Rechercher un jeton",
     "enter_contract_address": "Entrez l'adresse du contrat de jeton",
     "token_already_imported": "Jeton déjà importé",
     "unable_to_fetch_metadata": "Impossible de récupérer les métadonnées du jeton. Veuillez réessayer plus tard.",
@@ -751,7 +751,7 @@
     "search_asset": "Rechercher un actif",
     "you_send": "Vous envoyez",
     "you_get": "Vous recevez",
-    "chain_sync_required": "Chain synchronisation required first",
+    "chain_sync_required": "Synchronisation de la chaîne requise au préalable",
     "select_receiving_wallet": "Sélectionnez le portefeuille de réception",
     "select_sending_wallet": "Sélectionnez le portefeuille d'envoi",
     "select_buy_asset": "Sélectionnez l'actif à acheter",
@@ -776,7 +776,7 @@
     "finished": "Terminé",
     "failed": "Échoué",
     "refunded": "Remboursé",
-    "hold": "Hold",
+    "hold": "Suspendu",
     "expired": "Expiré",
     "unknown": "Inconnu",
     "provider": "Fournisseur",
@@ -1052,23 +1052,23 @@
     "steps": {
       "welcome_overview": {
         "title": "Bienvenue dans le portefeuille SSP !",
-        "content": "You've successfully synced SSP Wallet with SSP Key and connected to the Bitcoin blockchain! Your wallet is now ready to use. Here you can see your wallet address and balance. Always verify that the wallet address displayed here matches the address shown on your SSP Key device."
+        "content": "Vous avez synchronisé votre portefeuille SSP avec votre clé SSP et êtes connecté à la blockchain Bitcoin ! Voici l'Accueil : l'adresse et le solde du portefeuille actif. Vérifiez toujours que l'adresse affichée ici correspond à celle de votre appareil Clé SSP."
       },
       "backup_health": {
         "title": "État de la sauvegarde",
         "content": "Tant que quelque chose reste à sécuriser (phrase de graine pas encore vérifiée ou clé SSP pas encore appairée), une carte orange sur l'état de la sauvegarde apparaît ici, sous votre solde, en indiquant précisément ce qui est en jeu. Une fois que tout est sécurisé, elle disparaît."
       },
       "multi_chain_intro": {
-        "title": "Multiple Blockchain Support",
-        "content": "SSP Wallet supports multiple blockchains! This dropdown shows your current wallet and chain. Click on it to access chain switching options."
+        "title": "Votre pastille portefeuille et chaîne",
+        "content": "Cette pastille affiche le portefeuille et la chaîne actifs : son point de couleur et son identicon rendent votre portefeuille reconnaissable d'un coup d'œil. Touchez-la pour ouvrir le sélecteur de portefeuilles et de réseaux."
       },
       "find_switch_chain": {
-        "title": "Switch Chain Button",
-        "content": "Perfect! Now click on \"Switch Chain\" to open the blockchain selection where you can choose different networks."
+        "title": "Réseaux",
+        "content": "Voici le sélecteur. Vos portefeuilles sont listés en haut ; la section Réseaux en dessous vous permet de passer à une autre blockchain. Cliquez sur l'en-tête Réseaux pour continuer."
       },
       "select_ethereum": {
         "title": "Sélectionnez Ethereum",
-        "content": "Great! The chain selection modal is open. Now click on Ethereum to switch to the Ethereum blockchain. This will trigger synchronization with the Ethereum network."
+        "content": "Cliquez maintenant sur Ethereum pour passer à la blockchain Ethereum. Cela lancera la synchronisation avec le réseau Ethereum."
       },
       "ethereum_sync_waiting": {
         "title": "Synchroniser avec la clé SSP",
@@ -1085,11 +1085,11 @@
       },
       "receive_intro": {
         "title": "Recevoir des fonds",
-        "content": "Click Receive to get your Ethereum address. This address can receive ETH and any ERC-20 tokens. You can copy the address or use the QR code."
+        "content": "Recevoir affiche votre adresse pour la chaîne active : copiez-la ou partagez le code QR. Sur Ethereum, elle accepte l'ETH et tous les jetons ERC-20."
       },
       "send_intro": {
         "title": "Envoyer des fonds",
-        "content": "The Send button opens the transaction interface where you can send cryptocurrency to other addresses. It includes fields for recipient, amount, and fees."
+        "content": "Envoyer ouvre un parcours guidé en trois étapes : saisissez le destinataire et le montant, vérifiez les frais et les détails, puis confirmez sur votre clé SSP. Chaque transaction nécessite les deux appareils : c'est la sécurité à double signature."
       },
       "swap_feature": {
         "title": "Fonction d'échange",
@@ -1124,12 +1124,12 @@
         "content": "Le Portfolio affiche votre valeur totale sur l'ensemble des chaînes, portefeuilles et jetons en un seul endroit, avec la répartition en un coup d'œil. Les chaînes que vous n'avez pas encore activées peuvent l'être directement depuis la liste."
       },
       "extended_menu_intro": {
-        "title": "Advanced Menu Features",
-        "content": "This menu provides access to advanced features: WalletConnect for connecting to dApps, Address Details, SSP Wallet Details, Settings and more. The lock icon on the right securely logs you out."
+        "title": "L'onglet Menu",
+        "content": "Le Menu est la boîte à outils complète : paramètres (langue, devise, thème), WalletConnect pour les dApps, détails de l'adresse et du portefeuille SSP, signature de messages, configuration réseau et ce tutoriel. L'icône de cadenas en haut à droite vous déconnecte en toute sécurité."
       },
       "address_management": {
         "title": "Gestion des portefeuilles",
-        "content": "This dropdown manages multiple addresses per blockchain. You can create new addresses, switch between existing ones, or remove the last created address. Each address is independent with its own balance and transaction history."
+        "content": "La pastille du portefeuille en haut ouvre le sélecteur, où vous gérez plusieurs portefeuilles par blockchain : créez-en de nouveaux, nommez-les et attribuez-leur une couleur, passez de l'un à l'autre ou supprimez le dernier créé. Chaque portefeuille est indépendant, avec son propre solde et son propre historique."
       },
       "tutorial_complete": {
         "title": "Tutoriel terminé !",
