@@ -3,17 +3,17 @@
   "description": "Dual signature wallet para sa decentralized world.",
   "get_started": "Magsimula!",
   "restore_with_seed": "Mag-restore gamit ang Seed",
-  "watch_guide": "New to SSP? Watch guide",
+  "watch_guide": "Bago sa SSP? Panoorin ang gabay",
   "help": {
-    "tooltip": "Help & Support",
-    "guide_desc": "Video tutorials and guides",
-    "website": "Visit Website",
-    "website_desc": "Learn more about SSP Wallet",
-    "support": "Get Support",
-    "support_desc": "Contact our support team",
+    "tooltip": "Tulong at Support",
+    "guide_desc": "Mga video tutorial at gabay",
+    "website": "Bisitahin ang Website",
+    "website_desc": "Alamin pa ang tungkol sa SSP Wallet",
+    "support": "Humingi ng Support",
+    "support_desc": "Makipag-ugnayan sa aming support team",
     "privacy": "Privacy Policy",
-    "privacy_desc": "How we protect your data",
+    "privacy_desc": "Paano namin pinoprotektahan ang iyong data",
     "terms": "Terms of Service",
-    "terms_desc": "Terms and conditions"
+    "terms_desc": "Mga tuntunin at kondisyon"
   }
 }
