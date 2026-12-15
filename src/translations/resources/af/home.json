@@ -20,18 +20,18 @@
     "fiat_value": "{{fiatSymbol}}{{fiatValue}} {{fiatCurrency}}"
   },
   "txSent": {
-    "show_in_explorer": "Wys in Explorer",
+    "show_in_explorer": "Wys in Verkenner",
     "tx_sent": "Transaksie Gestuur!"
   },
   "txRejected": {
-    "tx_rejected": "Transaksie Afgeskaf!",
+    "tx_rejected": "Transaksie Verwerp!",
     "tx_rejected_info": "Transaksie deur SSP Sleutel afgekeur.",
     "tx_rejected_info_2": "Jou transaksie sal nie in die blockchain ingesluit word nie. Jou fondse is volledig beskikbaar en kan gestuur word."
   },
   "publicNoncesRejected": {
-    "public_nonces_rejected": "Publieke Nonces Afgeskaf!",
+    "public_nonces_rejected": "Publieke Nonces Verwerp!",
     "public_nonces_rejected_info": "Publieke Nonces deur SSP Sleutel afgekeur.",
-    "public_nonces_rejected_info_2": "SSP Sleutel afgekeur om publieke nonces te stuur. Sonder publieke nonces kan SSP Wallet nie transaksies op EVM kettings bou nie."
+    "public_nonces_rejected_info_2": "SSP Sleutel het geweier om publieke nonces te stuur. Sonder publieke nonces kan SSP Beursie nie transaksies op EVM-kettings bou nie."
   },
   "publicNoncesReceived": {
     "public_nonces_received": "Publieke Nonces Ontvang!",
@@ -59,7 +59,7 @@
     "tx_confirmed": "Bevestig.",
     "tx_unconfirmed": "Onbevestig. Transaksie nog nie gemyn nie.",
     "tx_pending": "Hangend. Transaksie wag op SSP Sleutel magtiging.",
-    "replace_by_fee": " Vervang deur Fooi",
+    "replace_by_fee": "Vervang deur Fooi",
     "replace_by_fee_info": "Verhoog fooi, vervang of kanselleer transaksie.",
     "replace_by_fee_desc": "Vervang deur Fooi (RBF) stel jou in staat om 'n onbevestigde transaksie te vervang met 'n ander transaksie wat 'n hoër fooi bied. As jou transaksie vir 'n lang tyd onbevestig bly, kan jy oorweeg om die RBF funksie te gebruik om die transaksiefooi te verhoog. Dit is ook moontlik om die ontvanger, bedrag of betalingsnotas te wysig. Deur die fondse na een van jou adresse te stuur, kan jy die transaksie ook kanselleer.",
     "replace_by_fee_desc_b": "RBF vereis in elk geval 'n hoër transaksiefooi. Vervangings is nie gewaarborg nie en blokprodusente, mynwerkers mag steeds die vorige transaksie bevoordeel. Slegs onbevestigde transaksies kan vervang word.",
@@ -84,14 +84,14 @@
     "delete_node_info": "Hierdie aksie sal jou {{chainName}} Node gesperde waarborg beskikbaar maak vir besteding.",
     "delete_node_info_2": "Jou {{chainName}} Node sal voortgaan om te hardloop en kan weer opgestel word as jou node waarborg nie bestee is nie.",
     "open_fluxos": "Maak FluxOS oop",
-    "open_fluxos_info": "Hierdie aksie sal FluxOS in jou blaaiers oopmaak, terwyl SSP Wallet geminimaliseer word.",
+    "open_fluxos_info": "Hierdie aksie sal FluxOS in jou blaaier oopmaak, terwyl SSP Beursie geminimaliseer word.",
     "setup_node": "Stel {{chainName}} Node op",
     "err_start": "Fout tydens die begin van {{chainName}} Node. Maak seker dat jou waarborg 100 bevestigings het, en dat die node-status aflyn is, probeer dan weer.",
     "offline": "Aflyn",
     "confirmed": "Bevestig",
     "started": "Begin",
     "starting": "Besig om te begin",
-    "unassigned": "Onbenoem",
+    "unassigned": "Nie toegewys nie",
     "dos": "DoS",
     "node_started": "{{chainName}} Node Begin!",
     "err_unable_identity": "Nie in staat om node identiteit te genereer nie. Probeer later weer.",
@@ -131,7 +131,7 @@
     "err_duplicate_delegate": "Hierdie afgevaardigde is reeds bygevoeg.",
     "delegates_count_one": "{{count}} afgevaardigde opgestel",
     "delegates_count_other": "{{count}} afgevaardigdes opgestel",
-    "redeem_script": "Herstel Skrip",
+    "redeem_script": "Inlos Skrip",
     "node_actions": "Node-aksies"
   },
   "setupNode": {
@@ -152,14 +152,14 @@
     "err_invalid_wallet_seed_2": "Ongeldige beursie saad, nie in staat om te dekripteer nie",
     "err_invalid_wallet_xpub_id": "Ongeldige beursie xpub van identiteit",
     "err_invalid_wallet_xpub_2_id": "Ongeldige beursie xpub van identiteit, nie in staat om te dekripteer nie.",
-    "err_s1": "Kodering S1: Iets het verkeerd gegaan tydens die dekripteer van die wagwoord.",
+    "err_s1": "Kode S1: Iets het verkeerd gegaan tydens die dekripteer van die wagwoord.",
     "ssp_bip": "{{chain}} SSP Beursie Besonderhede (BIP-48)",
-    "ssp_mnemonic": "SSP Beursie Mnemoniese Saad Frase",
+    "ssp_mnemonic": "SSP Beursie Mnemoniese Saadfrase",
     "ssp_sync_wallet_key": "SSP Sinkroniseer met SSP Sleutel",
     "chain_sync_ssp_key": "{{chain}} Sinkroniseer met SSP Sleutel",
     "chain_extended_pub": "{{chain}} Uitgebreide Publieke Sleutel",
     "chain_extended_priv": "{{chain}} Uitgebreide Privaatsleutel",
-    "ssp_mnemonic_desc": "Saad Frase is die belangrikste deel van jou beursie. Dit word gebruik om al jou uitgebreide privaat, publieke sleutels af te lei. Skryf dit neer en hou dit veilig. As jy jou Saad Frase verloor, sal jy toegang tot jou fondse verloor. Deel dit nooit met enigiemand nie, aangesien dit volledige beheer oor die SSP Beursie deel gee.",
+    "ssp_mnemonic_desc": "Die Saadfrase is die belangrikste deel van jou beursie. Dit word gebruik om al jou uitgebreide privaat- en publieke sleutels af te lei. Skryf dit neer en hou dit veilig. As jy jou Saadfrase verloor, sal jy toegang tot jou fondse verloor. MOET dit NOOIT met enigiemand deel nie, aangesien dit volledige beheer oor die SSP Beursie-deel gee.",
     "ssp_sync_wallet_key_desc": "Hierdie QR kode word gebruik om jou SSP Beursie met jou SSP Sleutel te sinkroniseer. Skandeer hierdie QR kode met jou SSP Sleutel om jou SSP Beursie met jou SSP Sleutel te sinkroniseer. Dit sinkroniseer ook outomaties die Bitcoin ketting.",
     "chain_sync_ssp_key_desc": "Hierdie QR kode word gebruik om jou {{chain}} SSP Beursie met jou SSP Sleutel te sinkroniseer. Skandeer hierdie QR kode met jou SSP Sleutel om jou {{chain}} ketting te sinkroniseer.",
     "chain_extended_pub_desc": "Uitgebreide Publieke sleutel word gebruik om al jou {{chain}} publieke sleutels af te lei waarvan adresse gebou word. Dit is 'n openbare deel, veilig om te deel, gee nie toegang tot fondse nie. Dit is wat SSP Beursie sinkroniseer met jou SSP Sleutel om adresse te genereer.",
@@ -171,17 +171,17 @@
   },
   "addressDetails": {
     "chain_bip": "{{chain}} Adres Besonderhede (BIP-48)",
-    "wallet_redeem_script": "Beursie Herstel Skrip",
+    "wallet_redeem_script": "Beursie Inlos Skrip",
     "wallet_witness_script": "Beursie Getuie Skrip",
     "wallet_priv_key": "Beursie Privaat Sleutel",
-    "wallet_redeem_script_desc": "Herstel skripkode beskryf die toestande wat nagekom moet word om fondse van jou beursie te gebruik. Jy sal gewoonlik nooit hierdie kode nodig hê nie, maar dit is goed om dit êrens op te slaan vir die geval jy dit nodig het. Dit is veilig om te deel, gee nie beheer oor jou fondse nie, maar stel publieke sleutels bloot.",
+    "wallet_redeem_script_desc": "Inlos-skripkode beskryf die toestande wat nagekom moet word om fondse van jou beursie te gebruik. Jy sal gewoonlik nooit hierdie kode nodig hê nie, maar dit is goed om dit êrens op te slaan vir die geval jy dit nodig het. Dit is veilig om te deel, gee nie beheer oor jou fondse nie, maar stel publieke sleutels bloot.",
     "wallet_witness_script_desc": "Getuie skripkode beskryf die toestande wat nagekom moet word om fondse van jou beursie te gebruik. Jy sal gewoonlik nooit hierdie kode nodig hê nie, maar dit is goed om dit êrens op te slaan vir die geval jy dit nodig het. Dit is veilig om te deel, gee nie beheer oor jou fondse nie, maar stel publieke sleutels bloot.",
     "wallet_priv_key_desc": "Privaat sleutel gee beheer oor jou spesifieke beursie adres. Dit is 'n private deel, deel dit NOOIT nie, aangesien dit toegang tot fondse gee."
   },
   "settings": {
     "err_saving_conf": "Fout tydens die stoor van konfigurasie. Probeer asseblief weer.",
     "change_pw": "Verander wagwoord",
-    "ssp_relay": "SSP Oordragbediener",
+    "ssp_relay": "SSP Relay-bediener",
     "chain_node_service": "{{chain}} Node Diens",
     "chain_api_service": "{{chain}} API Diens",
     "chain_explorer_service": "{{chain}} Verkenner Diens",
@@ -261,7 +261,7 @@
     "send": "Stuur",
     "receive": "Ontvang",
     "buy": "Koop",
-    "sell": "Verkoper",
+    "sell": "Verkoop",
     "swap": "Wissel"
   },
   "keyHandshake": {
@@ -277,14 +277,14 @@
   },
   "confirmTxKey": {
     "info_1": "Om die transaksie op jou SSP Sleutel te bevestig, maak jou SSP Sleutel op jou selfoon oop en bevestig die aksie. Jy kan tik om te herlaai of die volgende QR-kode skandeer.",
-    "info_2": "Om die transaksie op jou SSP Sleutel te bevestig, oop jou SSP Sleutel op jou selfoon en bevestig die aksie. Jy kan tik om te hernu of 'n handmatige invoer gebruik.",
+    "info_2": "Om die transaksie op jou SSP Sleutel te bevestig, maak jou SSP Sleutel op jou selfoon oop en bevestig die aksie. Jy kan tik om te hernu of 'n handmatige invoer gebruik.",
     "soft_timeout_title": "Neem dit langer as gewoonlik?",
-    "soft_timeout_description": "Make sure SSP Key is open and online. You can also scan the QR code below to load the request manually."
+    "soft_timeout_description": "Maak seker dat SSP Sleutel oop en aanlyn is. Jy kan ook die QR-alternatief hieronder wys om die versoek handmatig te laai."
   },
   "confirmPublicNoncesKey": {
     "confirm_public_nonces_key": "Bevestig Publieke Nonces op SSP Sleutel",
-    "confirm_public_nonces_key_info": "Om 'n EVM transaksie te stuur, moet ons eers openbare nonces van die SSP Sleutel kry wat gebruik word vir transaksie konstruksie.",
-    "confirm_public_nonces_key_info_2": "Om die openbare nonces op jou SSP Sleutel te bevestig, oop jou SSP Sleutel op jou selfoon en bevestig die aksie. Jy kan tik om te hernu of die volgende QR kode skandeer.",
+    "confirm_public_nonces_key_info": "Om 'n EVM-transaksie te stuur, moet ons eers publieke nonces van die SSP Sleutel kry wat gebruik word vir transaksiekonstruksie.",
+    "confirm_public_nonces_key_info_2": "Om die publieke nonces op jou SSP Sleutel te bevestig, maak SSP Sleutel op jou selfoon oop en bevestig die aksie. Jy kan tik om te hernu of die volgende QR-kode skandeer.",
     "manual_input": "Voer Publieke Nonces handmatig in",
     "public_nonces_stored": "Publieke Nonces Gestoor!",
     "invalid_public_nonces": "Ongeldige Publieke Nonces."
@@ -312,9 +312,9 @@
   },
   "key": {
     "sync_key": "Sinkroniseer Sleutel",
-    "err_sync_fail": "Sinchronisasie het gefaal. Die gegenereerde adres stem nie ooreen nie. Probeer weer handmatig en herbevestig dat dieselfde adres in beide SSP Beursie en SSP Sleutel gekonstrueer word. Beide SSP Beursie en SSP Sleutel moet unieke, verskillende saadjies wees.",
-    "warn_await_sync": "Wag op SSP Sleutel sinchronisasie of handmatige invoer.",
-    "err_sync_1": "Voer asseblief SSP Sleutel XPUB in. SSP Sleutel XPUB is anders as SSP Beursie XPUB. Verseker dat beide SSP Beursie en SSP Sleutel unieke, verskillende saadjies gebruik.",
+    "err_sync_fail": "Sinkronisasie het misluk. Die gegenereerde adres stem nie ooreen nie. Probeer weer handmatig en kontroleer weer dat dieselfde adres in beide SSP Beursie en SSP Sleutel gekonstrueer word. SSP Beursie en SSP Sleutel moet albei unieke, verskillende saadfrases gebruik.",
+    "warn_await_sync": "Wag op SSP Sleutel sinkronisasie of handmatige invoer.",
+    "err_sync_1": "Voer asseblief SSP Sleutel XPUB in. SSP Sleutel XPUB is anders as SSP Beursie XPUB. Verseker dat beide SSP Beursie en SSP Sleutel unieke, verskillende saadfrases gebruik.",
     "err_invalid_key": "Ongeldige SSP Sleutel.",
     "err_k2": "Kode K2: Iets het verkeerd gegaan tydens die dekriptering van die wagwoord.",
     "err_k1": "Kode K1: Iets het verkeerd gegaan tydens die dekriptering van die wagwoord.",
@@ -322,11 +322,11 @@
     "cancel_sync": "Kanselleer SSP Sinkronisasie",
     "back_to_sync": "Terug na SSP Sleutel Sinkronisasie",
     "sync_info_content": "SSP Beursie kan nie gebruik word sonder SSP Sleutel nie. Dit sal jou uitlog uit SSP Beursie.",
-    "dual_factor_key": "Dubbele Faktor SSP Sleutel",
+    "dual_factor_key": "Dubbele Handtekening SSP Sleutel",
     "sync_info_1": "SSP Beursie is 'n Dubbele Handtekening Beursie. Jy sal SSP Sleutel op jou mobiele toestel moet aflaai om toegang tot jou beursie te kry.",
-    "sync_info_2": "Scan the following QR code using your 2FA SSP Key mobile app to synchronise your SSP Wallet with your SSP Key.",
+    "sync_info_2": "Skandeer die volgende QR-kode met jou SSP Sleutel-toepassing om jou SSP Beursie met jou SSP Sleutel te sinkroniseer.",
     "issues_syncing": "Probleme met sinkroniseer? Handmatige Invoer",
-    "dual_factor_key_chain": "Dubbele Faktor SSP Sleutel vir {{chain}}",
+    "dual_factor_key_chain": "Dubbele Handtekening SSP Sleutel vir {{chain}}",
     "input_xpub": "Voer SSP Sleutel {{chain}} Uitgebreide Publieke Sleutel {{path}} hier in",
     "sync_key_chain": "Sinkroniseer Sleutel vir {{chain}}",
     "warn_await_sync_chain": "Wag op SSP Sleutel sinkronisasie of handmatige invoer.",
@@ -337,9 +337,9 @@
     "setup_ssp_key": "Stel SSP Sleutel Op",
     "ssp_key_download_here": "Het jy nie SSP Sleutel nie? Klik hier om dit af te laai!",
     "ssp_key_ready": "My SSP Sleutel is gereed!",
-    "ssp_key_2fa": "SSP Key is a 2FA for your SSP Wallet",
+    "ssp_key_2fa": "SSP Sleutel is die tweede handtekening vir jou SSP Beursie",
     "ssp_key_download": "Laai jou SSP Sleutel af en sinkroniseer dit met jou SSP Beursie deur die QR-kode hieronder met jou kamera of QR-kodeleser te skandeer.",
-    "ssp_key_download_2": "SSP Key has it's own SSP Key recovery seed phrase. This is a different seed phrase than your SSP Wallet.",
+    "ssp_key_download_2": "SSP Sleutel het sy eie herstel-saadfrase. Dit is 'n ander saadfrase as dié van jou SSP Beursie.",
     "tab_scan": "Skandeer met SSP Sleutel",
     "tab_manual": "Voer handmatig in",
     "chips_label_identity": "Aktiveer ook hierdie kettings met een goedkeuring op jou SSP Sleutel:",
@@ -383,7 +383,7 @@
     "received": "ontvang",
     "attached_message": "Aangehegte boodskap: {{message}}",
     "proceed_to_pay": "Gaan voort om te betaal",
-    "tx_rejected": "Transaksie Gekanselleer",
+    "tx_rejected": "Transaksie Verwerp",
     "invalid_request": "Ongeldige Versoek",
     "transaction_sent": "Transaksie Gestuur",
     "review_details": "Hersien die betaling hieronder. Jy sal steeds die transaksie bevestig voordat enigiets gestuur word."
@@ -443,7 +443,7 @@
     "title": "Ondernemingskluis-sleutelversoek",
     "description": "'n Versoek om publieke sleutels vir 'n ondernemingskluis te verskaf, is ontvang. Hersien asseblief die besonderhede hieronder.",
     "vault_name": "Kluis",
-    "org_name": "Organisation",
+    "org_name": "Organisasie",
     "chain": "Ketting",
     "ssp_identity": "SSP-identiteit",
     "approve": "Keur goed",
@@ -451,7 +451,7 @@
     "waiting_for_key": "Wag op SSP Sleutel-goedkeuring...",
     "key_rejected": "Versoek deur SSP Sleutel verwerp",
     "err_not_logged_in": "Nie aangemeld nie",
-    "err_not_synced": "SSP Wallet is not yet synchronised with SSP Key. Please complete the sync first.",
+    "err_not_synced": "SSP Beursie is nog nie met SSP Sleutel gesinkroniseer nie. Voltooi asseblief eers die sinkronisasie.",
     "err_invalid_chain": "Ongeldige ketting",
     "err_seed_unavailable": "Kon nie beursie-saad ophaal nie",
     "err_decrypt_password": "Kon nie wagwoord dekripteer nie",
@@ -460,14 +460,14 @@
     "err_decrypt_identity_key": "Kon nie identiteitsleutel dekripteer nie"
   },
   "enterpriseNonceSync": {
-    "title": "Enterprise Nonce Synchronisation",
-    "description": "SSP Enterprise is requesting to synchronise cryptographic nonces used for vault transaction signing. This will sync both your wallet and SSP Key nonces.",
+    "title": "Sinkronisasie van Enterprise-nonces",
+    "description": "SSP Enterprise versoek om die kriptografiese nonces wat vir die ondertekening van kluistransaksies gebruik word, te sinkroniseer. Dit sal die nonces van sowel jou beursie as jou SSP Sleutel sinkroniseer.",
     "info": "Dit sal nuwe ondertekeningsnonces genereer en hulle met die relay-bediener sinkroniseer. Geen fondse sal geskuif word nie.",
     "approve": "Sinkroniseer Nonces",
-    "syncing": "Synchronising nonces...",
-    "syncing_wallet": "Synchronising wallet nonces...",
+    "syncing": "Sinkroniseer nonces...",
+    "syncing_wallet": "Sinkroniseer beursie-nonces...",
     "syncing_key": "Wag dat SSP Sleutel nonces sinkroniseer...",
-    "success": "Wallet and Key nonces synchronised successfully!",
+    "success": "Beursie- en Sleutel-nonces suksesvol gesinkroniseer!",
     "wallet_not_ready": "Beursie is nie ontsluit nie. Ontsluit asseblief eers jou beursie.",
     "key_sync_failed": "SSP Sleutel se nonce-sinkronisasie het misluk. Probeer asseblief weer.",
     "key_sync_timeout": "SSP Sleutel het nie gereageer nie. Maak SSP Sleutel oop en probeer weer.",
@@ -483,7 +483,7 @@
     "err_tex_not_paid": "Die TEX-ontvanger wat deur die voorstel genoem word, word nie deur hierdie transaksie betaal nie.",
     "description": "'n Versoek om 'n kluistransaksie te onderteken, is ontvang. Hersien asseblief die transaksiebesonderhede hieronder.",
     "vault_name": "Kluis",
-    "org_name": "Organisation",
+    "org_name": "Organisasie",
     "chain": "Ketting",
     "source_address": "Bronadres",
     "ssp_identity": "SSP-identiteit",
@@ -493,10 +493,10 @@
     "sign_message": "Boodskap om te onderteken",
     "sign_dapp": "Versoek deur",
     "decoded_notice": "Die data hieronder is direk gedekodeer uit die rou transaksie wat jy onderteken. Verifieer altyd ontvangers en bedrae voordat jy goedkeur.",
-    "decode_error": "Could not fully decode transaction data. Proceed with caution.",
+    "decode_error": "Hierdie transaksie kon nie op hierdie toestel geverifieer word nie — ondertekening is geblokkeer.",
     "sol_decode_mismatch_blocked": "Die rou transaksiegrepe stem NIE ooreen met die vertoonde ontvangers en bedrae nie. Dit kan 'n aanval wees — ondertekening is geblokkeer.",
-    "sol_undecodable_warning": "This device could not independently verify the transaction bytes. Amounts shown come from the relay and are NOT verified.",
-    "sol_approve_only_notice": "This is an on-chain approval of an existing proposal. Amounts shown are from the proposal record, verified when the proposal was created.",
+    "sol_undecodable_warning": "Hierdie toestel kon nie die transaksie verifieer nie — ondertekening is geblokkeer.",
+    "sol_approve_only_notice": "Dit keur 'n bestaande voorstel op die blokketting goed. Die ontvangers en bedrae hieronder is van daardie voorstel op die blokketting gelees en deur hierdie toestel geverifieer.",
     "unknown_token": "Onbekende token",
     "base_units": "basiseenhede (ongeverifieerde token)",
     "unverified_token": "Ongeverifieerde token: dit is nie in jou beursie se tokenlys nie, dus word die bedrag in rou basiseenhede gewys. Kontroleer die tokenadres noukeurig.",
@@ -681,7 +681,7 @@
   "addressesInfo": {
     "addresses_requests": "Versoek om Adres Inligting",
     "addresses_requests_info": "'n Versoek om die lys van adresse vir {{chain}} ketting te kry, is ontvang. Hierdie versoek sal jou geselekteerde adresse deel. Wees versigtig aangesien jou adresse met die versoeker gedeel sal word.",
-    "addresses_requests_info_all": "A request to get a list of addresses for all synchronised blockchains was received. This request will share your selected addresses as well as chain information such as id, name, symbol, decimals and chainId. Excersice caution as your addresses will be shared with the requester.",
+    "addresses_requests_info_all": "'n Versoek is ontvang om 'n lys adresse vir alle gesinkroniseerde blokkettings te kry. Hierdie versoek sal jou gekose adresse deel, asook kettinginligting soos id, naam, simbool, desimale en chainId. Wees versigtig, want jou adresse sal met die versoeker gedeel word.",
     "addresses_requests_info_error": "Fout tydens die verkryging van adresinligting.",
     "no_addresses": "Ketting nie gesinkroniseer nie. Geen adresse gevind nie.",
     "select_addresses": "Kies Adresse om te Deel"
@@ -692,9 +692,9 @@
     "claim_with_fusion": "Eis met Fusion!",
     "claim_reward": "Eis Beloning",
     "claim_pa_reward": "Eis Parallelle Bates Beloning",
-    "pa_info": "Parallelle Bates (PA) is addisionele bates van Flux op verskeie blokkettings. Jy kan jou Parallelle Bates Beloning hier eis deur die Fusion bridge te gebruik. Fusion sal outomaties jou PA belonings eis, dit omskakel na Flux en dit na jou Flux beursie stuur.",
+    "pa_info": "Parallelle Bates (PA) is addisionele bates van Flux op verskeie blokkettings. Jy kan jou Parallelle Bates Beloning hier eis deur die Fusion-brug te gebruik. Fusion sal outomaties jou PA belonings eis, dit omskakel na Flux en dit na jou Flux beursie stuur.",
     "total_to_claim": "Totale PA's om te Eis: {{amount}} {{symbol}}",
-    "fees_to_pay": "Fusion Fooie om te Betal: {{amount}} {{symbol}}",
+    "fees_to_pay": "Fusion Fooie om te Betaal: {{amount}} {{symbol}}",
     "total_reward": "Totale Beloning om te Ontvang: {{amount}} {{symbol}}",
     "fusion_maintenance": "Fusion ondergaan instandhouding. Probeer later weer.",
     "signature_error": "Fout tydens die ondertekening van Fusion versoek. Probeer later weer.",
@@ -751,17 +751,17 @@
     "search_asset": "Soek Bate",
     "you_send": "Jy Stuur",
     "you_get": "Jy Kry",
-    "chain_sync_required": "Ketting-sinchronisasie benodig eerstens",
+    "chain_sync_required": "Ketting-sinkronisasie eers benodig",
     "select_receiving_wallet": "Kies Ontvangende Beursie",
     "select_sending_wallet": "Kies Stuur Beursie",
     "select_buy_asset": "Kies Bate om te Koop",
-    "select_sell_asset": "Kies Bate om te Verkoper",
+    "select_sell_asset": "Kies Bate om te Verkoop",
     "estimated_amount_title": "Geskatte Bedrag",
-    "estimated_amount": "Vanweë die volatielheid van die kriptomark, mag jy meer of minder munte ontvang as aanvanklik verwag.",
+    "estimated_amount": "Weens die wisselvallige aard van die kriptomark, kan jy meer of minder munte ontvang as wat aanvanklik verwag is.",
     "floating_rate_title": "Vlottende Tarief",
     "fixed_rate_title": "Vaste Tarief",
-    "floating_rate_fluctuates": "Die werklike marktarief waarteen 'n handelsaankoop uitgevoer word, mag verskil van die tarief wat gewys is toe jou handelsbestelling ingedien is. Dit beteken dat die finale waarde van jou handel dalk anders kan wees as wat aanvanklik aangedui is.",
-    "fixed_rate_stable": "Die werklike marktarief waarteen 'n handelsaankoop uitgevoer word, sal dieselfde wees as die tarief wat gewys is toe jou handelsbestelling ingedien is. Dit beteken dat die finale waarde van jou handel dieselfde sal wees as wat aanvanklik aangedui is.",
+    "floating_rate_fluctuates": "Die werklike marktarief waarteen 'n handelstransaksie uitgevoer word, mag verskil van die tarief wat gewys is toe jou handelsbestelling ingedien is. Dit beteken dat die finale waarde van jou handel dalk anders kan wees as wat aanvanklik aangedui is.",
+    "fixed_rate_stable": "Die werklike marktarief waarteen 'n handelstransaksie uitgevoer word, sal dieselfde wees as die tarief wat gewys is toe jou handelsbestelling ingedien is. Dit beteken dat die finale waarde van jou handel dieselfde sal wees as wat aanvanklik aangedui is.",
     "proceeding_agree_tos": "Deur voort te gaan, stem jy in met die Terme van Diens",
     "rate_changed": "Tarief het verander, hersien asseblief jou bedrag.",
     "error_creating_swap": "Fout by die skep van wissel. Tarief mag verander het, hersien asseblief jou bedrag en probeer weer.",
@@ -776,7 +776,7 @@
     "finished": "Klaar",
     "failed": "Gefaal",
     "refunded": "Terugbetaal",
-    "hold": "Hou",
+    "hold": "Opgeskort",
     "expired": "Verval",
     "unknown": "Onbekend",
     "provider": "Verskaffer",
@@ -1052,23 +1052,23 @@
     "steps": {
       "welcome_overview": {
         "title": "Welkom by SSP Beursie!",
-        "content": "You've successfully synced SSP Wallet with SSP Key and connected to the Bitcoin blockchain! Your wallet is now ready to use. Here you can see your wallet address and balance. Always verify that the wallet address displayed here matches the address shown on your SSP Key device."
+        "content": "Jy het SSP Beursie suksesvol met SSP Sleutel gesinkroniseer en aan die Bitcoin-blokketting gekoppel! Dit is Tuis — die adres en saldo van jou aktiewe beursie. Maak altyd seker dat die adres wat hier gewys word, ooreenstem met die adres op jou SSP Sleutel-toestel."
       },
       "backup_health": {
         "title": "Rugsteungesondheid",
         "content": "Wanneer iets nog beveilig moet word — jou saadfrase nog nie geverifieer nie of jou SSP Sleutel nog nie gekoppel nie — verskyn 'n amberkleurige rugsteungesondheid-kaart reg hier onder jou saldo, wat presies wys wat op die spel is. Sodra alles beveilig is, verdwyn dit."
       },
       "multi_chain_intro": {
-        "title": "Multiple Blockchain Support",
-        "content": "SSP Wallet supports multiple blockchains! This dropdown shows your current wallet and chain. Click on it to access chain switching options."
+        "title": "Jou beursie- en kettingknoppie",
+        "content": "Hierdie knoppie wys die aktiewe beursie en ketting — die gekleurde kolletjie en identikoon maak jou beursie in een oogopslag herkenbaar. Tik daarop om die wisselaar vir beursies en netwerke oop te maak."
       },
       "find_switch_chain": {
-        "title": "Switch Chain Button",
-        "content": "Perfect! Now click on \"Switch Chain\" to open the blockchain selection where you can choose different networks."
+        "title": "Netwerke",
+        "content": "Dit is die wisselaar. Jou beursies word bo gelys; die Netwerke-afdeling hieronder laat jou na 'n ander blokketting spring. Klik op die Netwerke-opskrif om voort te gaan."
       },
       "select_ethereum": {
         "title": "Kies Ethereum",
-        "content": "Great! The chain selection modal is open. Now click on Ethereum to switch to the Ethereum blockchain. This will trigger synchronization with the Ethereum network."
+        "content": "Klik nou op Ethereum om na die Ethereum-blokketting oor te skakel. Dit sal sinkronisasie met die Ethereum-netwerk begin."
       },
       "ethereum_sync_waiting": {
         "title": "Sinkroniseer met SSP Sleutel",
@@ -1085,11 +1085,11 @@
       },
       "receive_intro": {
         "title": "Ontvang Fondse",
-        "content": "Click Receive to get your Ethereum address. This address can receive ETH and any ERC-20 tokens. You can copy the address or use the QR code."
+        "content": "Ontvang wys jou adres vir die aktiewe ketting — kopieer dit of deel die QR-kode. Op Ethereum aanvaar dit ETH en enige ERC-20-tokens."
       },
       "send_intro": {
         "title": "Stuur Fondse",
-        "content": "The Send button opens the transaction interface where you can send cryptocurrency to other addresses. It includes fields for recipient, amount, and fees."
+        "content": "Stuur open 'n begeleide proses in drie stappe: voer die ontvanger en bedrag in, gaan die fooi en besonderhede na, en bevestig dan op jou SSP Sleutel. Elke transaksie vereis albei toestelle — dit is die dubbelhandtekening-sekuriteit."
       },
       "swap_feature": {
         "title": "Wisselfunksie",
@@ -1124,12 +1124,12 @@
         "content": "Portefeulje wys jou totale waarde oor alle kettings, beursies en tokens op een plek — met die toewysing in 'n oogopslag. Kettings wat jy nog nie geaktiveer het nie, kan direk vanuit die lys geaktiveer word."
       },
       "extended_menu_intro": {
-        "title": "Advanced Menu Features",
-        "content": "This menu provides access to advanced features: WalletConnect for connecting to dApps, Address Details, SSP Wallet Details, Settings and more. The lock icon on the right securely logs you out."
+        "title": "Die Kieslys-oortjie",
+        "content": "Kieslys is die volledige gereedskapkis: instellings (taal, geldeenheid, tema), WalletConnect vir dApps, Adres- en SSP Beursie-besonderhede, boodskapondertekening, netwerkkonfigurasie en hierdie tutoriaal. Die slot-ikoon regs bo meld jou veilig af."
       },
       "address_management": {
         "title": "Beursiebestuur",
-        "content": "This dropdown manages multiple addresses per blockchain. You can create new addresses, switch between existing ones, or remove the last created address. Each address is independent with its own balance and transaction history."
+        "content": "Die beursieknoppie bo-aan open die wisselaar, waar jy veelvuldige beursies per blokketting bestuur: skep nuwes, gee hulle 'n naam en kleur, wissel tussen hulle, of verwyder die laaste een wat geskep is. Elke beursie is onafhanklik, met sy eie saldo en geskiedenis."
       },
       "tutorial_complete": {
         "title": "Tutoriaal Voltooi!",
