@@ -1,19 +1,19 @@
 {
-  "welcome_to": "SSP Walletへようこそ",
-  "description": "分散型世界のための二重署名ウォレット.",
+  "welcome_to": "SSPウォレットへようこそ",
+  "description": "分散型世界のための二重署名ウォレット。",
   "get_started": "始めましょう!",
   "restore_with_seed": "シードで復元",
-  "watch_guide": "New to SSP? Watch guide",
+  "watch_guide": "SSPは初めてですか？ガイドを見る",
   "help": {
-    "tooltip": "Help & Support",
-    "guide_desc": "Video tutorials and guides",
-    "website": "Visit Website",
-    "website_desc": "Learn more about SSP Wallet",
-    "support": "Get Support",
-    "support_desc": "Contact our support team",
-    "privacy": "Privacy Policy",
-    "privacy_desc": "How we protect your data",
-    "terms": "Terms of Service",
-    "terms_desc": "Terms and conditions"
+    "tooltip": "ヘルプとサポート",
+    "guide_desc": "動画チュートリアルとガイド",
+    "website": "ウェブサイトにアクセス",
+    "website_desc": "SSPウォレットについて詳しく見る",
+    "support": "サポートを受ける",
+    "support_desc": "サポートチームに問い合わせる",
+    "privacy": "プライバシーポリシー",
+    "privacy_desc": "データの保護方法",
+    "terms": "利用規約",
+    "terms_desc": "利用条件"
   }
 }
