@@ -76,7 +76,7 @@
     "amount": "Suma",
     "status": "Stav",
     "identitypk": "Identifikačný kľúč uzla",
-    "sspid": "SSP Wallet ID (FluxID)",
+    "sspid": "ID SSP Wallet (FluxID)",
     "start_node": "Spustiť uzol {{chainName}}",
     "start_node_info": "Táto akcia odošle štartovaciu transakciu na blockchain s cieľom spustiť váš uzol {{chainName}}.",
     "start_node_info_2": "Uistite sa, že váš uzol {{chainName}} je spustený a prešiel výkonnostným testom pred jeho spustením, aby ste predišli stavu DoS.",
@@ -181,7 +181,7 @@
   "settings": {
     "err_saving_conf": "Chyba pri ukladaní konfigurácie. Skúste to znova.",
     "change_pw": "Zmeniť heslo",
-    "ssp_relay": "SSP Relay Server",
+    "ssp_relay": "Server SSP Relay",
     "chain_node_service": "Služba uzla {{chain}}",
     "chain_api_service": "{{chain}} API služba",
     "chain_explorer_service": "Služba prieskumníka {{chain}}",
