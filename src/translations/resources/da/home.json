@@ -21,21 +21,21 @@
   },
   "txSent": {
     "show_in_explorer": "Vis i Explorer",
-    "tx_sent": "Transaktion Sendt!"
+    "tx_sent": "Transaktion sendt!"
   },
   "txRejected": {
-    "tx_rejected": "Transaktion Afvist!",
+    "tx_rejected": "Transaktion afvist!",
     "tx_rejected_info": "Transaktion afvist af SSP-nøgle.",
-    "tx_rejected_info_2": "Din transaktion vil ikke blive inkluderet i block chainen. Dine penge er fuldt tilgængelige og kan sendes."
+    "tx_rejected_info_2": "Din transaktion vil ikke blive inkluderet i blockchainen. Dine midler er fuldt tilgængelige og kan sendes."
   },
   "publicNoncesRejected": {
-    "public_nonces_rejected": "Offentlige Noncer Afvist!",
-    "public_nonces_rejected_info": "Offentlige Nonces afvist af SSP-nøgle.",
-    "public_nonces_rejected_info_2": "SSP-nøgle afvist for at sende offentlige nonces. Uden offentlige nonces kan SSP-Wallet ikke konstruere transaktioner på EVM-kæder."
+    "public_nonces_rejected": "Offentlige nonces afvist!",
+    "public_nonces_rejected_info": "Offentlige nonces afvist af SSP-nøgle.",
+    "public_nonces_rejected_info_2": "SSP-nøgle afviste at sende offentlige nonces. Uden offentlige nonces kan SSP Wallet ikke konstruere transaktioner på EVM-kæder."
   },
   "publicNoncesReceived": {
-    "public_nonces_received": "Offentlige Nonces Modtaget!",
-    "public_nonces_received_info": "Offentlige Nonces blev modtaget og lagret med succes. Offentlige Nonces bruges til at konstruere transaktioner på EVM kæder."
+    "public_nonces_received": "Offentlige nonces modtaget!",
+    "public_nonces_received_info": "Offentlige nonces blev modtaget og gemt. Offentlige nonces bruges til at konstruere transaktioner på EVM-kæder."
   },
   "transactionsTable": {
     "no_tx_history": "Ingen transaktionshistorik fundet",
@@ -62,7 +62,7 @@
     "replace_by_fee": "Erstat via gebyr",
     "replace_by_fee_info": "Forøger gebyret, erstatter eller annullerer transaktionen.",
     "replace_by_fee_desc": "Erstat via gebyr (RBF) giver dig mulighed for at erstatte en ubekræftet transaktion med en anden transaktion, der tilbyder et højere gebyr. Hvis din transaktion forbliver ubekræftet i en længere periode, kan du overveje at udnytte RBF-funktionen til at øge transaktionsgebyret. Derudover er det muligt at ændre modtager, beløb eller betalingsnoter. Ved at sende pengene til en af dine adresser, kan du også annullere transaktionen.",
-    "replace_by_fee_desc_b": "RBF kræver under alle omstændigheder et større transaktionsgebyr. Udskiftning er ikke garanteret, og block producenter og miners kan stadig favorisere den tidligere transaktion. Kun ubekræftede transaktioner kan erstattes.",
+    "replace_by_fee_desc_b": "RBF kræver under alle omstændigheder et højere transaktionsgebyr. Udskiftning er ikke garanteret, og blokproducenter og minere kan stadig favorisere den tidligere transaktion. Kun ubekræftede transaktioner kan erstattes.",
     "err_export": "Fejl under eksport af transaktioner. Prøv venligst igen.",
     "transactions_being_exported": "Transaktioner eksporteres...",
     "transactions_exported": "Transaktioner eksporteret!"
@@ -71,14 +71,14 @@
     "no_nodes": "Adresse har ingen noder",
     "what_is_node": "Hvad er en {{chainName}} node?",
     "name": "Navn",
-    "ip": "IP adresse",
+    "ip": "IP-adresse",
     "tier": "Niveau",
     "amount": "Beløb",
     "status": "Status",
-    "identitypk": "Node Identitetsnøgle",
+    "identitypk": "Nodeidentitetsnøgle",
     "sspid": "SSP Wallet ID (FluxID)",
     "start_node": "Start {{chainName}} node",
-    "start_node_info": "Denne handling vil sende en start Transaktion til blockchainen, der forsøger at starte din {{chainName}} node.",
+    "start_node_info": "Denne handling sender en starttransaktion til blockchainen for at forsøge at starte din {{chainName}} node.",
     "start_node_info_2": "Sørg for, at din {{chainName}} node kører og klarer benchmark, før du starter din node for at undgå DoS-status.",
     "delete_node": "Slet {{chainName}} node",
     "delete_node_info": "Denne handling vil frigive din {{chainName}} nodes låste depositum.",
@@ -93,11 +93,11 @@
     "starting": "Starter",
     "unassigned": "Ikke tildelt",
     "dos": "DoS",
-    "node_started": "{{chainName}} node Startet!",
-    "err_unable_identity": "Kan ikke generere node identitet. Prøv igen senere.",
+    "node_started": "{{chainName}} node startet!",
+    "err_unable_identity": "Kan ikke generere nodeidentitet. Prøv igen senere.",
     "err_delete": "Fejl under sletning af {{chainName}} node. Prøv igen.",
-    "node_deleted": "{{chainName}} node Slettet!",
-    "add_to_flux_storage": "Føj til Flux lagerplads",
+    "node_deleted": "{{chainName}} node slettet!",
+    "add_to_flux_storage": "Føj til Flux Storage",
     "add_to_flux_storage_info": "Denne handling vil uploade din konfigurerede Flux Node til Flux Storage. Dette bruges til at forenkle opsætningen af FluxOS. Du vil blive præsenteret for en lageridentifikator, der skal bruges til din FluxOS-opsætning.",
     "node_uploaded_storage": "{{chainName}} node uploadet til Flux Storage!",
     "err_upload_storage": "Fejl under upload af {{chainName}}-node til Flux Storage. Prøv venligst igen.",
@@ -181,18 +181,18 @@
   "settings": {
     "err_saving_conf": "Fejl under lagring af konfiguration. Prøv venligst igen.",
     "change_pw": "Skift adgangskode",
-    "ssp_relay": "SSP Relæ Server",
-    "chain_node_service": "{{chain}} node tjeneste",
+    "ssp_relay": "SSP-relæserver",
+    "chain_node_service": "{{chain}} nodetjeneste",
     "chain_api_service": "{{chain}} API-tjeneste",
-    "chain_explorer_service": "{{chain}} Explorer tjeneste",
+    "chain_explorer_service": "{{chain}} Explorer-tjeneste",
     "language": "Sprog",
-    "fiat_currency": "Fiat Valuta",
+    "fiat_currency": "Fiatvaluta",
     "theme": "Tema",
     "theme_system": "System",
     "theme_light": "Lyst",
     "theme_dark": "Mørkt",
     "show_testnets": "Vis testnetværk",
-    "use_system_language": "Brug Systemsprog",
+    "use_system_language": "Brug systemsprog",
     "public_nonces_sync": "Offentlige nonces",
     "sync_public_nonces": "Synkroniser offentlige nonces",
     "err_relay_auth": "Kunne ikke godkende med SSP-relæet, så intet blev sendt. Lås din wallet op, og sørg for, at den er synkroniseret med SSP-nøgle, og prøv derefter igen.",
@@ -250,8 +250,8 @@
   "receive": {
     "receive_chain_wallet": "Modtag til {{chain}} {{wallet}}",
     "receive_wallet": "Modtag til {{wallet}}",
-    "wallet_address": "Wallet adresse",
-    "wallet_address_desc": "Dette er din wallet adresse. Du kan dele denne adresse med alle for at modtage midler.",
+    "wallet_address": "Wallet-adresse",
+    "wallet_address_desc": "Dette er din wallet-adresse. Du kan dele denne adresse med alle for at modtage midler.",
     "warning_chain_only": "Denne adresse er kun til blockchainen {{chain_name}} ({{chain_symbol}}). Indbetal kun aktiver på kæden {{chain_name}} ({{chain_symbol}}) til denne adresse. Indbetaling fra en anden kæde vil medføre tab af midler!",
     "address_info_block": "Brug kun denne adresse til netværket {{chain_name}} ({{chain_symbol}}). Hver blockchain har sin egen unikke adresse af sikkerhedshensyn. Brug bridge-tjenester til overførsler mellem netværk.",
     "chain_specific_address": "Denne adresse fungerer på netværket {{chain_name}}",
@@ -279,12 +279,12 @@
     "info_1": "For at bekræfte transaktionen på din SSP-nøgle skal du åbne SSP-nøgle på din mobiltelefon og bekræfte handlingen. Du kan trykke for at opdatere eller scanne følgende QR-kode.",
     "info_2": "For at bekræfte transaktionen på din SSP-nøgle skal du åbne SSP-nøgle på din mobiltelefon og bekræfte handlingen. Du kan trykke for at opdatere eller bruge manuelt input.",
     "soft_timeout_title": "Tager det længere tid end normalt?",
-    "soft_timeout_description": "Make sure SSP Key is open and online. You can also scan the QR code below to load the request manually."
+    "soft_timeout_description": "Sørg for, at SSP-nøgle er åben og online. Du kan også vise QR-reservekoden nedenfor for at indlæse anmodningen manuelt."
   },
   "confirmPublicNoncesKey": {
     "confirm_public_nonces_key": "Bekræft offentlige nonces på SSP-nøgle",
     "confirm_public_nonces_key_info": "For at sende en EVM-transaktion skal vi først hente offentlige nonces fra SSP-nøgle, som bruges til at opbygge transaktionen.",
-    "confirm_public_nonces_key_info_2": "To confirm the public nonces on your SSP Key, open your SSP Key on our mobile phone and confirm the action. You can tap to refresh or scan the following QR code.",
+    "confirm_public_nonces_key_info_2": "For at bekræfte de offentlige nonces på din SSP-nøgle skal du åbne SSP-nøgle på din mobiltelefon og bekræfte handlingen. Du kan trykke for at opdatere eller scanne følgende QR-kode.",
     "manual_input": "Indtast offentlige nonces manuelt i stedet",
     "public_nonces_stored": "Offentlige nonces gemt!",
     "invalid_public_nonces": "Ugyldige offentlige nonces."
@@ -292,13 +292,13 @@
   "navbar": {
     "refresh": "Opdater",
     "chain_wallet": "{{chain}} {{wallet}}",
-    "addr_details": "Address Details",
+    "addr_details": "Adressedetaljer",
     "generate_new_wallet": "Generer ny wallet",
     "remove_last_wallet": "Fjern seneste wallet",
     "remove": "Fjern",
     "remove_last_wallet_desc": "Denne handling fjerner din senest genererede wallet. Du kan generere den samme nye wallet igen når som helst.",
     "max_wallets": "42. Svaret på det ultimative spørgsmål om livet, universet og alting. Du har nået det maksimale antal wallets.",
-    "ssp_message_sign": "Message Signing",
+    "ssp_message_sign": "Beskedsignering",
     "swap_history": "Byttehistorik",
     "lock": "Lås"
   },
@@ -312,8 +312,8 @@
   },
   "key": {
     "sync_key": "Synkroniser nøgle",
-    "err_sync_fail": "Synchronisation failed. Generated address does not match. Try again manually and recheck that the same address is constructed in both SSP Wallet and SSP Key. SSP Wallet and SSP Key must both be using unique, different seed phrases.",
-    "warn_await_sync": "Awaiting SSP Key synchronisation or manual input.",
+    "err_sync_fail": "Synkroniseringen mislykkedes. Den genererede adresse stemmer ikke overens. Prøv igen manuelt, og kontrollér, at den samme adresse dannes i både SSP Wallet og SSP-nøgle. SSP Wallet og SSP-nøgle skal begge bruge unikke, forskellige seed-fraser.",
+    "warn_await_sync": "Afventer synkronisering af SSP-nøgle eller manuel indtastning.",
     "err_sync_1": "Indtast XPUB for SSP-nøgle. XPUB for SSP-nøgle er forskellig fra XPUB for SSP Wallet. Sørg for, at SSP Wallet og SSP-nøgle bruger unikke, forskellige seed-fraser.",
     "err_invalid_key": "Ugyldig SSP-nøgle.",
     "err_k2": "Kode K2: Noget gik galt ved dekryptering af adgangskode.",
@@ -322,14 +322,14 @@
     "cancel_sync": "Annuller SSP-synkronisering",
     "back_to_sync": "Tilbage til synkronisering af SSP-nøgle",
     "sync_info_content": "SSP Wallet kan ikke bruges uden SSP-nøgle. Dette logger dig ud af SSP Wallet.",
-    "dual_factor_key": "Dual Factor SSP Key",
+    "dual_factor_key": "SSP-nøgle med dobbelt signatur",
     "sync_info_1": "SSP Wallet er en wallet med dobbelt signatur. Du skal downloade SSP-nøgle på din mobilenhed for at få adgang til din wallet.",
-    "sync_info_2": "Scan the following QR code using your 2FA SSP Key mobile app to synchronise your SSP Wallet with your SSP Key.",
+    "sync_info_2": "Scan følgende QR-kode med din SSP-nøgle-mobilapp for at synkronisere din SSP Wallet med din SSP-nøgle.",
     "issues_syncing": "Problemer med synkronisering? Manuelt input",
-    "dual_factor_key_chain": "Dual Factor SSP Key for {{chain}}",
+    "dual_factor_key_chain": "SSP-nøgle med dobbelt signatur for {{chain}}",
     "input_xpub": "Indtast den udvidede offentlige {{chain}}-nøgle {{path}} for SSP-nøgle her",
     "sync_key_chain": "Synkroniser nøgle til {{chain}}",
-    "warn_await_sync_chain": "Awaiting SSP Key synchronisation or manual input.",
+    "warn_await_sync_chain": "Afventer synkronisering af SSP-nøgle eller manuel indtastning.",
     "err_sync_1_chain": "Indtast XPUB for SSP-nøgle til kæden {{chain}}. XPUB for SSP-nøgle er forskellig fra XPUB for SSP Wallet.",
     "cancel_sync_q_chain": "Annuller synkronisering af SSP-nøgle til {{chain}}?",
     "sync_info_content_chain": "SSP Wallet til kæden {{chain}} kan ikke bruges uden SSP-nøgle. Dette skifter tilbage til Bitcoin-kæden",
@@ -337,9 +337,9 @@
     "setup_ssp_key": "Opsæt SSP-nøgle",
     "ssp_key_download_here": "Har du ikke SSP-nøgle? Klik her for at downloade!",
     "ssp_key_ready": "Min SSP-nøgle er klar!",
-    "ssp_key_2fa": "SSP Key is a 2FA for your SSP Wallet",
+    "ssp_key_2fa": "SSP-nøgle er den anden signatur til din SSP Wallet",
     "ssp_key_download": "Download og synkroniser din SSP-nøgle med din SSP Wallet ved at scanne QR-koden nedenfor med dit kamera eller en QR-kodelæser.",
-    "ssp_key_download_2": "SSP Key has it's own SSP Key recovery seed phrase. This is a different seed phrase than your SSP Wallet.",
+    "ssp_key_download_2": "SSP-nøgle har sin egen seed-frase til gendannelse. Det er en anden seed-frase end den til din SSP Wallet.",
     "tab_scan": "Scan med SSP-nøgle",
     "tab_manual": "Indtast manuelt",
     "chips_label_identity": "Aktivér også disse kæder med én godkendelse på din SSP-nøgle:",
@@ -451,7 +451,7 @@
     "waiting_for_key": "Venter på godkendelse fra SSP-nøgle...",
     "key_rejected": "Anmodning afvist af SSP-nøgle",
     "err_not_logged_in": "Ikke logget ind",
-    "err_not_synced": "SSP Wallet is not yet synchronised with SSP Key. Please complete the sync first.",
+    "err_not_synced": "SSP Wallet er endnu ikke synkroniseret med SSP-nøgle. Gennemfør synkroniseringen først.",
     "err_invalid_chain": "Ugyldig kæde",
     "err_seed_unavailable": "Kunne ikke hente wallet seed",
     "err_decrypt_password": "Kunne ikke dekryptere adgangskode",
@@ -460,14 +460,14 @@
     "err_decrypt_identity_key": "Kunne ikke dekryptere identitetsnøgle"
   },
   "enterpriseNonceSync": {
-    "title": "Enterprise Nonce Synchronisation",
-    "description": "SSP Enterprise is requesting to synchronise cryptographic nonces used for vault transaction signing. This will sync both your wallet and SSP Key nonces.",
+    "title": "Synkronisering af Enterprise-nonces",
+    "description": "SSP Enterprise anmoder om at synkronisere de kryptografiske nonces, der bruges til at signere bokstransaktioner. Dette synkroniserer nonces for både din wallet og din SSP-nøgle.",
     "info": "Dette genererer nye signeringsnonces og synkroniserer dem med relæserveren. Ingen midler flyttes.",
     "approve": "Synkroniser nonces",
-    "syncing": "Synchronising nonces...",
-    "syncing_wallet": "Synchronising wallet nonces...",
+    "syncing": "Synkroniserer nonces...",
+    "syncing_wallet": "Synkroniserer wallet-nonces...",
     "syncing_key": "Venter på, at SSP-nøgle synkroniserer nonces...",
-    "success": "Wallet and Key nonces synchronised successfully!",
+    "success": "Nonces for wallet og nøgle er synkroniseret!",
     "wallet_not_ready": "Din wallet er ikke låst op. Lås først din wallet op.",
     "key_sync_failed": "Nonce-synkronisering for SSP-nøgle mislykkedes. Prøv venligst igen.",
     "key_sync_timeout": "SSP-nøgle svarede ikke. Åbn SSP-nøgle, og prøv igen.",
@@ -493,10 +493,10 @@
     "sign_message": "Besked, der skal signeres",
     "sign_dapp": "Anmodet af",
     "decoded_notice": "Dataene nedenfor er afkodet direkte fra den rå transaktion, du signerer. Kontrollér altid modtagere og beløb, før du godkender.",
-    "decode_error": "Could not fully decode transaction data. Proceed with caution.",
+    "decode_error": "Denne transaktion kunne ikke verificeres på denne enhed — signering er blokeret.",
     "sol_decode_mismatch_blocked": "Transaktionens rå bytes stemmer IKKE overens med de viste modtagere og beløb. Dette kan være et angreb — signering er blokeret.",
-    "sol_undecodable_warning": "This device could not independently verify the transaction bytes. Amounts shown come from the relay and are NOT verified.",
-    "sol_approve_only_notice": "This is an on-chain approval of an existing proposal. Amounts shown are from the proposal record, verified when the proposal was created.",
+    "sol_undecodable_warning": "Denne enhed kunne ikke verificere transaktionen — signering er blokeret.",
+    "sol_approve_only_notice": "Dette godkender et eksisterende on-chain-forslag. Modtagerne og beløbene nedenfor er læst fra forslaget on-chain og verificeret af denne enhed.",
     "unknown_token": "Ukendt token",
     "base_units": "basisenheder (ubekræftet token)",
     "unverified_token": "Ubekræftet token: det er ikke på din wallets tokenliste, så beløbet vises i rå basisenheder. Kontrollér tokenadressen omhyggeligt.",
@@ -667,7 +667,7 @@
   "chainsInfo": {
     "chain_requests": "Anmodning om kædeoplysninger",
     "chain_requests_info": "Der er modtaget en anmodning om oplysninger om alle kæder, der er integreret i SSP. Følgende data for hver kæde deles: id, navn, symbol, decimaler og chainId. Ingen personlige data deles.",
-    "chain_requests_info_user": "A request to get information about chains that your SSP Wallet has synchronised was received. Following data of each chain will be shared: id, name, symbol, decimals and chainId. While no personal data is shared, this request can be used to get information of what chains you are using.",
+    "chain_requests_info_user": "Der er modtaget en anmodning om oplysninger om de chains, som din SSP Wallet har synkroniseret. Følgende data for hver chain deles: id, name, symbol, decimals og chainId. Selvom der ikke deles personlige data, kan anmodningen bruges til at finde ud af, hvilke chains du bruger.",
     "chain_requests_info_error": "Fejl ved hentning af kædeoplysninger."
   },
   "tokensInfo": {
@@ -680,10 +680,10 @@
   },
   "addressesInfo": {
     "addresses_requests": "Anmodning om adresseoplysninger",
-    "addresses_requests_info": "A request to get the list of addresses for {{chain}} chain was received. This request will share your selected addresses. Excersice caution as your addresses will be shared with the requester.",
-    "addresses_requests_info_all": "A request to get a list of addresses for all synchronised blockchains was received. This request will share your selected addresses as well as chain information such as id, name, symbol, decimals and chainId. Excersice caution as your addresses will be shared with the requester.",
+    "addresses_requests_info": "Der er modtaget en anmodning om listen over adresser for {{chain}}-chainen. Anmodningen deler dine valgte adresser. Vær forsigtig, da dine adresser bliver delt med afsenderen af anmodningen.",
+    "addresses_requests_info_all": "Der er modtaget en anmodning om en liste over adresser for alle synkroniserede blockchains. Anmodningen deler dine valgte adresser samt chain-oplysninger som id, name, symbol, decimals og chainId. Vær forsigtig, da dine adresser bliver delt med afsenderen af anmodningen.",
     "addresses_requests_info_error": "Fejl ved hentning af adresseoplysninger.",
-    "no_addresses": "Chain not synchronised. No addresses found.",
+    "no_addresses": "Chainen er ikke synkroniseret. Ingen adresser fundet.",
     "select_addresses": "Vælg adresser, der skal deles"
   },
   "fusion": {
@@ -751,7 +751,7 @@
     "search_asset": "Søg efter aktiv",
     "you_send": "Du sender",
     "you_get": "Du får",
-    "chain_sync_required": "Chain synchronisation required first",
+    "chain_sync_required": "Chainen skal synkroniseres først",
     "select_receiving_wallet": "Vælg modtagende wallet",
     "select_sending_wallet": "Vælg afsendende wallet",
     "select_buy_asset": "Vælg aktiv, der skal købes",
@@ -776,7 +776,7 @@
     "finished": "Færdig",
     "failed": "Mislykkedes",
     "refunded": "Refunderet",
-    "hold": "Hold",
+    "hold": "På hold",
     "expired": "Udløbet",
     "unknown": "Ukendt",
     "provider": "Udbyder",
@@ -1052,23 +1052,23 @@
     "steps": {
       "welcome_overview": {
         "title": "Velkommen til SSP Wallet!",
-        "content": "You've successfully synced SSP Wallet with SSP Key and connected to the Bitcoin blockchain! Your wallet is now ready to use. Here you can see your wallet address and balance. Always verify that the wallet address displayed here matches the address shown on your SSP Key device."
+        "content": "Du har synkroniseret SSP Wallet med SSP-nøgle og er forbundet til Bitcoin-blockchainen! Dette er Hjem — adressen og saldoen for din aktive wallet. Kontrollér altid, at adressen, der vises her, svarer til adressen på din SSP-nøgle-enhed."
       },
       "backup_health": {
         "title": "Sikkerhedskopiens tilstand",
         "content": "Når noget stadig skal sikres — din seed-frase er endnu ikke bekræftet, eller din SSP-nøgle er endnu ikke parret — vises et ravgult kort om sikkerhedskopiens tilstand lige her under din saldo, som viser præcis, hvad der står på spil. Når alt er sikret, forsvinder det."
       },
       "multi_chain_intro": {
-        "title": "Multiple Blockchain Support",
-        "content": "SSP Wallet supports multiple blockchains! This dropdown shows your current wallet and chain. Click on it to access chain switching options."
+        "title": "Din wallet- og chain-pille",
+        "content": "Denne pille viser den aktive wallet og chain — farveprikken og identiconet gør din wallet let at genkende med det samme. Tryk på den for at åbne skifteren til wallets og netværk."
       },
       "find_switch_chain": {
-        "title": "Switch Chain Button",
-        "content": "Perfect! Now click on \"Switch Chain\" to open the blockchain selection where you can choose different networks."
+        "title": "Netværk",
+        "content": "Dette er skifteren. Dine wallets står øverst; i sektionen Netværk nedenfor kan du skifte til en anden blockchain. Klik på overskriften Netværk for at fortsætte."
       },
       "select_ethereum": {
         "title": "Vælg Ethereum",
-        "content": "Great! The chain selection modal is open. Now click on Ethereum to switch to the Ethereum blockchain. This will trigger synchronization with the Ethereum network."
+        "content": "Klik nu på Ethereum for at skifte til Ethereum-blockchainen. Det starter synkroniseringen med Ethereum-netværket."
       },
       "ethereum_sync_waiting": {
         "title": "Synkroniser med SSP-nøgle",
@@ -1085,11 +1085,11 @@
       },
       "receive_intro": {
         "title": "Modtag midler",
-        "content": "Click Receive to get your Ethereum address. This address can receive ETH and any ERC-20 tokens. You can copy the address or use the QR code."
+        "content": "Modtag viser din adresse for den aktive chain — kopiér den, eller del QR-koden. På Ethereum modtager den ETH og alle ERC-20-tokens."
       },
       "send_intro": {
         "title": "Send midler",
-        "content": "The Send button opens the transaction interface where you can send cryptocurrency to other addresses. It includes fields for recipient, amount, and fees."
+        "content": "Send åbner et guidet forløb i tre trin: angiv modtager og beløb, gennemgå gebyr og detaljer, og bekræft derefter på din SSP-nøgle. Hver transaktion kræver begge enheder — det er sikkerheden ved dobbelt signatur."
       },
       "swap_feature": {
         "title": "Byttefunktion",
@@ -1124,12 +1124,12 @@
         "content": "Portefølje viser din samlede værdi på tværs af alle kæder, wallets og tokens ét sted — med fordelingen ved første øjekast. Kæder, du endnu ikke har aktiveret, kan aktiveres direkte fra listen."
       },
       "extended_menu_intro": {
-        "title": "Advanced Menu Features",
-        "content": "This menu provides access to advanced features: WalletConnect for connecting to dApps, Address Details, SSP Wallet Details, Settings and more. The lock icon on the right securely logs you out."
+        "title": "Fanen Menu",
+        "content": "Menu er den komplette værktøjskasse: indstillinger (sprog, valuta, tema), WalletConnect til dApps, detaljer om adresse og SSP Wallet, beskedsignering, netværkskonfiguration og denne vejledning. Låseikonet øverst til højre logger dig sikkert ud."
       },
       "address_management": {
         "title": "Administration af wallets",
-        "content": "This dropdown manages multiple addresses per blockchain. You can create new addresses, switch between existing ones, or remove the last created address. Each address is independent with its own balance and transaction history."
+        "content": "Wallet-pillen øverst åbner skifteren, hvor du administrerer flere wallets pr. blockchain: opret nye, giv dem navne og farver, skift mellem dem, eller fjern den senest oprettede. Hver wallet er uafhængig med sin egen saldo og historik."
       },
       "tutorial_complete": {
         "title": "Vejledning fuldført!",
