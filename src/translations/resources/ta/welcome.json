@@ -1,19 +1,19 @@
 {
-  "welcome_to": "SSP வாலட்டுக்கு வரவேற்கின்றேன்",
-  "description": "விநியோகிக்கப்பட்ட உலகிற்கு இரு கையொப்ப வாலெட்.",
+  "welcome_to": "SSP பணப்பைக்கு வரவேற்கிறோம்",
+  "description": "பரவலாக்கப்பட்ட உலகிற்கான இரட்டை கையொப்பப் பணப்பை.",
   "get_started": "தொடங்கவும்!",
-  "restore_with_seed": "விதையுடன் மீட்டமைக்கவும்",
-  "watch_guide": "New to SSP? Watch guide",
+  "restore_with_seed": "விதை மூலம் மீட்டெடுக்கவும்",
+  "watch_guide": "SSP க்குப் புதியவரா? வழிகாட்டியைப் பாருங்கள்",
   "help": {
-    "tooltip": "Help & Support",
-    "guide_desc": "Video tutorials and guides",
-    "website": "Visit Website",
-    "website_desc": "Learn more about SSP Wallet",
-    "support": "Get Support",
-    "support_desc": "Contact our support team",
-    "privacy": "Privacy Policy",
-    "privacy_desc": "How we protect your data",
-    "terms": "Terms of Service",
-    "terms_desc": "Terms and conditions"
+    "tooltip": "உதவி மற்றும் ஆதரவு",
+    "guide_desc": "வீடியோ பயிற்சிகள் மற்றும் வழிகாட்டிகள்",
+    "website": "இணையதளத்தைப் பார்வையிடு",
+    "website_desc": "SSP பணப்பை பற்றி மேலும் அறிக",
+    "support": "ஆதரவு பெறு",
+    "support_desc": "எங்கள் ஆதரவுக் குழுவைத் தொடர்புகொள்ளவும்",
+    "privacy": "தனியுரிமைக் கொள்கை",
+    "privacy_desc": "உங்கள் தரவை நாங்கள் எப்படிப் பாதுகாக்கிறோம்",
+    "terms": "சேவை விதிமுறைகள்",
+    "terms_desc": "விதிமுறைகள் மற்றும் நிபந்தனைகள்"
   }
 }
