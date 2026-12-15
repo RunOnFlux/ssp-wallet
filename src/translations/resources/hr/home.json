@@ -87,7 +87,7 @@
     "open_fluxos_info": "Ova radnja će otvoriti FluxOS u vašem pregledniku, minimizirajući SSP Wallet.",
     "setup_node": "Postavi {{chainName}} Node",
     "err_start": "Pogreška prilikom pokretanja {{chainName}} nodea. Provjerite ima li vaš kolateral 100 potvrda i je li status nodea offline, a zatim pokušajte ponovno.",
-    "offline": "Offline",
+    "offline": "Izvan mreže",
     "confirmed": "Potvrđeno",
     "started": "Pokrenuto",
     "starting": "Pokreće se",
@@ -181,7 +181,7 @@
   "settings": {
     "err_saving_conf": "Pogreška prilikom spremanja konfiguracije. Pokušajte ponovno.",
     "change_pw": "Promijeni lozinku",
-    "ssp_relay": "SSP Relay Server",
+    "ssp_relay": "SSP Relay poslužitelj",
     "chain_node_service": "Usluga nodea {{chain}}",
     "chain_api_service": "{{chain}} API usluga",
     "chain_explorer_service": "{{chain}} usluga preglednika blokova",
