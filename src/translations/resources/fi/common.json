@@ -46,6 +46,7 @@
   "to": "Vastaanottaja",
   "from": "Lähettäjä",
   "change": "Vaihtorahat",
+  "change_action": "Vaihda",
   "privacy_policy": "Tietosuojakäytäntö",
   "terms_of_service": "Käyttöehdot",
   "my_wallets": "Omat lompakot",
