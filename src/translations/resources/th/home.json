@@ -338,7 +338,7 @@
     "ssp_key_download_here": "ยังไม่มี SSP Key? คลิกที่นี่เพื่อดาวน์โหลด!",
     "ssp_key_ready": "SSP Key ของฉันพร้อมแล้ว!",
     "ssp_key_2fa": "SSP Key คือลายเซ็นที่สองของ SSP Wallet ของคุณ",
-    "ssp_key_download": "ดาวน์โหลดและซิงค์ SSP Key กับ SSP Wallet ของคุณ โดยสแกน QR โค้ดด้านล่างด้วยกล้องหรือแอปอ่าน QR โค้ด",
+    "ssp_key_download": "ดาวน์โหลด SSP Key และซิงค์กับ SSP Wallet ของคุณ โดยสแกน QR โค้ดด้านล่างด้วยกล้องหรือแอปอ่าน QR โค้ด",
     "ssp_key_download_2": "SSP Key มีวลีซีดสำหรับกู้คืนเป็นของตัวเอง ซึ่งเป็นวลีซีดคนละชุดกับของ SSP Wallet",
     "tab_scan": "สแกนด้วย SSP Key",
     "tab_manual": "ป้อนด้วยตนเอง",
