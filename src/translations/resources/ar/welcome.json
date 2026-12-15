@@ -2,7 +2,7 @@
   "welcome_to": "أهلاً بك في محفظة SSP",
   "description": "محفظة ذات توقيع مزدوج للعالم اللامركزي.",
   "get_started": "ابدأ الآن!",
-  "restore_with_seed": "استعادة بالبذرة",
+  "restore_with_seed": "الاستعادة باستخدام عبارة الاستعادة",
   "watch_guide": "جديد على SSP؟ شاهد الدليل",
   "help": {
     "tooltip": "المساعدة والدعم",
