@@ -1,5 +1,5 @@
 {
-  "info_backup_needed": "Musíte si zálohovat seed frázi peněženky před tím můžete otevřít svou peněženku.",
+  "info_backup_needed": "Než budete moci vytvořit peněženku, musíte si zálohovat její seed frázi.",
   "err_enter_seed": "Prosím zadejte svou seed frázi.",
   "err_seed_invalid": "Seed fráze peněženky není platná. Seed fráze se skládá alespoň z 12 slov.",
   "err_seed_invalid_words": "Seed fráze peněženky obsahuje neplatná slova: {{words}}.",
@@ -27,8 +27,8 @@
   "i_agree": "Souhlasím s",
   "ssp_wallet_disclaimer": "Pravidly SSP Peněženky",
   "import_wallet": "Importovat Peněženku",
-  "wallet_seed_info": "Seed fráze peněženky generuje veškeré adresy. Kdokoliv kdo má vaši seed frázi má částečnou kontrolu nad vaší peněženkou.",
-  "wallet_seed_info_2": "SSP Peněženka i SSP Klíč musí obě používat jinou unikátní seed frázi.",
+  "wallet_seed_info": "Seed fráze peněženky se používá ke generování všech adres. Kdokoli, kdo má k seed frázi peněženky přístup, má částečnou kontrolu nad peněženkou.",
+  "wallet_seed_info_2": "SSP Peněženka a SSP Klíč musí každý používat jinou, jedinečnou seed frázi.",
   "seed_handling_sec": "Seed frázi nikdy nikomu nesdělujte. Slova si zapište ručně a uložte je offline – nekopírujte je do schránky a nepořizujte snímky obrazovky, protože ty mohou číst jiné aplikace.",
   "backup_wallet_seed": "Zálohovat Seed Frázi Peněženky",
   "keep_seed_safe": "Uschovejte si zálohovanou seed frázi na bezpečném místě.",
@@ -45,7 +45,7 @@
   "restore_wallet": "Obnovit Peněženku",
   "restore_with_seed": "Obnovit se Seed Frází",
   "backup_confirmed": "Záloha Potvrzena!",
-  "confirm_wallet_seed_word": "Zálohovat Seed Frázi Peněženky",
+  "confirm_wallet_seed_word": "Potvrdit seed frázi peněženky",
   "word_number": "Slovo #{{number}}",
   "steps": {
     "get_started": "Začínáme",
@@ -65,9 +65,9 @@
     "subtitle": "Nyní spárujte svůj SSP Klíč a odemkněte bezpečné odesílání."
   },
   "incorrect_backup_confirmation": "Neplatné Slovo",
-  "strong_password": "Silné heslo by mělo mít nejméně 8 znaků, 1 velké písmeno, 1 malé písmeno, 1 číslici a 1 speciální charakter.",
-  "weak_password": "Slabé Použité Heslo",
-  "weak_password_info": "Vaše zadané heslo je slabé což ovlivní bezpečnost vaší peněženky.",
+  "strong_password": "Silné heslo by mělo mít nejméně 8 znaků, 1 velké písmeno, 1 malé písmeno, 1 číslici a 1 speciální znak.",
+  "weak_password": "Použito slabé heslo",
+  "weak_password_info": "Vaše heslo je slabé, což snižuje bezpečnost vaší peněženky.",
   "weak_password_confirm": "Doporučujeme zvolit silnější heslo.",
   "weak_password_change": "Změnit heslo",
   "weak_password_keep": "Přesto použít slabé heslo",
@@ -84,7 +84,7 @@
   "finished": "Hotovo!",
   "strong_fingerprint_encryption": "Silné Šifrování Otisku Aktualizováno",
   "strong_fingerprint_encryption_info": "SSP Peněženka používá silné šifrování otisku zařízení specifické pro vaše zařízení k zabezpečení ochrany citlivých dat.",
-  "strong_encryption_change_detected": "SSP Peněženka zjistila změnu otisku zařízení což vyžaduje obnovu vaší peněženky pomocí seed fráze.",
+  "strong_encryption_change_detected": "SSP Peněženka zjistila změnu otisku vašeho zařízení, což vyžaduje obnovu peněženky pomocí seed fráze.",
   "strong_encryption_change_detected_info_2": "Otisk zařízení se může změnit například při změně hardwaru, aktualizací systému, prohlížeče či ovladačů, změnou lokalizace, připojením dalších zařízení či monitorů nebo změnou nastavení systému či prohlížeče.",
   "strong_encryption_change_detected_info_3": "Pro bezpečné používání SSP Peněženky se prosím vraťte k předchozímu nastavení systému nebo obnovte peněženku vaší seed frází peněženky."
 }
