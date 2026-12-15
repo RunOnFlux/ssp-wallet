@@ -46,6 +46,7 @@
   "to": "받는 사람",
   "from": "보내는 사람",
   "change": "잔돈",
+  "change_action": "변경",
   "privacy_policy": "개인정보 처리방침",
   "terms_of_service": "이용 약관",
   "my_wallets": "내 지갑",
