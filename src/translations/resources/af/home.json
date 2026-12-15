@@ -76,7 +76,7 @@
     "amount": "Bedrag",
     "status": "Status",
     "identitypk": "Node Identiteit Sleutel",
-    "sspid": "SSP Wallet ID (FluxID)",
+    "sspid": "SSP Beursie-ID (FluxID)",
     "start_node": "Begin {{chainName}} Node",
     "start_node_info": "Hierdie aksie sal 'n Begin Transaksie na die blockchain uitsaai om jou {{chainName}} Node te probeer begin.",
     "start_node_info_2": "Maak seker dat jou {{chainName}} Node aan die gang is en die merkpunt slaag voordat jy jou node begin om DoS-status te vermy.",
