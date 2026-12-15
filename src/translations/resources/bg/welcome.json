@@ -1,19 +1,19 @@
 {
-  "welcome_to": "Добре дошли в SSP Портфейл",
+  "welcome_to": "Добре дошли в SSP портфейл",
   "description": "Портфейл с двоен подпис за децентрализирания свят.",
   "get_started": "Започни!",
   "restore_with_seed": "Възстанови чрез мнемоничната фраза",
-  "watch_guide": "New to SSP? Watch guide",
+  "watch_guide": "Нови сте в SSP? Гледайте ръководството",
   "help": {
-    "tooltip": "Help & Support",
-    "guide_desc": "Video tutorials and guides",
-    "website": "Visit Website",
-    "website_desc": "Learn more about SSP Wallet",
-    "support": "Get Support",
-    "support_desc": "Contact our support team",
-    "privacy": "Privacy Policy",
-    "privacy_desc": "How we protect your data",
-    "terms": "Terms of Service",
-    "terms_desc": "Terms and conditions"
+    "tooltip": "Помощ и поддръжка",
+    "guide_desc": "Видео уроци и ръководства",
+    "website": "Посетете уебсайта",
+    "website_desc": "Научете повече за SSP портфейл",
+    "support": "Получете поддръжка",
+    "support_desc": "Свържете се с нашия екип за поддръжка",
+    "privacy": "Политика за поверителност",
+    "privacy_desc": "Как защитаваме вашите данни",
+    "terms": "Условия за ползване",
+    "terms_desc": "Общи условия"
   }
 }

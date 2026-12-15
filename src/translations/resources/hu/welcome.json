@@ -1,19 +1,19 @@
 {
-  "welcome_to": "Üdvözöljük az SSP Wallet-ben",
-  "description": "A kétfaktoros azonosítású tárca a decentralizált világ számára.",
+  "welcome_to": "Üdvözöljük az SSP tárcában",
+  "description": "Kettős aláírású tárca a decentralizált világ számára.",
   "get_started": "Vágjunk bele!",
-  "restore_with_seed": "Helyreállítás visszaállítási kulccsal",
-  "watch_guide": "New to SSP? Watch guide",
+  "restore_with_seed": "Visszaállítás visszaállítási kóddal",
+  "watch_guide": "Új az SSP-ben? Nézze meg az útmutatót",
   "help": {
-    "tooltip": "Help & Support",
-    "guide_desc": "Video tutorials and guides",
-    "website": "Visit Website",
-    "website_desc": "Learn more about SSP Wallet",
-    "support": "Get Support",
-    "support_desc": "Contact our support team",
-    "privacy": "Privacy Policy",
-    "privacy_desc": "How we protect your data",
-    "terms": "Terms of Service",
-    "terms_desc": "Terms and conditions"
+    "tooltip": "Súgó és támogatás",
+    "guide_desc": "Oktatóvideók és útmutatók",
+    "website": "Weboldal megnyitása",
+    "website_desc": "Tudjon meg többet az SSP tárcáról",
+    "support": "Támogatás kérése",
+    "support_desc": "Lépjen kapcsolatba ügyfélszolgálatunkkal",
+    "privacy": "Adatvédelmi irányelvek",
+    "privacy_desc": "Hogyan védjük az adatait",
+    "terms": "Felhasználási feltételek",
+    "terms_desc": "Szerződési feltételek"
   }
 }

@@ -1,10 +1,10 @@
 {
   "title": "Ada sesuatu yang salah",
   "subtitle": "Aplikasi mengalami kesalahan tak terduga. Jangan khawatir, data Anda aman.",
-  "restart_button": "Muat ulang Dompet SSP",
+  "restart_button": "Muat ulang SSP Wallet",
   "copy_button": "Salin Detail Kesalahan",
   "copy_success": "Detail kesalahan disalin ke papan klip",
-  "help_title": "Bantu kami meningkatkan Dompet SSP",
+  "help_title": "Bantu kami meningkatkan SSP Wallet",
   "report_via": "Laporkan kesalahan ini melalui:",
   "support": "Tiket dukungan di sspwallet.io",
   "discord": "Komunitas Discord",
@@ -12,10 +12,10 @@
   "include_title": "Harap sertakan:",
   "include_steps": "Langkah-langkah untuk mereproduksi kesalahan",
   "include_context": "Apa yang Anda lakukan saat ini terjadi",
-  "include_details": "Menyalin detail kesalahan dari atas",
+  "include_details": "Detail kesalahan yang disalin dari atas",
   "technical_details": "Rincian teknis",
   "error_type": "Jenis Kesalahan:",
   "error_message": "Pesan:",
-  "stack_trace": "Pelacakan Stack:",
-  "component_stack": "Komponen Stack:"
+  "stack_trace": "Jejak Stack:",
+  "component_stack": "Stack Komponen:"
 }

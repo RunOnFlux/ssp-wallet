@@ -1,7 +1,7 @@
 {
   "appName": {
     "full": "SSPウォレット",
-    "moto": "安全. 簡単. 強力."
+    "moto": "安全。簡単。強力。"
   },
   "back": "戻る",
   "cancel": "キャンセル",
@@ -20,8 +20,8 @@
   "password": "パスワード",
   "backup": "バックアップ",
   "sync": "同期",
-  "make_it": "Make it",
-  "yours": "Yours",
+  "make_it": "自分",
+  "yours": "らしく",
   "ssp_key": "SSPキー",
   "start": "開始",
   "delete": "削除",
@@ -42,28 +42,28 @@
   "continue": "続行",
   "contract": "コントラクト",
   "network": "ネットワーク",
-  "decimals": "小数点",
+  "decimals": "小数点以下の桁数",
   "to": "宛先",
-  "from": "差出人",
+  "from": "送信元",
   "change": "お釣り",
-  "privacy_policy": "Privacy Policy",
-  "terms_of_service": "Terms of Service",
-  "my_wallets": "My Wallets",
-  "rename_wallet": "Rename wallet",
-  "retry": "Retry",
-  "done": "Done",
-  "saved": "Saved",
-  "show": "Show",
-  "hide": "Hide",
-  "copy": "Copy",
+  "privacy_policy": "プライバシーポリシー",
+  "terms_of_service": "利用規約",
+  "my_wallets": "マイウォレット",
+  "rename_wallet": "ウォレット名を変更",
+  "retry": "再試行",
+  "done": "完了",
+  "saved": "保存しました",
+  "show": "表示",
+  "hide": "非表示",
+  "copy": "コピー",
   "notification_categories": {
-    "title": "Choose which emails to receive",
-    "incoming": "Incoming transactions",
-    "outgoing": "Outgoing transactions",
-    "large_tx": "Large transactions",
-    "low_balance": "Low balance",
-    "weekly_report": "Weekly summary",
-    "marketing": "SSP product news and offers"
+    "title": "受信するメールを選択してください",
+    "incoming": "受信取引",
+    "outgoing": "送信取引",
+    "large_tx": "高額取引",
+    "low_balance": "残高不足",
+    "weekly_report": "週間サマリー",
+    "marketing": "SSPの製品ニュースとお得な情報"
   },
-  "powered_by_flux_link": "Powered by Flux — visit runonflux.com"
+  "powered_by_flux_link": "Powered by Flux：runonflux.comにアクセス"
 }

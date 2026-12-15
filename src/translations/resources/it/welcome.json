@@ -1,19 +1,19 @@
 {
   "welcome_to": "Benvenuto nel Portafoglio SSP",
-  "description": "Portafoglio a doppia autenticazione per il mondo decentralizzato.",
+  "description": "Portafoglio a doppia firma per il mondo decentralizzato.",
   "get_started": "Iniziamo!",
   "restore_with_seed": "Ripristina con Frase Mnemonica",
-  "watch_guide": "New to SSP? Watch guide",
+  "watch_guide": "Nuovo su SSP? Guarda la guida",
   "help": {
-    "tooltip": "Help & Support",
-    "guide_desc": "Video tutorials and guides",
-    "website": "Visit Website",
-    "website_desc": "Learn more about SSP Wallet",
-    "support": "Get Support",
-    "support_desc": "Contact our support team",
-    "privacy": "Privacy Policy",
-    "privacy_desc": "How we protect your data",
-    "terms": "Terms of Service",
-    "terms_desc": "Terms and conditions"
+    "tooltip": "Aiuto e assistenza",
+    "guide_desc": "Video tutorial e guide",
+    "website": "Visita il sito web",
+    "website_desc": "Scopri di più sul Portafoglio SSP",
+    "support": "Ottieni assistenza",
+    "support_desc": "Contatta il nostro team di assistenza",
+    "privacy": "Informativa sulla privacy",
+    "privacy_desc": "Come proteggiamo i tuoi dati",
+    "terms": "Termini di servizio",
+    "terms_desc": "Termini e condizioni"
   }
 }

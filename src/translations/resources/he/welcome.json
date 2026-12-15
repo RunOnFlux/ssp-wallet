@@ -3,17 +3,17 @@
   "description": "ארנק עם חתימה כפולה לעולם המבוזר.",
   "get_started": "בואו נתחיל!",
   "restore_with_seed": "שחזר עם זרע",
-  "watch_guide": "New to SSP? Watch guide",
+  "watch_guide": "חדש ב-SSP? צפה במדריך",
   "help": {
-    "tooltip": "Help & Support",
-    "guide_desc": "Video tutorials and guides",
-    "website": "Visit Website",
-    "website_desc": "Learn more about SSP Wallet",
-    "support": "Get Support",
-    "support_desc": "Contact our support team",
-    "privacy": "Privacy Policy",
-    "privacy_desc": "How we protect your data",
-    "terms": "Terms of Service",
-    "terms_desc": "Terms and conditions"
+    "tooltip": "עזרה ותמיכה",
+    "guide_desc": "מדריכי וידאו והדרכות",
+    "website": "בקר באתר",
+    "website_desc": "למד עוד על ארנק SSP",
+    "support": "קבל תמיכה",
+    "support_desc": "צור קשר עם צוות התמיכה שלנו",
+    "privacy": "מדיניות פרטיות",
+    "privacy_desc": "כיצד אנו מגנים על הנתונים שלך",
+    "terms": "תנאי השירות",
+    "terms_desc": "תנאים והגבלות"
   }
 }

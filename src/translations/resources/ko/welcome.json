@@ -1,19 +1,19 @@
 {
-  "welcome_to": "SSP 월렛에 오신 것을 환영합니다.",
+  "welcome_to": "SSP 지갑에 오신 것을 환영합니다.",
   "description": "탈중앙화 세계를 위한 이중 서명 지갑.",
   "get_started": "시작하기!",
   "restore_with_seed": "시드로 복원",
-  "watch_guide": "New to SSP? Watch guide",
+  "watch_guide": "SSP가 처음이신가요? 가이드 보기",
   "help": {
-    "tooltip": "Help & Support",
-    "guide_desc": "Video tutorials and guides",
-    "website": "Visit Website",
-    "website_desc": "Learn more about SSP Wallet",
-    "support": "Get Support",
-    "support_desc": "Contact our support team",
-    "privacy": "Privacy Policy",
-    "privacy_desc": "How we protect your data",
-    "terms": "Terms of Service",
-    "terms_desc": "Terms and conditions"
+    "tooltip": "도움말 및 지원",
+    "guide_desc": "동영상 튜토리얼 및 가이드",
+    "website": "웹사이트 방문",
+    "website_desc": "SSP 지갑에 대해 자세히 알아보기",
+    "support": "지원 받기",
+    "support_desc": "지원팀에 문의하기",
+    "privacy": "개인정보 처리방침",
+    "privacy_desc": "데이터 보호 방법",
+    "terms": "이용 약관",
+    "terms_desc": "이용 약관 및 조건"
   }
 }

@@ -1,19 +1,19 @@
 {
-  "welcome_to": "Benvingut a SSP Wallet",
+  "welcome_to": "Benvingut al moneder SSP",
   "description": "Moneder de doble signatura per al món descentralitzat.",
   "get_started": "Comença!",
-  "restore_with_seed": "Restaura amb la Frase de Llavor",
-  "watch_guide": "New to SSP? Watch guide",
+  "restore_with_seed": "Restaura amb la frase de llavor",
+  "watch_guide": "Ets nou a SSP? Mira la guia",
   "help": {
-    "tooltip": "Help & Support",
-    "guide_desc": "Video tutorials and guides",
-    "website": "Visit Website",
-    "website_desc": "Learn more about SSP Wallet",
-    "support": "Get Support",
-    "support_desc": "Contact our support team",
-    "privacy": "Privacy Policy",
-    "privacy_desc": "How we protect your data",
-    "terms": "Terms of Service",
-    "terms_desc": "Terms and conditions"
+    "tooltip": "Ajuda i assistència",
+    "guide_desc": "Vídeos tutorials i guies",
+    "website": "Visita el lloc web",
+    "website_desc": "Més informació sobre el moneder SSP",
+    "support": "Obtén assistència",
+    "support_desc": "Contacta amb el nostre equip d'assistència",
+    "privacy": "Política de privadesa",
+    "privacy_desc": "Com protegim les teves dades",
+    "terms": "Condicions del servei",
+    "terms_desc": "Termes i condicions"
   }
 }

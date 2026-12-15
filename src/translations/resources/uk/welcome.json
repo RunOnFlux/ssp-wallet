@@ -2,18 +2,18 @@
   "welcome_to": "Ласкаво просимо до SSP Гаманця",
   "description": "Гаманець з подвійним підписом для децентралізованого світу.",
   "get_started": "Розпочати!",
-  "restore_with_seed": "Відновити за допомогою Сід фрази",
-  "watch_guide": "New to SSP? Watch guide",
+  "restore_with_seed": "Відновити за допомогою сід-фрази",
+  "watch_guide": "Уперше в SSP? Перегляньте посібник",
   "help": {
-    "tooltip": "Help & Support",
-    "guide_desc": "Video tutorials and guides",
-    "website": "Visit Website",
-    "website_desc": "Learn more about SSP Wallet",
-    "support": "Get Support",
-    "support_desc": "Contact our support team",
-    "privacy": "Privacy Policy",
-    "privacy_desc": "How we protect your data",
-    "terms": "Terms of Service",
-    "terms_desc": "Terms and conditions"
+    "tooltip": "Довідка та підтримка",
+    "guide_desc": "Відеоуроки та посібники",
+    "website": "Відвідати вебсайт",
+    "website_desc": "Дізнайтеся більше про SSP Гаманець",
+    "support": "Отримати підтримку",
+    "support_desc": "Зв’яжіться з нашою службою підтримки",
+    "privacy": "Політика конфіденційності",
+    "privacy_desc": "Як ми захищаємо ваші дані",
+    "terms": "Умови користування",
+    "terms_desc": "Положення та умови"
   }
 }

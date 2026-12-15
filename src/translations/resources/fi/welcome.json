@@ -1,19 +1,19 @@
 {
-  "welcome_to": "Tervetuloa SSP Walletiin",
+  "welcome_to": "Tervetuloa SSP-lompakkoon",
   "description": "Kaksinkertainen allekirjoituslompakko hajautetulle maailmalle.",
   "get_started": "Aloita!",
   "restore_with_seed": "Palauta siemenellä",
-  "watch_guide": "New to SSP? Watch guide",
+  "watch_guide": "Uusi SSP:n käyttäjä? Katso opas",
   "help": {
-    "tooltip": "Help & Support",
-    "guide_desc": "Video tutorials and guides",
-    "website": "Visit Website",
-    "website_desc": "Learn more about SSP Wallet",
-    "support": "Get Support",
-    "support_desc": "Contact our support team",
-    "privacy": "Privacy Policy",
-    "privacy_desc": "How we protect your data",
-    "terms": "Terms of Service",
-    "terms_desc": "Terms and conditions"
+    "tooltip": "Ohjeet ja tuki",
+    "guide_desc": "Video-opastukset ja oppaat",
+    "website": "Vieraile verkkosivustolla",
+    "website_desc": "Lue lisää SSP-lompakosta",
+    "support": "Hae tukea",
+    "support_desc": "Ota yhteyttä tukitiimiimme",
+    "privacy": "Tietosuojakäytäntö",
+    "privacy_desc": "Miten suojaamme tietojasi",
+    "terms": "Käyttöehdot",
+    "terms_desc": "Käyttöehdot ja sopimusehdot"
   }
 }
