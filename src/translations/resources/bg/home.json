@@ -20,32 +20,32 @@
     "fiat_value": "{{fiatSymbol}}{{fiatValue}} {{fiatCurrency}}"
   },
   "txSent": {
-    "show_in_explorer": "Покажи в блокчейна",
-    "tx_sent": "Транзакцията изпратена!"
+    "show_in_explorer": "Покажи в експлорър",
+    "tx_sent": "Транзакцията е изпратена!"
   },
   "txRejected": {
-    "tx_rejected": "Транзакцията отказана!",
+    "tx_rejected": "Транзакцията е отхвърлена!",
     "tx_rejected_info": "Транзакцията е отхвърлена от SSP ключа.",
     "tx_rejected_info_2": "Вашата транзакция няма да бъде включена в блокчейна. Вашите средства са напълно налични и могат да бъдат изпратени."
   },
   "publicNoncesRejected": {
-    "public_nonces_rejected": "Публичните nonces (единични произволни стойности) са отхвърлени!",
-    "public_nonces_rejected_info": "Публичните nonces (единични произволни стойности) са отхвърлени от SSP ключа.",
-    "public_nonces_rejected_info_2": "SSP ключът е отхвърлил изпращането на публични nonces (единични произволни стойности). Без публични nonces  (единични произволни стойности) SSP портфейлът не може да създава транзакции в EVM мрежи (Етериум виртуална машина)."
+    "public_nonces_rejected": "Публичните nonce са отхвърлени!",
+    "public_nonces_rejected_info": "Публичните nonce са отхвърлени от SSP ключа.",
+    "public_nonces_rejected_info_2": "SSP ключът отказа да изпрати публични nonce. Без публични nonce SSP портфейлът не може да създава транзакции в EVM мрежи."
   },
   "publicNoncesReceived": {
-    "public_nonces_received": "Публични nonces (единични произволни стойности) получени!",
-    "public_nonces_received_info": "Публични nonces (единични произволни стойности) бяха получени и съхранени успешно. Публичните nonces се използват за създаване на транзакции в EVM мрежи (Етериум виртуална машина)."
+    "public_nonces_received": "Публичните nonce са получени!",
+    "public_nonces_received_info": "Публичните nonce бяха получени и съхранени успешно. Публичните nonce се използват за създаване на транзакции в EVM мрежи."
   },
   "transactionsTable": {
     "no_tx_history": "Няма намерени транзакции",
     "txid": "TXID",
-    "output_id": "Идентификатор на изходната транзакция",
-    "txid_link": "Идентификационен номер на транзакцията / {{txid}}\nTXID {{txid}}",
-    "out_id": "Идентификатор на изходната транзакция: {{vout}}",
-    "fee_with_symbol": "Такса: {{fee}}{{symbol}}",
+    "output_id": "Идентификатор на изхода",
+    "txid_link": "TXID: {{txid}}",
+    "out_id": "Идентификатор на изхода: {{vout}}",
+    "fee_with_symbol": "Такса: {{fee}} {{symbol}}",
     "note_with_note": "Бележка: {{note}}",
-    "direction": "Движение /\nНаправление",
+    "direction": "Направление",
     "date": "Дата",
     "amount": "Количество",
     "confirmations": "Потвърждения",
@@ -60,7 +60,7 @@
     "tx_unconfirmed": "Непотвърдена. Транзакцията все още не е изкопана.",
     "tx_pending": "В очакване. Транзакцията чака авторизация от SSP ключа.",
     "replace_by_fee": "Заменяне с такса",
-    "replace_by_fee_info": "увеличава таксата, заменя или отменя транзакцията.",
+    "replace_by_fee_info": "Увеличава таксата, заменя или отменя транзакцията.",
     "replace_by_fee_desc": "Заменяне с такса (RBF) ви позволява да замените непотвърдена транзакция с друга транзакция, която предлага по-висока такса. Ако вашата транзакция остане непотвърдена за дълъг период, може да обмислите използването на функцията RBF за увеличаване на таксата. Освен това, е възможно да промените получателя, сумата или бележките за плащането. Като изпратите средствата до един от вашите адреси, можете също да отмените транзакцията.",
     "replace_by_fee_desc_b": "RBF изисква по-висока такса за транзакцията във всеки случай. Заместването не е гарантирано и блоковите производители или миньорите все още могат да предпочетат предишната транзакция. Само непотвърдени транзакции могат да бъдат заменени.",
     "err_export": "Грешка при експортирането на транзакции. Моля, опитайте отново.",
@@ -77,20 +77,20 @@
     "status": "Статус",
     "identitypk": "Ключ за идентичност на валидатора",
     "sspid": "SSP идентификатор на портфейла (FluxID)",
-    "start_node": "Стартирай  {{chainName}} валидатор",
-    "start_node_info": "Това действие ще изпрати първоначална транзакция към блокчейна, опитвайки се да стартира вашия {{chainName}} валидатор.",
+    "start_node": "Стартирай {{chainName}} валидатор",
+    "start_node_info": "Това действие ще излъчи транзакция за стартиране към блокчейна, опитвайки се да стартира вашия {{chainName}} валидатор.",
     "start_node_info_2": "Уверете се, че вашият {{chainName}} валидатор работи и преминава през проверка на ефективността, преди да стартирате валидатора си, за да избегнете DoS статус (Отказ на услугата).",
     "delete_node": "Изтрий {{chainName}} валидатор",
     "delete_node_info": "Това действие ще направи заключеното обезпечение на вашия {{chainName}} валидатор налично за разходване.",
     "delete_node_info_2": "Вашият {{chainName}} валидатор ще продължи да работи и може да бъде настроен отново, ако заключеното обезпечение на валидатора ви не бъде изразходвано.",
     "open_fluxos": "Отвори FluxOS",
-    "open_fluxos_info": "Уверете се, че вашият {{chainName}} Валидатор работи и преминава през проверка на ефективността, преди да стартирате валидатора си, за да избегнете DoS статус (Отказ на услугата).",
+    "open_fluxos_info": "Това действие ще отвори FluxOS във вашия браузър и ще минимизира SSP портфейл.",
     "setup_node": "Настрой {{chainName}} валидатор",
     "err_start": "Грешка при стартиране на {{chainName}} валидатор. Уверете се, че вашето обезпечение има 100 потвърждения и статусът на валидатора е извън линия, след което опитайте отново.",
     "offline": "Извън линия",
     "confirmed": "Потвърдено",
     "started": "Стартиран",
-    "starting": "Стартираща",
+    "starting": "Стартиращ",
     "unassigned": "Неразпределен",
     "dos": "Отказ на услугата",
     "node_started": "{{chainName}} валидатор стартиран!",
@@ -98,9 +98,9 @@
     "err_delete": "Грешка при изтриване на {{chainName}} валидатор. Моля, опитайте отново.",
     "node_deleted": "{{chainName}} валидатор изтрит!",
     "add_to_flux_storage": "Добави към пространството за съхранение на Flux",
-    "add_to_flux_storage_info": "Тази действие ще качи конфигурирания ви Flux валидатор в Flux пространството за съхранение. Това се използва за опростяване на настройката на вашия FluxOS. Ще получите идентификатор за съхранение, който да използвате за настройката на FluxOS.",
-    "node_uploaded_storage": "{{chainName}} Възелът е качен в Flux пространството за съхранение!",
-    "err_upload_storage": "Грешка при качването на възела {{chainName}} във Flux пространството за съхранение. Моля, опитайте отново.",
+    "add_to_flux_storage_info": "Това действие ще качи конфигурирания ви Flux валидатор в Flux пространството за съхранение. Това се използва за опростяване на настройката на вашия FluxOS. Ще получите идентификатор за съхранение, който да използвате за настройката на FluxOS.",
+    "node_uploaded_storage": "{{chainName}} валидаторът е качен в Flux пространството за съхранение!",
+    "err_upload_storage": "Грешка при качването на {{chainName}} валидатора във Flux пространството за съхранение. Моля, опитайте отново.",
     "storage_phrase": "Фраза за пространството за съхранение",
     "add_to_storage_added": "Вашият Flux валидатор е наличен в Flux пространството за съхранение. Сега можете да го използвате при настройката на FluxOS.",
     "add_to_storage_added_info": "Копирайте фразата за съхранение и я използвайте при настройката на FluxOS.",
@@ -131,7 +131,7 @@
     "err_duplicate_delegate": "Този делегат вече е добавен.",
     "delegates_count_one": "{{count}} настроен делегат",
     "delegates_count_other": "{{count}} настроени делегати",
-    "redeem_script": "Скрипт за възстановяване",
+    "redeem_script": "Redeem скрипт",
     "node_actions": "Действия с валидатора"
   },
   "setupNode": {
@@ -140,7 +140,7 @@
     "node_ip": "IP адрес",
     "err_saving_node": "Грешка при запис на валидатора. Моля, опитайте отново.",
     "node_saved": "{{chainName}} валидаторът е запазен!",
-    "err_no_name": "Моля, първо задайте име вашия валидатор"
+    "err_no_name": "Моля, първо задайте име на вашия валидатор"
   },
   "sspWalletDetails": {
     "err_pw_not_valid": "Паролата не е валидна.",
@@ -153,13 +153,13 @@
     "err_invalid_wallet_xpub_id": "Невалиден xpub на портфейл свързан с идентичността",
     "err_invalid_wallet_xpub_2_id": "Невалиден xpub на портфейл свързан с идентичността, не може да се декриптира.",
     "err_s1": "Код S1: Нещо се обърка при декриптирането на паролата.",
-    "ssp_bip": "{{chain}} SSP детайли на портфейла (BIP-48).",
-    "ssp_mnemonic": "Мнемонична фраза за SSP портфейл.",
-    "ssp_sync_wallet_key": "SSP синхронизация с SSP ключа.",
+    "ssp_bip": "{{chain}} детайли на SSP портфейла (BIP-48)",
+    "ssp_mnemonic": "Мнемонична фраза за SSP портфейла",
+    "ssp_sync_wallet_key": "SSP синхронизация със SSP ключа",
     "chain_sync_ssp_key": "{{chain}} синхронизация с SSP ключа",
     "chain_extended_pub": "{{chain}} разширен публичен ключ",
     "chain_extended_priv": "{{chain}} разширен частен ключ",
-    "ssp_mnemonic_desc": "Мнемоничната фраза е най-важната част от вашия портфейл. Тя се използва за генериране на всички ваши разширени частни и публични ключове. Моля, запишете я и я съхранявайте на сигурно място. Ако загубите вашата мнемонична фраза, ще загубите достъп до средствата си. Никога не я споделяйте с никого, тъй като тя предоставя пълен контрол върху частта от SSP портфейла.",
+    "ssp_mnemonic_desc": "Мнемоничната фраза е най-важната част от вашия портфейл. Тя се използва за генериране на всички ваши разширени частни и публични ключове. Моля, запишете я и я съхранявайте на сигурно място. Ако загубите вашата мнемонична фраза, ще загубите достъп до средствата си. НИКОГА не я споделяйте с никого, тъй като тя предоставя пълен контрол върху частта от SSP портфейла.",
     "ssp_sync_wallet_key_desc": "Този QR код се използва за синхронизиране на вашия SSP портфейл с SSP ключа. Сканирайте този QR код с вашия SSP ключ, за да синхронизирате SSP портфейла с SSP ключа. Това също така автоматично синхронизира биткойн блокчейна.",
     "chain_sync_ssp_key_desc": "Този QR код се използва за синхронизиране на вашия {{chain}} SSP портфейл с SSP ключа. Сканирайте този QR код с вашия SSP ключ, за да синхронизирате {{chain}} блокчейна.",
     "chain_extended_pub_desc": "Разширеният публичен ключ се използва за извеждане на всички ваши публични ключове за {{chain}}, от които се изграждат адреси. Това е публична част, която е безопасно да се споделя и не дава достъп до средства. Това е това, с което SSP портфейлът се синхронизира с вашия SSP ключ, за да генерира адреси.",
@@ -170,18 +170,18 @@
     "wk_identity_desc": "Вашата уникална идентичност Портфейл-Ключ (Wallet-Key) — multisig адрес 2 от 2, изведен от вашия SSP портфейл и SSP ключ. Използва се като ваша идентификация в SSP Enterprise за екипни multisig трезори. НЕ изпращайте никакви средства на този адрес."
   },
   "addressDetails": {
-    "chain_bip": "Детайли  за {{chain}} адреса (BIP-48).",
-    "wallet_redeem_script": "Скрипт за възстановяване на портфейл.",
-    "wallet_witness_script": "Скрипт за засвидетелстване на същестуването на портфейл.",
+    "chain_bip": "Детайли за {{chain}} адреса (BIP-48)",
+    "wallet_redeem_script": "Redeem скрипт на портфейла",
+    "wallet_witness_script": "Witness скрипт на портфейла",
     "wallet_priv_key": "Частен ключ на портфейл",
-    "wallet_redeem_script_desc": "Кодът на скрипта за възстановяване описва условията, които трябва да бъдат изпълнени, за да се изхарчат средствата от вашия портфейл. Обикновено няма да имате нужда от този код, но е добре да го запазите някъде, за да го използвате при нужда. Той е безопасен за споделяне, не дава контрол върху средствата ви, но разкрива публични ключове.",
-    "wallet_witness_script_desc": "Кодът на скрипта за засвидетелстване на същестуването описва условията, които трябва да бъдат изпълнени, за да се изхарчат средствата от вашия портфейл. Обикновено няма да имате нужда от този код, но е добре да го запазите някъде, за да го използвате при нужда. Той е безопасен за споделяне, не дава контрол върху средствата ви, но разкрива публични ключове.",
+    "wallet_redeem_script_desc": "Кодът на redeem скрипта описва условията, които трябва да бъдат изпълнени, за да се изхарчат средствата от вашия портфейл. Обикновено няма да имате нужда от този код, но е добре да го запазите някъде, за да го използвате при нужда. Той е безопасен за споделяне, не дава контрол върху средствата ви, но разкрива публични ключове.",
+    "wallet_witness_script_desc": "Кодът на witness скрипта описва условията, които трябва да бъдат изпълнени, за да се изхарчат средствата от вашия портфейл. Обикновено няма да имате нужда от този код, но е добре да го запазите някъде, за да го използвате при нужда. Той е безопасен за споделяне, не дава контрол върху средствата ви, но разкрива публични ключове.",
     "wallet_priv_key_desc": "Частният ключ дава контрол върху конкретния адрес на вашия портфейл. Това е лична информация, НЕ я споделяйте, тъй като дава достъп до средства."
   },
   "settings": {
     "err_saving_conf": "Грешка при запазване на конфигурацията. Моля, опитайте отново.",
     "change_pw": "Промени паролата",
-    "ssp_relay": "SSP ретранслиращ сървър",
+    "ssp_relay": "SSP Relay сървър",
     "chain_node_service": "Услуги за {{chain}} валидатор",
     "chain_api_service": "{{chain}} API услуга",
     "chain_explorer_service": "{{chain}} експлорър услуга",
@@ -248,7 +248,7 @@
     "public_nonces_plain": "Еднократни числа за подписване, които вашият SSP ключ споделя предварително, за да могат транзакциите в EVM мрежи да се подписват съвместно. Синхронизирайте ги отново, ако EVM подписването някога блокира."
   },
   "receive": {
-    "receive_chain_wallet": "Получено в {{chain}}{{wallet}}",
+    "receive_chain_wallet": "Получаване в {{chain}} {{wallet}}",
     "receive_wallet": "Получаване в {{wallet}}",
     "wallet_address": "Адрес на портфейла",
     "wallet_address_desc": "Това е адресът на вашия портфейл. Можете да споделяте този адрес с всеки, за да получавате средства.",
@@ -279,19 +279,19 @@
     "info_1": "За да потвърдите транзакцията на вашия SSP ключ, отворете SSP ключа на мобилния си телефон и потвърдете действието. Можете да докоснете за обновяване или да сканирате следния QR код.",
     "info_2": "За да потвърдите транзакцията на вашия SSP ключ, отворете SSP ключа на мобилния си телефон и потвърдете действието. Можете да натиснете за обновяване или да използвате ръчно въвеждане.",
     "soft_timeout_title": "Отнема повече време от обичайното?",
-    "soft_timeout_description": "Make sure SSP Key is open and online. You can also scan the QR code below to load the request manually."
+    "soft_timeout_description": "Уверете се, че SSP ключът е отворен и онлайн. Можете също да покажете резервния QR код по-долу, за да заредите заявката ръчно."
   },
   "confirmPublicNoncesKey": {
     "confirm_public_nonces_key": "Потвърдете публичните nonce (единични произволни стойности) на SSP ключа",
     "confirm_public_nonces_key_info": "За да изпратим EVM транзакция, първо трябва да получим публични nonce (еднократни стойности) от SSP ключа, които се използват за изграждане на транзакцията.",
     "confirm_public_nonces_key_info_2": "За да потвърдите публичните nonce стойности на вашия SSP ключ, отворете SSP ключа на мобилния си телефон и потвърдете действието. Можете да натиснете за обновяване или да сканирате следния QR код.",
-    "manual_input": "Въведете публичните nonces (единични произволни стойности) ръчно вместо това",
-    "public_nonces_stored": "Публичните nonces (единични произволни стойности) са запазени!",
-    "invalid_public_nonces": "Невалидни публични nonceсs (единични произволни стойности)."
+    "manual_input": "Въведете публичните nonce ръчно вместо това",
+    "public_nonces_stored": "Публичните nonce са запазени!",
+    "invalid_public_nonces": "Невалидни публични nonce."
   },
   "navbar": {
     "refresh": "Обнови",
-    "chain_wallet": "{{chain}}{{wallet}}",
+    "chain_wallet": "{{chain}} {{wallet}}",
     "addr_details": "Детайли за адреса",
     "generate_new_wallet": "Генерирайте нов портфейл",
     "remove_last_wallet": "Премахнете последния портфейл",
@@ -314,20 +314,20 @@
     "sync_key": "Синхронизирай ключ",
     "err_sync_fail": "Синхронизацията не бе успешна. Генерираният адрес не съвпада. Опитайте отново ръчно и проверете дали същият адрес е генериран както в SSP портфейла, така и в SSP ключа. SSP портфейлът и SSP ключът трябва да използват уникални, различни мнемонични фрази.",
     "warn_await_sync": "Изчаква се синхронизация на SSP ключа или ръчно въвеждане.",
-    "err_sync_1": "Моля, въведете SSP XPUB на ключа. SSP XPUB на ключа е различен от SSP XPUB на портфейла . Уверете се, че както SSP портфейлът, така и SSP ключът използват уникални и различни мнемонични фрази.",
+    "err_sync_1": "Моля, въведете SSP XPUB на ключа. SSP XPUB на ключа е различен от SSP XPUB на портфейла. Уверете се, че както SSP портфейлът, така и SSP ключът използват уникални и различни мнемонични фрази.",
     "err_invalid_key": "Невалиден SSP ключ.",
     "err_k2": "Код K2: Нещо се обърка при декриптирането на паролата.",
     "err_k1": "Код K1: Нещо се обърка при декриптирането на паролата.",
-    "cancel_sync_q": "Отменете синхронизацията на SSP ключа?",
+    "cancel_sync_q": "Да се отмени ли синхронизацията на SSP ключа?",
     "cancel_sync": "Отменете синхронизацията на SSP",
     "back_to_sync": "Назад към синхронизацията на SSP ключа",
     "sync_info_content": "SSP портфейлът не може да се използва без SSP ключ. Това ще ви изхвърли от SSP портфейла.",
-    "dual_factor_key": "Двоен фактор за SSP ключ",
+    "dual_factor_key": "SSP ключ с двоен подпис",
     "sync_info_1": "SSP портфейлът е портфейл с двоен подпис. Ще трябва да изтеглите SSP ключа на мобилното си устройство, за да получите достъп до портфейла си.",
-    "sync_info_2": "Scan the following QR code using your 2FA SSP Key mobile app to synchronise your SSP Wallet with your SSP Key.",
+    "sync_info_2": "Сканирайте следния QR код с мобилното приложение SSP ключ, за да синхронизирате вашия SSP портфейл с вашия SSP ключ.",
     "issues_syncing": "Имате проблеми със синхронизацията? Ръчно въвеждане",
-    "dual_factor_key_chain": "Двоен фактор за SSP ключ за {{chain}}",
-    "input_xpub": "Въведете SSP ключ {{chain}} разширен публичен ключ {{path}} тук",
+    "dual_factor_key_chain": "SSP ключ с двоен подпис за {{chain}}",
+    "input_xpub": "Въведете тук разширения публичен ключ {{path}} за {{chain}} от SSP ключа",
     "sync_key_chain": "Синхронизиране на ключ за {{chain}}",
     "warn_await_sync_chain": "Изчаква се синхронизация на SSP ключа или ръчно въвеждане.",
     "err_sync_1_chain": "Моля, въведете SSP XPUB на ключа за {{chain}} мрежата. SSP XPUB на ключа е различен от SSP XPUB на портфейла.",
@@ -337,9 +337,9 @@
     "setup_ssp_key": "Настройте SSP ключ",
     "ssp_key_download_here": "Нямате SSP ключ? Кликнете тук, за да го изтеглите!",
     "ssp_key_ready": "Моят SSP ключ е готов!",
-    "ssp_key_2fa": "SSP Key is a 2FA for your SSP Wallet",
+    "ssp_key_2fa": "SSP ключът е вторият подпис за вашия SSP портфейл",
     "ssp_key_download": "Изтеглете SSP ключа и го синхронизирайте с вашия SSP портфейл, като сканирате QR кода по-долу с камерата или с четец на QR кодове.",
-    "ssp_key_download_2": "SSP Key has it's own SSP Key recovery seed phrase. This is a different seed phrase than your SSP Wallet.",
+    "ssp_key_download_2": "SSP ключът има собствена мнемонична фраза за възстановяване. Тя е различна от мнемоничната фраза на вашия SSP портфейл.",
     "tab_scan": "Сканирай със SSP ключа",
     "tab_manual": "Въведи ръчно",
     "chips_label_identity": "Активирайте и тези мрежи с едно одобрение на вашия SSP ключ:",
@@ -373,7 +373,7 @@
   "chainSelect": {
     "select_chain": "Изберете мрежа",
     "unable_switch_chain": "Невъзможност за промяна на мрежата.",
-    "sync_chain_first": "Моля синхронизирайте {{chainName}} мрежата първо."
+    "sync_chain_first": "Моля, първо синхронизирайте {{chainName}} мрежата."
   },
   "payment_request": {
     "payment_request": "Заявка за плащане",
@@ -383,14 +383,14 @@
     "received": "получена",
     "attached_message": "Прикачено съобщение: {{message}}",
     "proceed_to_pay": "Продължете към плащане",
-    "tx_rejected": "Транзакцията отказана",
+    "tx_rejected": "Транзакцията е отхвърлена",
     "invalid_request": "Невалидна заявка",
-    "transaction_sent": "Транзакцията изпратена",
+    "transaction_sent": "Транзакцията е изпратена",
     "review_details": "Прегледайте плащането по-долу. Ще потвърдите транзакцията, преди да бъде изпратено каквото и да е."
   },
   "signMessage": {
     "sign_message": "Подпиши съобщение",
-    "sign_message_sspwid": "Подпишете съобщение с вашия SSP портфейл ID:",
+    "sign_message_sspwid": "Подпишете съобщение с вашата SSP идентичност:",
     "sign_message_info": "Подпишете съобщение с вашия {{chainName}} адрес:",
     "sign": "Подпиши",
     "message": "Съобщение",
@@ -443,7 +443,7 @@
     "title": "Заявка за ключ на корпоративен трезор",
     "description": "Получена е заявка за предоставяне на публични ключове за корпоративен трезор. Моля, прегледайте детайлите по-долу.",
     "vault_name": "Трезор",
-    "org_name": "Organisation",
+    "org_name": "Организация",
     "chain": "Мрежа",
     "ssp_identity": "SSP идентичност",
     "approve": "Одобри",
@@ -451,7 +451,7 @@
     "waiting_for_key": "Изчакване на одобрение от SSP ключа...",
     "key_rejected": "Заявката е отказана от SSP ключа",
     "err_not_logged_in": "Не сте влезли",
-    "err_not_synced": "SSP Wallet is not yet synchronised with SSP Key. Please complete the sync first.",
+    "err_not_synced": "SSP портфейлът все още не е синхронизиран със SSP ключа. Моля, първо завършете синхронизацията.",
     "err_invalid_chain": "Невалидна мрежа",
     "err_seed_unavailable": "Мнемоничната фраза на портфейла не можа да бъде извлечена",
     "err_decrypt_password": "Неуспешно декриптиране на паролата",
@@ -460,14 +460,14 @@
     "err_decrypt_identity_key": "Неуспешно декриптиране на ключа за идентичност"
   },
   "enterpriseNonceSync": {
-    "title": "Enterprise Nonce Synchronisation",
-    "description": "SSP Enterprise is requesting to synchronise cryptographic nonces used for vault transaction signing. This will sync both your wallet and SSP Key nonces.",
+    "title": "Синхронизация на Enterprise nonce",
+    "description": "SSP Enterprise иска да синхронизира криптографските nonce, използвани за подписване на транзакции от трезори. Това ще синхронизира nonce както на вашия портфейл, така и на SSP ключа.",
     "info": "Това ще генерира нови nonce за подписване и ще ги синхронизира с Relay сървъра. Никакви средства няма да бъдат преместени.",
     "approve": "Синхронизирай nonce",
-    "syncing": "Synchronising nonces...",
-    "syncing_wallet": "Synchronising wallet nonces...",
+    "syncing": "Синхронизиране на nonce...",
+    "syncing_wallet": "Синхронизиране на nonce на портфейла...",
     "syncing_key": "Изчакване SSP ключът да синхронизира nonce...",
-    "success": "Wallet and Key nonces synchronised successfully!",
+    "success": "Nonce на портфейла и ключа са синхронизирани успешно!",
     "wallet_not_ready": "Портфейлът не е отключен. Моля, първо отключете портфейла си.",
     "key_sync_failed": "Синхронизацията на nonce на SSP ключа не бе успешна. Моля, опитайте отново.",
     "key_sync_timeout": "SSP ключът не отговори. Отворете SSP ключа и опитайте отново.",
@@ -483,7 +483,7 @@
     "err_tex_not_paid": "TEX получателят, посочен в предложението, не получава плащане от тази транзакция.",
     "description": "Получена е заявка за подписване на транзакция от трезор. Моля, прегледайте детайлите на транзакцията по-долу.",
     "vault_name": "Трезор",
-    "org_name": "Organisation",
+    "org_name": "Организация",
     "chain": "Мрежа",
     "source_address": "Адрес на източника",
     "ssp_identity": "SSP идентичност",
@@ -493,10 +493,10 @@
     "sign_message": "Съобщение за подписване",
     "sign_dapp": "Поискано от",
     "decoded_notice": "Данните по-долу са декодирани директно от суровата транзакция, която подписвате. Винаги проверявайте получателите и сумите, преди да одобрите.",
-    "decode_error": "Could not fully decode transaction data. Proceed with caution.",
+    "decode_error": "Тази транзакция не можа да бъде проверена на това устройство — подписването е блокирано.",
     "sol_decode_mismatch_blocked": "Байтовете на суровата транзакция НЕ съвпадат с показаните получатели и суми. Това може да е атака — подписването е блокирано.",
-    "sol_undecodable_warning": "This device could not independently verify the transaction bytes. Amounts shown come from the relay and are NOT verified.",
-    "sol_approve_only_notice": "This is an on-chain approval of an existing proposal. Amounts shown are from the proposal record, verified when the proposal was created.",
+    "sol_undecodable_warning": "Това устройство не можа да провери транзакцията — подписването е блокирано.",
+    "sol_approve_only_notice": "Това одобрява съществуващо предложение в блокчейна. Получателите и сумите по-долу са прочетени от това предложение в блокчейна и проверени от това устройство.",
     "unknown_token": "Непознат токен",
     "base_units": "базови единици (непроверен токен)",
     "unverified_token": "Непроверен токен: не е в списъка с токени на портфейла ви, затова сумата е показана в сурови базови единици. Проверете внимателно адреса на токена.",
@@ -667,7 +667,7 @@
   "chainsInfo": {
     "chain_requests": "Заявка за информация за мрежите",
     "chain_requests_info": "Получена е заявка за информация за всички интегрирани мрежи в SSP. Ще бъдат споделени следните данни за всяка мрежа: id, име, символ, десетични знаци и chainId. Не се споделят лични данни.",
-    "chain_requests_info_user": "A request to get information about chains that your SSP Wallet has synchronised was received. Following data of each chain will be shared: id, name, symbol, decimals and chainId. While no personal data is shared, this request can be used to get information of what chains you are using.",
+    "chain_requests_info_user": "Получена е заявка за информация относно мрежите, които вашият SSP портфейл е синхронизирал. За всяка мрежа ще бъдат споделени следните данни: id, name, symbol, decimals и chainId. Въпреки че не се споделят лични данни, тази заявка може да се използва, за да се разбере кои мрежи използвате.",
     "chain_requests_info_error": "Грешка при получаване на информация за мрежите."
   },
   "tokensInfo": {
@@ -680,20 +680,20 @@
   },
   "addressesInfo": {
     "addresses_requests": "Заявка за информация за адресите",
-    "addresses_requests_info": "A request to get the list of addresses for {{chain}} chain was received. This request will share your selected addresses. Excersice caution as your addresses will be shared with the requester.",
-    "addresses_requests_info_all": "A request to get a list of addresses for all synchronised blockchains was received. This request will share your selected addresses as well as chain information such as id, name, symbol, decimals and chainId. Excersice caution as your addresses will be shared with the requester.",
+    "addresses_requests_info": "Получена е заявка за списъка с адреси за мрежата {{chain}}. Тази заявка ще сподели избраните от вас адреси. Бъдете внимателни, тъй като адресите ви ще бъдат споделени със заявителя.",
+    "addresses_requests_info_all": "Получена е заявка за списък с адреси за всички синхронизирани блокчейни. Тази заявка ще сподели избраните от вас адреси, както и информация за мрежите, като id, name, symbol, decimals и chainId. Бъдете внимателни, тъй като адресите ви ще бъдат споделени със заявителя.",
     "addresses_requests_info_error": "Грешка при получаване на информация за адресите.",
-    "no_addresses": "Chain not synchronised. No addresses found.",
+    "no_addresses": "Мрежата не е синхронизирана. Не са намерени адреси.",
     "select_addresses": "Изберете адреси за споделяне"
   },
   "fusion": {
     "pa_reward": "Награда от паралелни активи",
-    "x_y_available": "{{amount}}{{symbol}} са налични",
+    "x_y_available": "{{amount}} {{symbol}} са налични",
     "claim_with_fusion": "Заяви с Fusion!",
     "claim_reward": "Заяви награда",
     "claim_pa_reward": "Заяви награда от паралелните активи",
-    "pa_info": "Паралелните активи (PA) са допълнителни активи на Flux в различни блокчейн мрежи. Можете да изискате наградата си за паралелни активи тук чрез Fusion фунционалността. Fusion автоматично ще изиска вашите PA награди, ще ги конвертира в Flux и ще ги изпрати към вашия Flux портфейл.",
-    "total_to_claim": "Общо паралелни активи за заявка: {{amount}} {{symbol}}.",
+    "pa_info": "Паралелните активи (PA) са допълнителни активи на Flux в различни блокчейн мрежи. Можете да изискате наградата си за паралелни активи тук чрез моста Fusion. Fusion автоматично ще изиска вашите PA награди, ще ги конвертира във Flux и ще ги изпрати към вашия Flux портфейл.",
+    "total_to_claim": "Общо паралелни активи за заявка: {{amount}} {{symbol}}",
     "fees_to_pay": "Такси към Fusion за плащане: {{amount}} {{symbol}}",
     "total_reward": "Общо награди за получаване: {{amount}} {{symbol}}",
     "fusion_maintenance": "Fusion е в процес на поддръжка. Моля, опитайте отново по-късно.",
@@ -713,7 +713,7 @@
     "err_no_address": "Моля, първо задайте адрес",
     "contacts_updated": "Контактите са обновени",
     "err_saving_contacts": "Грешка при запазване на контактите. Моля, опитайте отново.",
-    "contact_deleted": "Контакт е изтрит",
+    "contact_deleted": "Контактът е изтрит",
     "created_at": "Създадено на",
     "address_copied": "Адресът е копиран в клипборда",
     "copy_address": "Копирай адреса"
@@ -727,9 +727,9 @@
     "remove": "Премахване",
     "remove_token_info": "Това действие ще скрие токена от вашия портфейл. Можете да го добавите отново по всяко време.",
     "search_token": "Намери токен",
-    "enter_contract_address": "Въведете адреса на контрактa на токена",
+    "enter_contract_address": "Въведете адреса на контракта на токена",
     "token_already_imported": "Токенът вече е импортиран",
-    "unable_to_fetch_metadata": "Не може да се извлече метаданни за токена. Моля, опитайте отново по-късно.",
+    "unable_to_fetch_metadata": "Не могат да се извлекат метаданните на токена. Моля, опитайте отново по-късно.",
     "token_imported": "Токенът е импортиран!",
     "invalid_token_contract": "Невалиден контракт на токена.",
     "delete_token": "Изтрийте токен",
@@ -751,7 +751,7 @@
     "search_asset": "Търсене на актив",
     "you_send": "Изпращате",
     "you_get": "Получавате",
-    "chain_sync_required": "Chain synchronisation required first",
+    "chain_sync_required": "Първо е необходима синхронизация на мрежата",
     "select_receiving_wallet": "Изберете получаващ портфейл",
     "select_sending_wallet": "Изберете изпращащ портфейл",
     "select_buy_asset": "Изберете актив за покупка",
@@ -776,7 +776,7 @@
     "finished": "Приключена",
     "failed": "Неуспешна",
     "refunded": "Възстановена",
-    "hold": "Hold",
+    "hold": "Задържано",
     "expired": "Изтекла",
     "unknown": "Неизвестно",
     "provider": "Доставчик",
@@ -1052,23 +1052,23 @@
     "steps": {
       "welcome_overview": {
         "title": "Добре дошли в SSP портфейл!",
-        "content": "You've successfully synced SSP Wallet with SSP Key and connected to the Bitcoin blockchain! Your wallet is now ready to use. Here you can see your wallet address and balance. Always verify that the wallet address displayed here matches the address shown on your SSP Key device."
+        "content": "Успешно синхронизирахте SSP портфейла със SSP ключа и се свързахте с блокчейна Bitcoin! Това е Начало — адресът и балансът на активния портфейл. Винаги проверявайте дали показаният тук адрес съвпада с адреса на устройството ви със SSP ключ."
       },
       "backup_health": {
         "title": "Състояние на резервното копие",
         "content": "Когато нещо все още трябва да бъде защитено — мнемоничната ви фраза още не е проверена или SSP ключът ви още не е сдвоен — тук, под баланса ви, се появява кехлибарена карта за състоянието на резервното копие, която показва точно какво е заложено. След като всичко е защитено, тя изчезва."
       },
       "multi_chain_intro": {
-        "title": "Multiple Blockchain Support",
-        "content": "SSP Wallet supports multiple blockchains! This dropdown shows your current wallet and chain. Click on it to access chain switching options."
+        "title": "Бутонът за портфейл и мрежа",
+        "content": "Този бутон показва активния портфейл и мрежа — цветната точка и идентиконът правят портфейла ви разпознаваем от пръв поглед. Докоснете го, за да отворите превключвателя за портфейли и мрежи."
       },
       "find_switch_chain": {
-        "title": "Switch Chain Button",
-        "content": "Perfect! Now click on \"Switch Chain\" to open the blockchain selection where you can choose different networks."
+        "title": "Мрежи",
+        "content": "Това е превключвателят. Портфейлите ви са изброени най-горе, а разделът „Мрежи“ отдолу ви позволява да преминете към друг блокчейн. Щракнете върху заглавието „Мрежи“, за да продължите."
       },
       "select_ethereum": {
         "title": "Изберете Ethereum",
-        "content": "Great! The chain selection modal is open. Now click on Ethereum to switch to the Ethereum blockchain. This will trigger synchronization with the Ethereum network."
+        "content": "Сега щракнете върху Ethereum, за да превключите към блокчейна Ethereum. Това ще стартира синхронизация с мрежата Ethereum."
       },
       "ethereum_sync_waiting": {
         "title": "Синхронизиране със SSP ключа",
@@ -1085,11 +1085,11 @@
       },
       "receive_intro": {
         "title": "Получаване на средства",
-        "content": "Click Receive to get your Ethereum address. This address can receive ETH and any ERC-20 tokens. You can copy the address or use the QR code."
+        "content": "„Получи“ показва адреса ви за активната мрежа — копирайте го или споделете QR кода. В Ethereum той приема ETH и всякакви ERC-20 токени."
       },
       "send_intro": {
         "title": "Изпращане на средства",
-        "content": "The Send button opens the transaction interface where you can send cryptocurrency to other addresses. It includes fields for recipient, amount, and fees."
+        "content": "„Изпрати“ отваря процес в три стъпки: въведете получателя и сумата, прегледайте таксата и детайлите, след което потвърдете на вашия SSP ключ. Всяка транзакция изисква и двете устройства — това е сигурността на двойния подпис."
       },
       "swap_feature": {
         "title": "Размяна",
@@ -1124,12 +1124,12 @@
         "content": "„Портфолио“ показва общата ви стойност във всички мрежи, портфейли и токени на едно място — с разпределението с един поглед. Мрежите, които още не сте активирали, могат да бъдат активирани направо от списъка."
       },
       "extended_menu_intro": {
-        "title": "Advanced Menu Features",
-        "content": "This menu provides access to advanced features: WalletConnect for connecting to dApps, Address Details, SSP Wallet Details, Settings and more. The lock icon on the right securely logs you out."
+        "title": "Разделът „Меню“",
+        "content": "„Меню“ съдържа всички инструменти: настройки (език, валута, тема), WalletConnect за dApps, детайли за адреса и SSP портфейла, подписване на съобщения, настройка на мрежата и това ръководство. Иконата с катинар горе вдясно ви отписва сигурно."
       },
       "address_management": {
         "title": "Управление на портфейли",
-        "content": "This dropdown manages multiple addresses per blockchain. You can create new addresses, switch between existing ones, or remove the last created address. Each address is independent with its own balance and transaction history."
+        "content": "Бутонът на портфейла най-горе отваря превключвателя, където управлявате няколко портфейла за всеки блокчейн: създавайте нови, давайте им име и цвят, превключвайте между тях или премахнете последно създадения. Всеки портфейл е независим, със собствен баланс и история."
       },
       "tutorial_complete": {
         "title": "Ръководството е завършено!",
