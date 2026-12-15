@@ -57,6 +57,7 @@ function LanguageSelector(props: { label: boolean }) {
           // entry (繁体 spells it with the simplified form of 體).
           { value: 'zh_TW', label: 'zh_TW', desc: '繁體中文' },
           { value: 'cs', label: 'cs', desc: 'Čeština' },
+          { value: 'da', label: 'da', desc: 'Dansk' },
           { value: 'de', label: 'de', desc: 'Deutsch' },
           { value: 'nl', label: 'nl', desc: 'Nederlands' },
           { value: 'es', label: 'es', desc: 'Español' },
@@ -78,6 +79,7 @@ function LanguageSelector(props: { label: boolean }) {
           { value: 'ro', label: 'ro', desc: 'Română' },
           { value: 'sk', label: 'sk', desc: 'Slovenčina' },
           { value: 'sv', label: 'sv', desc: 'Svenska' },
+          { value: 'tr', label: 'tr', desc: 'Türkçe' },
           { value: 'uk', label: 'uk', desc: 'Українська' },
           { value: 'ta', label: 'ta', desc: 'தமிழ்' },
           { value: 'th', label: 'th', desc: 'ไทย' },
