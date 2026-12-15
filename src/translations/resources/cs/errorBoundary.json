@@ -16,6 +16,6 @@
   "technical_details": "Technické detaily",
   "error_type": "Typ chyby:",
   "error_message": "Zpráva:",
-  "stack_trace": "Stopová Trasa:",
-  "component_stack": "Komponentový Detail:"
+  "stack_trace": "Výpis zásobníku:",
+  "component_stack": "Zásobník komponent:"
 }
