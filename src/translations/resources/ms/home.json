@@ -338,7 +338,7 @@
     "ssp_key_download_here": "Tiada SSP Key? Klik di sini untuk memuat turun!",
     "ssp_key_ready": "SSP Key saya sudah sedia!",
     "ssp_key_2fa": "SSP Key ialah tandatangan kedua untuk SSP Wallet anda",
-    "ssp_key_download": "Muat turun dan segerakkan SSP Key anda dengan SSP Wallet anda dengan mengimbas kod QR di bawah menggunakan Kamera atau pembaca kod QR anda.",
+    "ssp_key_download": "Muat turun SSP Key dan segerakkannya dengan SSP Wallet anda dengan mengimbas kod QR di bawah menggunakan kamera atau pembaca kod QR.",
     "ssp_key_download_2": "SSP Key mempunyai frasa benih pemulihannya sendiri. Frasa benih ini berbeza daripada frasa benih SSP Wallet anda.",
     "tab_scan": "Imbas dengan SSP Key",
     "tab_manual": "Masukkan secara manual",
@@ -365,7 +365,7 @@
     "verify_words_match": "Sepadan — teruskan",
     "verify_words_mismatch": "Tidak sepadan",
     "verify_words_attested": "SSP Key anda juga telah menandatangani kunci ini. Bandingkan perkataan sebelum meneruskan.",
-    "verify_mismatch_warning": "Kod pengesahan tidak sepadan. Peti besi ini tidak diaktifkan — mulakan penyegerakan semula untuk mencuba lagi.",
+    "verify_mismatch_warning": "Kod pengesahan tidak sepadan. Dompet ini tidak diaktifkan — mulakan penyegerakan semula untuk mencuba lagi.",
     "verify_words_no_code_hint": "Versi SSP Key semasa memaparkan kod ini selepas penyegerakan. Jika SSP Key anda tidak memaparkan kod, kemas kininya dan segerakkan semula dan bukannya meneruskan.",
     "batch_request_selected_one": "Minta {{count}} rantai yang dipilih",
     "batch_request_selected_other": "Minta {{count}} rantai yang dipilih"

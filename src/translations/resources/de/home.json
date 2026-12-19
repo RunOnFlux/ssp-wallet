@@ -86,7 +86,7 @@
     "open_fluxos": "FluxOS öffnen",
     "open_fluxos_info": "Diese Aktion öffnet FluxOS in Ihrem Browser und minimiert die SSP Wallet.",
     "setup_node": "{{chainName}} Node einrichten",
-    "err_start": "Fehler beim Starten von {{chainName}} Node. Vergewissern Sie sich, dass Ihr Collateral 100 Bestätigungen hat und der Node-Status offline ist, und versuchen Sie es dann erneut.",
+    "err_start": "Fehler beim Starten der {{chainName}} Node. Vergewissern Sie sich, dass Ihr Collateral 100 Bestätigungen hat und der Node-Status offline ist, und versuchen Sie es dann erneut.",
     "offline": "Offline",
     "confirmed": "Bestätigt",
     "started": "Gestartet",
@@ -365,7 +365,7 @@
     "verify_words_match": "Sie stimmen überein – weiter",
     "verify_words_mismatch": "Sie stimmen nicht überein",
     "verify_words_attested": "Ihr SSP Schlüssel hat diese Schlüssel ebenfalls signiert. Vergleichen Sie die Wörter, bevor Sie fortfahren.",
-    "verify_mismatch_warning": "Die Verifizierungscodes stimmen nicht überein. Dieser Tresor wurde nicht aktiviert – starten Sie die Synchronisierung neu, um es erneut zu versuchen.",
+    "verify_mismatch_warning": "Die Verifizierungscodes stimmen nicht überein. Diese Wallet wurde nicht aktiviert – starten Sie die Synchronisierung neu, um es erneut zu versuchen.",
     "verify_words_no_code_hint": "Aktuelle Versionen des SSP Schlüssels zeigen diesen Code nach der Synchronisierung an. Wenn Ihr SSP Schlüssel keinen Code anzeigt, aktualisieren Sie ihn und synchronisieren Sie erneut, anstatt fortzufahren.",
     "batch_request_selected_one": "{{count}} ausgewählte Blockchain anfordern",
     "batch_request_selected_other": "{{count}} ausgewählte Blockchains anfordern"

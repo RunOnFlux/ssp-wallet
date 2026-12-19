@@ -46,6 +46,7 @@
   "to": "宛先",
   "from": "送信元",
   "change": "お釣り",
+  "change_action": "変更",
   "privacy_policy": "プライバシーポリシー",
   "terms_of_service": "利用規約",
   "my_wallets": "マイウォレット",

@@ -365,7 +365,7 @@
     "verify_words_match": "Corrispondono: continua",
     "verify_words_mismatch": "Non corrispondono",
     "verify_words_attested": "Anche la tua Chiave SSP ha firmato queste chiavi. Confronta le parole prima di continuare.",
-    "verify_mismatch_warning": "I codici di verifica non corrispondono. Questo vault non è stato attivato: ripeti la sincronizzazione per riprovare.",
+    "verify_mismatch_warning": "I codici di verifica non corrispondono. Questo portafoglio non è stato attivato: ripeti la sincronizzazione per riprovare.",
     "verify_words_no_code_hint": "Le versioni attuali della Chiave SSP mostrano questo codice dopo la sincronizzazione. Se la tua Chiave SSP non mostra alcun codice, aggiornala e sincronizza di nuovo invece di continuare.",
     "batch_request_selected_one": "Richiedi {{count}} catena selezionata",
     "batch_request_selected_other": "Richiedi {{count}} catene selezionate"

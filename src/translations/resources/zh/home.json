@@ -365,7 +365,7 @@
     "verify_words_match": "一致——继续",
     "verify_words_mismatch": "不一致",
     "verify_words_attested": "您的 SSP密钥也对这些密钥进行了签名。继续之前请对比这些单词。",
-    "verify_mismatch_warning": "验证码不一致。此金库未被激活——请重新开始同步以重试。",
+    "verify_mismatch_warning": "验证码不一致。此钱包未被激活——请重新开始同步以重试。",
     "verify_words_no_code_hint": "当前版本的 SSP密钥会在同步后显示此验证码。如果您的 SSP密钥没有显示验证码，请先更新并重新同步，而不要继续。",
     "batch_request_selected_one": "请求 {{count}} 条所选链",
     "batch_request_selected_other": "请求 {{count}} 条所选链"

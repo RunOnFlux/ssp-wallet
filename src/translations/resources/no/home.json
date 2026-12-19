@@ -365,7 +365,7 @@
     "verify_words_match": "De samsvarer – fortsett",
     "verify_words_mismatch": "De samsvarer ikke",
     "verify_words_attested": "SSP-nøkkelen din har også signert disse nøklene. Sammenlign ordene før du fortsetter.",
-    "verify_mismatch_warning": "Bekreftelseskodene samsvarte ikke. Dette hvelvet ble ikke aktivert – start synkroniseringen på nytt for å prøve igjen.",
+    "verify_mismatch_warning": "Bekreftelseskodene samsvarte ikke. Denne lommeboken ble ikke aktivert – start synkroniseringen på nytt for å prøve igjen.",
     "verify_words_no_code_hint": "Nåværende versjoner av SSP-nøkkelen viser denne koden etter synkronisering. Hvis SSP-nøkkelen ikke viser noen kode, oppdater den og synkroniser på nytt i stedet for å fortsette.",
     "batch_request_selected_one": "Be om {{count}} valgt kjede",
     "batch_request_selected_other": "Be om {{count}} valgte kjeder"

@@ -338,7 +338,7 @@
     "ssp_key_download_here": "SSP Anahtarınız yok mu? İndirmek için buraya tıklayın!",
     "ssp_key_ready": "SSP Anahtarım hazır!",
     "ssp_key_2fa": "SSP Anahtarı, SSP Cüzdan'ınızın ikinci imzasıdır",
-    "ssp_key_download": "SSP Anahtarınızı indirin ve aşağıdaki QR kodunu kameranız veya QR kod okuyucunuzla tarayarak SSP Cüzdan'ınızla senkronize edin.",
+    "ssp_key_download": "SSP Anahtarı'nı indirin ve aşağıdaki QR kodunu kameranız veya bir QR kod okuyucuyla tarayarak SSP Cüzdan'ınızla senkronize edin.",
     "ssp_key_download_2": "SSP Anahtarı'nın kendi kurtarma seed ifadesi vardır. Bu, SSP Cüzdan'ınızınkinden farklı bir seed ifadesidir.",
     "tab_scan": "SSP Anahtarı ile tara",
     "tab_manual": "Manuel gir",
@@ -365,7 +365,7 @@
     "verify_words_match": "Eşleşiyor, devam et",
     "verify_words_mismatch": "Eşleşmiyor",
     "verify_words_attested": "SSP Anahtarınız bu anahtarları da imzaladı. Devam etmeden önce kelimeleri karşılaştırın.",
-    "verify_mismatch_warning": "Doğrulama kodları eşleşmedi. Bu kasa etkinleştirilmedi; tekrar denemek için senkronizasyonu yeniden başlatın.",
+    "verify_mismatch_warning": "Doğrulama kodları eşleşmedi. Bu cüzdan etkinleştirilmedi; tekrar denemek için senkronizasyonu yeniden başlatın.",
     "verify_words_no_code_hint": "Güncel SSP Anahtarı sürümleri senkronizasyondan sonra bu kodu gösterir. SSP Anahtarınız kod göstermiyorsa devam etmek yerine onu güncelleyin ve yeniden senkronize edin.",
     "batch_request_selected_one": "Seçili {{count}} zinciri iste",
     "batch_request_selected_other": "Seçili {{count}} zinciri iste"

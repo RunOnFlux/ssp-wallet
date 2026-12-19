@@ -86,7 +86,7 @@
     "open_fluxos": "Deschide FluxOS",
     "open_fluxos_info": "Această acțiune va deschide FluxOS în browser-ul tău, minimizând SSP Wallet.",
     "setup_node": "Configurează nodul {{chainName}}",
-    "err_start": "Eroare la pornirea nodului {{chainName}}. Asigură-te că colateralul tău are 100 de confirmări și că nodul este offline, apoi încearcă din nou.",
+    "err_start": "Eroare la pornirea nodului {{chainName}}. Asigură-te că colateralul tău are 100 de confirmări și că starea nodului este offline, apoi încearcă din nou.",
     "offline": "Offline",
     "confirmed": "Confirmat",
     "started": "Pornit",
@@ -365,7 +365,7 @@
     "verify_words_match": "Se potrivesc — continuă",
     "verify_words_mismatch": "Nu se potrivesc",
     "verify_words_attested": "SSP Key a semnat și aceste chei. Compară cuvintele înainte de a continua.",
-    "verify_mismatch_warning": "Codurile de verificare nu s-au potrivit. Acest seif nu a fost activat — pornește din nou sincronizarea pentru a reîncerca.",
+    "verify_mismatch_warning": "Codurile de verificare nu s-au potrivit. Acest portofel nu a fost activat — pornește din nou sincronizarea pentru a reîncerca.",
     "verify_words_no_code_hint": "Versiunile actuale ale SSP Key afișează acest cod după sincronizare. Dacă SSP Key nu afișează niciun cod, actualizează-l și sincronizează din nou în loc să continui.",
     "batch_request_selected_one": "Solicită {{count}} lanț selectat",
     "batch_request_selected_other": "Solicită lanțurile selectate ({{count}})"

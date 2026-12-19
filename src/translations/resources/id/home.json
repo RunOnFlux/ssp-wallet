@@ -338,7 +338,7 @@
     "ssp_key_download_here": "Tidak memiliki SSP Key? Klik di sini untuk mengunduh!",
     "ssp_key_ready": "SSP Key milik saya sudah siap!",
     "ssp_key_2fa": "SSP Key adalah tanda tangan kedua untuk SSP Wallet milik Anda",
-    "ssp_key_download": "Unduh dan sinkronkan SSP Key milik Anda dengan SSP Wallet milik Anda dengan memindai kode QR di bawah ini menggunakan Kamera atau pembaca kode QR milik Anda.",
+    "ssp_key_download": "Unduh Kunci SSP dan sinkronkan dengan Dompet SSP Anda dengan memindai kode QR di bawah ini menggunakan kamera atau pembaca kode QR.",
     "ssp_key_download_2": "SSP Key memiliki frasa benih pemulihannya sendiri. Frasa benih ini berbeda dari frasa benih SSP Wallet Anda.",
     "tab_scan": "Pindai dengan SSP Key",
     "tab_manual": "Ketikkan secara manual",
@@ -365,7 +365,7 @@
     "verify_words_match": "Keduanya cocok — lanjutkan",
     "verify_words_mismatch": "Keduanya tidak cocok",
     "verify_words_attested": "SSP Key Anda juga menandatangani kunci-kunci ini. Bandingkan kata-katanya sebelum melanjutkan.",
-    "verify_mismatch_warning": "Kode verifikasi tidak cocok. Brankas ini tidak diaktifkan — mulai ulang sinkronisasi untuk mencoba lagi.",
+    "verify_mismatch_warning": "Kode verifikasi tidak cocok. Dompet ini tidak diaktifkan — mulai ulang sinkronisasi untuk mencoba lagi.",
     "verify_words_no_code_hint": "Versi SSP Key saat ini menampilkan kode ini setelah sinkronisasi. Jika SSP Key Anda tidak menampilkan kode apa pun, perbarui SSP Key dan sinkronkan ulang alih-alih melanjutkan.",
     "batch_request_selected_one": "Minta {{count}} rantai yang dipilih",
     "batch_request_selected_other": "Minta {{count}} rantai yang dipilih"

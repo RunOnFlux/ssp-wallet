@@ -86,7 +86,7 @@
     "open_fluxos": "Odpri FluxOS",
     "open_fluxos_info": "To dejanje bo odprlo FluxOS v vašem brskalniku in minimiziralo SSP denarnico.",
     "setup_node": "Nastavi {{chainName}} vozlišče",
-    "err_start": "Napaka pri zagonu vozlišča {{chainName}}. Prepričajte se, da ima vaše zavarovanje 100 potrditev in da je status vozlišča Izklopljeno, nato poskusite znova.",
+    "err_start": "Napaka pri zagonu {{chainName}} vozlišča. Prepričajte se, da ima vaša garancija 100 potrditev in da je status vozlišča »brez povezave«, nato poskusite znova.",
     "offline": "Izklopljeno",
     "confirmed": "Potrjeno",
     "started": "Začeto",
@@ -365,7 +365,7 @@
     "verify_words_match": "Ujemajo se — nadaljuj",
     "verify_words_mismatch": "Ne ujemajo se",
     "verify_words_attested": "Vaš SSP ključ je te ključe tudi podpisal. Pred nadaljevanjem primerjajte besede.",
-    "verify_mismatch_warning": "Kodi za preverjanje se nista ujemali. Ta trezor ni bil aktiviran — za ponoven poskus znova začnite sinhronizacijo.",
+    "verify_mismatch_warning": "Kodi za preverjanje se nista ujemala. Ta denarnica ni bila aktivirana — za ponoven poskus znova začnite sinhronizacijo.",
     "verify_words_no_code_hint": "Trenutne različice SSP ključa po sinhronizaciji prikažejo to kodo. Če vaš SSP ključ ne prikaže kode, ga posodobite in znova sinhronizirajte, namesto da nadaljujete.",
     "batch_request_selected_one": "Zahtevaj {{count}} izbrano verigo",
     "batch_request_selected_other": "Zahtevaj izbrane verige ({{count}})"

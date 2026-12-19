@@ -86,7 +86,7 @@
     "open_fluxos": "FluxOS 열기",
     "open_fluxos_info": "이 작업은 FluxOS를 브라우저에서 열고 SSP 지갑을 최소화합니다.",
     "setup_node": "{{chainName}} 노드 설정",
-    "err_start": "{{chainName}} 노드를 시작하는 중 오류가 발생했습니다. 담보가 100 번 확인되었고 노드 상태가 오프라인인지 확인한 후 다시 시도하세요.",
+    "err_start": "{{chainName}} 노드를 시작하는 중 오류가 발생했습니다. 담보가 100번 확인되었고 노드 상태가 오프라인인지 확인한 후 다시 시도하세요.",
     "offline": "오프라인",
     "confirmed": "확인됨",
     "started": "시작됨",
@@ -365,7 +365,7 @@
     "verify_words_match": "일치합니다 — 계속",
     "verify_words_mismatch": "일치하지 않습니다",
     "verify_words_attested": "SSP 키도 이 키에 서명했습니다. 계속하기 전에 단어를 비교하세요.",
-    "verify_mismatch_warning": "확인 코드가 일치하지 않았습니다. 이 볼트는 활성화되지 않았습니다. 다시 시도하려면 동기화를 다시 시작하세요.",
+    "verify_mismatch_warning": "확인 코드가 일치하지 않았습니다. 이 지갑은 활성화되지 않았습니다. 다시 시도하려면 동기화를 다시 시작하세요.",
     "verify_words_no_code_hint": "최신 버전의 SSP 키는 동기화 후 이 코드를 표시합니다. SSP 키에 코드가 표시되지 않으면 계속하지 말고 업데이트한 후 다시 동기화하세요.",
     "batch_request_selected_one": "선택한 체인 {{count}}개 요청",
     "batch_request_selected_other": "선택한 체인 {{count}}개 요청"
