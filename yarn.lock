@@ -1758,10 +1758,10 @@
     "@coral-xyz/anchor" "0.31.1"
     "@solana/web3.js" "1.98.4"
 
-"@runonflux/utxo-lib@1.1.0":
-  version "1.1.0"
-  resolved "https://registry.yarnpkg.com/@runonflux/utxo-lib/-/utxo-lib-1.1.0.tgz#9c90cad543ae3370e62d8537f91a4fb7c8863d2e"
-  integrity sha512-eW2g0sT/MA0cfOH/ogpel+r1LMhab67yiecaCn6C8QnchVyA81GgtfaxXIUpY2ERq6d1ZIEO7ByiTu72WjOYSQ==
+"@runonflux/utxo-lib@1.1.1":
+  version "1.1.1"
+  resolved "https://registry.yarnpkg.com/@runonflux/utxo-lib/-/utxo-lib-1.1.1.tgz#fde22003587049d4eb28066cd54497aa5c6d42fc"
+  integrity sha512-CAcstmmVzrGQ1a/eOenfdSLuEcqzdwyxWYC6kYvw77gSYUHJtU1D2Onx2VRuSPvE52JweXiAbZVacP6AdolTZg==
   dependencies:
     bech32 "0.0.3"
     bigi "^1.4.0"
@@ -6039,10 +6039,6 @@ ofetch@^1.5.1:
   version "1.5.1"
   resolved "https://registry.yarnpkg.com/ofetch/-/ofetch-1.5.1.tgz#5c43cc56e03398b273014957060344254505c5c7"
   integrity sha512-2W4oUZlVaqAPAil6FUg/difl6YhqhUR7x2eZY4bQCko22UXg3hptq9KLQdqFClV+Wu85UX7hNtdGTngi/1BxcA==
-  dependencies:
-    destr "^2.0.5"
-    node-fetch-native "^1.6.7"
-    ufo "^1.6.1"
 
 on-exit-leak-free@^2.1.0:
   version "2.1.2"

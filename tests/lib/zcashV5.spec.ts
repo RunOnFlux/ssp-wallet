@@ -37,7 +37,7 @@ const fluxNetwork = utxolib.networks.flux;
 const SIGHASH_ALL = utxolib.Transaction.SIGHASH_ALL;
 
 // version 5 | overwintered, versionGroupId 0x26A7270A, branch id 0x77190AD9
-const ZEC_V5_HEADER = '050000800a27a726d90a1977';
+const ZEC_V5_HEADER = '050000800a27a7269230e142'; // v5, NU5+ group id, NU8 branch id
 const FLUX_V4_HEADER = '0400008085202f89';
 
 // Deterministic private keys 0x11..11, 0x22..22, ...
@@ -120,7 +120,7 @@ function verifyInputSignatures(txHex, network, prevouts, vin, keys) {
   return sigs.length;
 }
 
-describe('Zcash NU7 v5 transactions', () => {
+describe('Zcash v5 transactions (NU7 format, NU8 branch id)', () => {
   it('ZEC is configured for v5, Flux stays v4', () => {
     expect(blockchains.zec.txVersion).toBe(5);
     expect(blockchains.zec.txGroupID).toBe(0x26a7270a);
@@ -129,10 +129,10 @@ describe('Zcash NU7 v5 transactions', () => {
     expect(blockchains.flux.txGroupID).toBe(0x892f2085);
     expect(blockchains.fluxTestnet.txVersion).toBe(4);
     expect(blockchains.fluxTestnet.txGroupID).toBe(0x892f2085);
-    expect(zecNetwork.consensusBranchId[5]).toBe(0x77190ad9);
+    expect(zecNetwork.consensusBranchId[5]).toBe(0x42e13092); // NU8
   });
 
-  it('builds an unsigned ZEC tx as v5 with the NU7 branch id', () => {
+  it('builds an unsigned ZEC tx as v5 with the NU8 branch id', () => {
     const raw = buildUnsignedRawTx(
       'zec',
       [utxoA, utxoB],
@@ -149,7 +149,7 @@ describe('Zcash NU7 v5 transactions', () => {
     const tx = utxolib.Transaction.fromHex(raw, zecNetwork);
     expect(tx.version).toBe(5);
     expect(tx.versionGroupId).toBe(0x26a7270a);
-    expect(tx.consensusBranchId).toBe(0x77190ad9);
+    expect(tx.consensusBranchId).toBe(0x42e13092);
     expect(tx.expiryHeight).toBe(3600000);
     expect(tx.ins.length).toBe(2);
     // 2 recipients + OP_RETURN
