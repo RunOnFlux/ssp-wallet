@@ -1758,10 +1758,10 @@
     "@coral-xyz/anchor" "0.31.1"
     "@solana/web3.js" "1.98.4"
 
-"@runonflux/utxo-lib@1.1.0":
-  version "1.1.0"
-  resolved "https://registry.yarnpkg.com/@runonflux/utxo-lib/-/utxo-lib-1.1.0.tgz#9c90cad543ae3370e62d8537f91a4fb7c8863d2e"
-  integrity sha512-eW2g0sT/MA0cfOH/ogpel+r1LMhab67yiecaCn6C8QnchVyA81GgtfaxXIUpY2ERq6d1ZIEO7ByiTu72WjOYSQ==
+"@runonflux/utxo-lib@1.1.1":
+  version "1.1.1"
+  resolved "https://registry.yarnpkg.com/@runonflux/utxo-lib/-/utxo-lib-1.1.1.tgz#fde22003587049d4eb28066cd54497aa5c6d42fc"
+  integrity sha512-CAcstmmVzrGQ1a/eOenfdSLuEcqzdwyxWYC6kYvw77gSYUHJtU1D2Onx2VRuSPvE52JweXiAbZVacP6AdolTZg==
   dependencies:
     bech32 "0.0.3"
     bigi "^1.4.0"

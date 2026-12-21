@@ -280,6 +280,8 @@ const zec = {
   },
   // NU7 (mainnet block 3,543,405, 2026-11-05) made v4 invalid (ZIP 2003):
   // v5 transactions (ZIP 225 / ZIP 244) with the NU5+ version group id.
+  // The consensus branch id comes from @runonflux/utxo-lib (NU8 0x42e13092
+  // since mainnet block 3,685,000).
   txVersion: 5,
   txGroupID: 0x26a7270a,
   backend: 'blockbook',
