@@ -1,8 +1,10 @@
 **SSP Wallet Terms of Service**
 
-**Last Updated: March 1, 2025**
+**Last Updated: December 29, 2026**
 
-Welcome to SSP Wallet. These Terms of Service ("Terms") outline the agreement between you ("User") and InFlux Technologies Limited ("we," "us," "our"), the developer of SSP Wallet, regarding your use of the SSP Wallet platform. By accessing or using SSP Wallet, you agree to be bound by these Terms.
+The current SSP Terms of Service are published at https://sspwallet.io/terms-of-service. If this file and that page differ, the page applies.
+
+Welcome to SSP Wallet. These Terms of Service ("Terms") outline the agreement between you ("User") and InFlux Technologies USA LLC ("we," "us," "our"), the developer of SSP Wallet, regarding your use of the SSP Wallet platform. By accessing or using SSP Wallet, you agree to be bound by these Terms.
 
 For any inquiries, please contact us at **info@sspwallet.io**.
 
@@ -126,7 +128,7 @@ SSP Wallet is not responsible for losses resulting from compromised seed phrases
 ---
 
 ### 14. **Limitation of Liability**
-To the fullest extent permitted by law, SSP Wallet, InFlux Technologies Limited, its affiliates, and service providers will not be held liable for any direct, indirect, incidental, or consequential damages, including but not limited to financial losses, data breaches, service disruptions, or inaccuracies in transaction data.
+To the fullest extent permitted by law, SSP Wallet, InFlux Technologies USA LLC, its affiliates, and service providers will not be held liable for any direct, indirect, incidental, or consequential damages, including but not limited to financial losses, data breaches, service disruptions, or inaccuracies in transaction data.
 
 By using SSP Wallet, you acknowledge the inherent risks of cryptocurrency transactions and agree that we are not responsible for any losses arising from your use of the platform.
 
